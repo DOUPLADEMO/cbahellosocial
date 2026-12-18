@@ -548,7 +548,12 @@ function barExtra(view, arg) {
   if (view === "naptar") {
     const months = S.data.meta.months;
     const cur = arg && months.includes(arg) ? arg : defaultMonth();
-    return `<div class="months">${months.map((mm) => { const [y, m] = mm.split("-").map(Number); return `<a href="#/naptar/${mm}" class="${mm === cur ? "on" : ""}">${MONTHS[m - 1]}</a>`; }).join("")}</div>`;
+    const i = months.indexOf(cur), prev = months[i - 1], next = months[i + 1];
+    const arrow = (mm, dir, lbl) => mm
+      ? `<a href="#/naptar/${mm}" class="mstep" aria-label="${lbl}" title="${lbl}">${dir}</a>`
+      : `<span class="mstep off" aria-hidden="true">${dir}</span>`;
+    const years = new Set(months.map((mm) => mm.slice(0, 4))).size > 1;
+    return `<div class="months">${arrow(prev, "‹", "Előző hónap")}${months.map((mm) => { const [y, m] = mm.split("-").map(Number); return `<a href="#/naptar/${mm}" class="${mm === cur ? "on" : ""}">${MONTHS[m - 1]}${years && m === 12 ? ` <small>${y}</small>` : ""}</a>`; }).join("")}${arrow(next, "›", "Következő hónap")}</div>`;
   }
   if (view === "feed") {
     const cur = arg === "Príma" ? "Príma" : "CBA";
@@ -556,6 +561,13 @@ function barExtra(view, arg) {
   }
   return "";
 }
+document.addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+  if (!location.hash.startsWith("#/naptar") || S.openId) return;
+  if (document.activeElement && ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  const a = $(`.months .mstep[aria-label="${e.key === "ArrowLeft" ? "Előző hónap" : "Következő hónap"}"]`);
+  if (a && a.tagName === "A") { e.preventDefault(); location.hash = a.getAttribute("href"); }
+});
 function defaultMonth() {
   const months = S.data.meta.months;
   const firstOpen = S.posts.find((p) => ["client", "changes"].includes(st(p.id).status));

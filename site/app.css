@@ -123,6 +123,11 @@ select{width:auto;padding:8px 30px 8px 11px;appearance:none;background:#fff url(
 .months a{padding:6px 12px;border-radius:20px;font-weight:600;font-size:13.5px;color:var(--muted);text-transform:capitalize}
 .months a:hover{background:var(--line2);color:var(--ink)}
 .months a.on{background:var(--ink);color:#fff}
+.months{align-items:center}
+.months a small{font-size:11px;font-weight:500;opacity:.7}
+.months .mstep{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;color:var(--ink)}
+.months .mstep:hover{border-color:var(--red);color:var(--red);background:#fff}
+.months .mstep.off,.months .mstep.off:hover{opacity:.3;cursor:default;border-color:var(--line);color:var(--ink)}
 .view{padding:24px 28px 60px}
 
 /* Közös elemek */
