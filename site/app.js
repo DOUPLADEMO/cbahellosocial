@@ -293,7 +293,7 @@ function renderLogin(err) {
     <form class="login-card" id="login-form" autocomplete="on">
       ${bubbleLogo()}
       <h1>Social tartalmak jóváhagyása</h1>
-      <p class="muted">2027. január–május</p>
+      <p class="muted">2026. december – 2027. május</p>
       ${chainsLockup()}
       <label class="fld"><span>Jelszó</span>
         <input type="password" name="pw" id="pw" autocomplete="current-password" required autofocus>
@@ -761,7 +761,7 @@ function viewFeed(v, arg) {
         <div class="ig-av">${chainLogo(chain)}</div>
         <div class="ig-nums"><span><b>${list.length}</b>tervezett bejegyzés</span><span><b>${list.filter((p) => ["approved", "scheduled", "published"].includes(st(p.id).status)).length}</b>jóváhagyva</span></div>
       </div>
-      <p class="ig-bio"><b>${chain}</b><br>HELLO! saját márka · 2027. január–május tervezett rácsa</p>
+      <p class="ig-bio"><b>${chain}</b><br>HELLO! saját márka · 2026. december – 2027. május tervezett rácsa</p>
       <div class="ig-tabs"><span class="on">${ICON.grid}</span><span>${fmtIcon("videó")}</span></div>
       <div class="ig-grid">${list.map((p) => { const s = st(p.id); return `<a href="#/poszt/${esc(p.id)}" class="ig-cell ${STATUS[s.status].cls}">${thumbImg(p)}${p.format === "videó" ? `<span class="ig-v">${fmtIcon("videó")}</span>` : ""}${(p.slides || []).length > 1 || (p.carousel || []).length ? `<span class="ig-v car">▣</span>` : ""}<span class="ig-st"><i></i></span><span class="ig-d">${fmtDate(pd(p.date))}</span></a>`; }).join("")}</div>
     </div>

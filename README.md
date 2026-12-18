@@ -1,6 +1,6 @@
 # HELLO! social · jóváhagyó felület
 
-CBA + Príma HELLO! social tartalmak (2027. január–május) véleményezése és jóváhagyása. DOUPLA belső eszköz, a CBA marketing csapatának.
+CBA + Príma HELLO! social tartalmak (teaser 2026. december, 2027. január–május) véleményezése és jóváhagyása. DOUPLA belső eszköz, a CBA marketing csapatának.
 
 Cím: **https://cbahellosocial.douplademo.com** (jelszóval védett)
 
@@ -21,7 +21,7 @@ Státuszok: Tervezet → Belső ellenőrzés → Jóváhagyásra vár → (Módo
 
 ```
 content/            FORRÁS, nyílt szöveg. Nem kerül ki a webre.
-  posts.json        a 62 poszt (szöveg, dátum, storyboard, promptok)
+  posts.json        a 65 poszt (szöveg, dátum, storyboard, promptok)
   meta.json         kampányadatok, felhasználók, határidő-szabály
   img/              posztképek, bélyegképek, márkaelemek
 site/               EZ megy ki a webre (gh-pages ág)

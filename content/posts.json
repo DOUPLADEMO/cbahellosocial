@@ -1,5 +1,137 @@
 [
  {
+  "id": "T1K",
+  "date": "2026-12-28",
+  "day": "hétfő",
+  "month": 12,
+  "chain": "Közös",
+  "format": "videó",
+  "platforms": [
+   "Instagram Reels",
+   "TikTok",
+   "Facebook Reels"
+  ],
+  "size": "1080×1920 (9:16), 15 mp",
+  "pillar": "Teaser",
+  "product": "–",
+  "title": "Mi is a neve? (teaser 1.)",
+  "headline": "Jónapot? Szia? Üdvözlöm?",
+  "sub": "Mi is a neve? Hamarosan kiderül.",
+  "caption": "Jónapot? Szia? Üdvözlöm? 🤔\n\nIsmerős a helyzet? Ott van a polcon, tudod, hogy ismered, de a neve sehogy sem jut eszedbe.\n\nHamarosan kiderül. Addig is figyeld a polcokat!",
+  "hashtags": "#hamarosankiderül #CBA #Príma",
+  "storyboard": [
+   {
+    "t": "0–3 mp",
+    "s": "A kamera a polcon áll, mintha egy termék nézne kifelé. Egy középkorú férfi kosárral megáll, közelebb hajol, hunyorog."
+   },
+   {
+    "t": "3–6 mp",
+    "s": "Bizonytalanul integet: „Jónapot?” Megrázza a fejét: „…Szia?” Felirat: „Jónapot? Szia?”"
+   },
+   {
+    "t": "6–9 mp",
+    "s": "Kihúzza magát, hivatalos hangon: „Üdvözlöm?” Felirat: „Üdvözlöm?”"
+   },
+   {
+    "t": "9–12 mp",
+    "s": "Vakarja a fejét, zavart mosoly: „…mi is a neve?” Felirat: „Mi is a neve?”"
+   },
+   {
+    "t": "12–15 mp",
+    "s": "Végkép: piros háttér, a HELLO! logó beugrik. Felirat: „Hamarosan kiderül.” + CBA és Príma logó."
+   }
+  ],
+  "videoPrompt": "15-second vertical commercial, photoreal. The camera sits at eye level inside a supermarket shelf, looking out into a bright, warm neighborhood grocery aisle from the point of view of a product; soft out-of-focus unbranded packages frame the left and right edges. A friendly man in his mid-50s with greying hair, reading glasses pushed onto his forehead, navy parka and grey scarf, red shopping basket on his arm, stops, leans toward the lens and squints. He gives an unsure little wave and mouths a greeting, shakes his head, tries again more formally, straightening his back, then scratches his head with an embarrassed half-smile, clearly unable to remember a name. Locked-off camera with a slow, clearly visible push-in toward his face across the shot, natural comedic timing, warm punchy color grade. Upper third kept calm for titles. No text, no logos, no brand names, no sunglasses on the man. Final 3 seconds are a separate red end card added in edit.",
+  "carousel": [],
+  "check": "",
+  "image": "img/posts/T1K.jpg",
+  "thumb": "img/thumbs/T1K.jpg",
+  "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag",
+  "imagePrompt": "Camera sits at eye level inside a supermarket shelf, looking out into the aisle from the point of view of a product on the shelf | a few softly out-of-focus plain unbranded packages at the very left and right edges of the foreground frame the shot | a friendly Hungarian man in his mid-50s, short greying hair, light stubble, slightly round kind face, reading glasses pushed up onto his forehead, navy winter parka with a grey knitted scarf, a red plastic shopping basket on his arm | he leans in toward the camera with an awkward, hesitant half-smile, one hand half-raised in an unsure little wave, eyebrows raised, eyes slightly squinting as if he is trying hard to remember someone's name | bright, warm, friendly small neighborhood grocery store aisle behind him, softly blurred shelves with colorful unbranded goods | the upper 35% is a calm softly blurred area left empty for text added later | no sunglasses on the man | no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm commercial color grade, not documentary-flat, natural skin texture with visible pores, subtle film grain | vertical 9:16",
+  "openartRefs": [],
+  "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+ },
+ {
+  "id": "T1C",
+  "date": "2026-12-31",
+  "day": "csütörtök",
+  "month": 12,
+  "chain": "CBA",
+  "format": "statik",
+  "platforms": [
+   "Facebook",
+   "Instagram"
+  ],
+  "size": "1080×1350 (4:5)",
+  "pillar": "Teaser",
+  "product": "–",
+  "title": "Boldog újévet? (teaser 2.)",
+  "headline": "Csókolom? Szervusz? Boldog újévet?",
+  "sub": "Jövőre bemutatkozik.",
+  "caption": "Csókolom? Szervusz? Boldog újévet? 🥂\n\nAz év utolsó bevásárlása, és a polcon ott egy új ismerős. Az arca megvan, a neve valahogy nincs.\n\nNem baj, jövőre bemutatkozik. Addig is szép szilvesztert, és jusson virsli mindenkinek!",
+  "hashtags": "#hamarosankiderül #szilveszter #CBA",
+  "storyboard": [],
+  "videoPrompt": "",
+  "carousel": [],
+  "check": "",
+  "image": "img/posts/T1C.jpg",
+  "thumb": "img/thumbs/T1C.jpg",
+  "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag",
+  "imagePrompt": "A friendly Hungarian woman in her mid-50s, short wavy auburn bob, small gold earrings, warm camel winter coat over a cream knitted sweater, a canvas tote bag on her shoulder | she stands in a bright small neighborhood grocery store aisle, turned three-quarters toward a shelf at the right edge of the frame, hesitantly pointing at something on the shelf just outside the frame, other hand touching her chin, a puzzled, amused 'what was its name again?' expression | plain unbranded packages on the shelf, a thin festive tinsel garland along the top of the shelf for New Year's Eve | soft warm shop light | the upper 40% of the frame left empty for text added later | no sunglasses | no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm commercial color grade, natural skin texture, subtle film grain | vertical 4:5",
+  "openartRefs": [],
+  "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+ },
+ {
+  "id": "T1P",
+  "date": "2027-01-02",
+  "day": "szombat",
+  "month": 1,
+  "chain": "Príma",
+  "format": "videó",
+  "platforms": [
+   "Instagram Reels",
+   "TikTok",
+   "Facebook Reels"
+  ],
+  "size": "1080×1920 (9:16), 10 mp",
+  "pillar": "Teaser",
+  "product": "–",
+  "title": "Hétfőn kiderül (teaser 3.)",
+  "headline": "Szervusz? Csá? Jó napot kívánok?",
+  "sub": "Hétfőn kiderül.",
+  "caption": "Szervusz? Csá? Jó napot kívánok? 🤷\n\nHárom nap, három próbálkozás, és még mindig nem jut eszünkbe a neve. Pedig ott mosolyog a polcon.\n\nHétfőn bemutatkozik. Ígérjük, könnyű megjegyezni.",
+  "hashtags": "#hamarosankiderül #Príma",
+  "storyboard": [
+   {
+    "t": "0–2 mp",
+    "s": "Felirat: „Szombat.” Ugyanaz a férfi újra a polcnál, most elszántan, ujjain számolva."
+   },
+   {
+    "t": "2–5 mp",
+    "s": "„Szervusz? Csá? Jó napot kívánok?” Minden köszönésnél egy ujj, a feliratok egymás után ugranak be."
+   },
+   {
+    "t": "5–8 mp",
+    "s": "Legyint, nevet magán: „Na jó. Hétfőn úgyis bemutatkozik.”"
+   },
+   {
+    "t": "8–10 mp",
+    "s": "Végkép: piros háttér, HELLO! logó. Felirat: „Hétfőn kiderül.” + Príma logó."
+   }
+  ],
+  "videoPrompt": "10-second vertical commercial, photoreal, same man and same shelf point of view as the first teaser: a friendly man in his mid-50s with greying hair, reading glasses on his forehead, navy parka and grey scarf, red shopping basket. Saturday morning in a bright, warm neighborhood grocery aisle, a few more shoppers softly blurred in the background. He faces the lens with a determined look and counts greetings on his fingers, one finger per attempt, each time hesitating, then waves the whole thing off with a hearty laugh and a shrug. Static shelf-level camera with a gentle handheld drift, warm punchy color grade, upper third calm for titles. No text, no logos, no brand names, no sunglasses on the man. Final 2 seconds are a separate red end card added in edit.",
+  "carousel": [],
+  "check": "",
+  "image": "img/posts/T1P.jpg",
+  "thumb": "img/thumbs/T1P.jpg",
+  "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag; a férfi az 1. teaser képéről referenciaként",
+  "imagePrompt": "The man exactly as in @ferfi (the T1K key image) | same shelf point of view: camera at eye level inside the supermarket shelf looking out, unbranded packages framing the edges | Saturday morning: he faces the camera with a determined, playful look, counting on his fingers, three fingers extended, a loaf of bread and a few unbranded groceries in his basket | two other shoppers softly blurred behind | the upper 35% left empty for text added later | no sunglasses | no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm commercial color grade, subtle film grain | vertical 9:16",
+  "openartRefs": [
+   "T1K kulcskép"
+  ],
+  "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+ },
+ {
   "id": "J1K-C",
   "date": "2027-01-04",
   "day": "hétfő",
