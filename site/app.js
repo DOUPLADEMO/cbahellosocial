@@ -238,7 +238,9 @@ function filtered() {
 }
 
 /* ---------- UI elemek ---------- */
-const chainTag = (c) => `<span class="chain chain-${c === "Príma" ? "prima" : c === "CBA" ? "cba" : "kozos"}">${esc(c)}</span>`;
+const chainTag = (c) => c === "Közös"
+  ? `<span class="chain chain-kozos" title="Közös poszt: CBA és Príma">${chainLogo("CBA")}${chainLogo("Príma")}</span>`
+  : `<span class="chain" title="${esc(c)}">${chainLogo(c)}</span>`;
 const statusPill = (s, big) => `<span class="pill ${STATUS[s].cls}${big ? " big" : ""}"><i></i>${esc(STATUS[s].label)}</span>`;
 const fmtIcon = (f) => f === "videó" ? `<svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>` : `<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="9.5" r="1.8"/><path d="M5 18l5-5 3 3 2-2 4 4z"/></svg>`;
 const ICON = {
@@ -261,7 +263,10 @@ const ICON = {
   save: `<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
   warn: `<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2"/></svg>`,
 };
-const bubbleLogo = (small) => `<span class="hb${small ? " sm" : ""}" aria-label="HELLO!"><b>HELLO!</b><i></i><i></i></span>`;
+const bubbleLogo = (small, white) => `<img class="hl${small ? " sm" : ""}" src="assets/${white ? "hello-feher" : "hello"}.png" alt="HELLO!" width="160" height="120">`;
+const CHAIN_LOGO = { CBA: "cba", "Príma": "prima", "Privát": "privat" };
+const chainLogo = (c, cls = "") => `<img class="cl ${cls}" src="assets/${CHAIN_LOGO[c]}.png" alt="${esc(c)}">`;
+const chainsLockup = () => `<div class="lockup">${["CBA", "Príma", "Privát"].map((c) => chainLogo(c)).join("")}</div>`;
 const thumbImg = (p, cls = "") => p.thumb
   ? `<img class="th ${cls}" data-src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`
   : `<div class="th ph ${cls}"><span>${esc(p.headline || p.title)}</span><em>kép készül</em></div>`;
@@ -288,7 +293,8 @@ function renderLogin(err) {
     <form class="login-card" id="login-form" autocomplete="on">
       ${bubbleLogo()}
       <h1>Social tartalmak jóváhagyása</h1>
-      <p class="muted">CBA · Príma · 2027. január–május</p>
+      <p class="muted">2027. január–május</p>
+      ${chainsLockup()}
       <label class="fld"><span>Jelszó</span>
         <input type="password" name="pw" id="pw" autocomplete="current-password" required autofocus>
       </label>
@@ -404,6 +410,7 @@ function renderShell() {
       <a class="brand" href="#/attekintes">${bubbleLogo(true)}<span><b>social</b><small>${esc(m.subtitle)}</small></span></a>
       <nav class="nav">${NAV.map(([k, l, i]) => `<a href="#/${k}" data-nav="${k}">${ICON[i]}<span>${l}</span></a>`).join("")}</nav>
       <div class="side-foot">
+        <div class="side-chains">${chainsLockup()}</div>
         <div class="sync" id="sync-badge"></div>
         <button class="me" id="me-btn">${avatar({ author: S.user.name, role: S.user.role })}<span><b>${esc(S.user.name)}</b><small>${esc(S.user.org)}${S.user.role === "agency" ? " · ügynökség" : " · ügyfél"}</small></span>${ICON.more}</button>
       </div>
@@ -497,11 +504,11 @@ function showHelp() {
 /* ---------- Eszköztár ---------- */
 function renderBar(view, extra = "") {
   const f = S.filters;
-  const chains = [["all", "Mind"], ["CBA", "CBA"], ["Príma", "Príma"], ["Közös", "Közös"]];
+  const chains = [["all", "Mind"], ["CBA", chainLogo("CBA")], ["Príma", chainLogo("Príma")], ["Közös", "Közös"]];
   const titles = { attekintes: "Áttekintés", naptar: "Naptár", lista: "Lista", feed: "Feed-előnézet", tabla: "Munkafolyamat" };
   const showFilters = view !== "attekintes";
   $("#bar").innerHTML = `
-    <div class="bar-l"><h1>${titles[view] || ""}</h1>${extra}</div>
+    <div class="bar-l"><a class="m-logo" href="#/attekintes">${bubbleLogo(true)}</a><h1>${titles[view] || ""}</h1>${extra}</div>
     ${showFilters ? `<div class="bar-r">
       ${view !== "feed" ? `<div class="seg sm">${chains.map(([k, l]) => `<label><input type="radio" name="fc" value="${k}" ${f.chain === k ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>` : ""}
       <select id="ff" aria-label="Formátum"><option value="all">Minden formátum</option><option value="statik" ${f.format === "statik" ? "selected" : ""}>Statikus</option><option value="videó" ${f.format === "videó" ? "selected" : ""}>Videó</option></select>
@@ -545,7 +552,7 @@ function barExtra(view, arg) {
   }
   if (view === "feed") {
     const cur = arg === "Príma" ? "Príma" : "CBA";
-    return `<div class="months"><a href="#/feed/CBA" class="${cur === "CBA" ? "on" : ""}">CBA</a><a href="#/feed/Príma" class="${cur === "Príma" ? "on" : ""}">Príma</a></div>`;
+    return `<div class="months logos"><a href="#/feed/CBA" class="${cur === "CBA" ? "on" : ""}">${chainLogo("CBA")}</a><a href="#/feed/Príma" class="${cur === "Príma" ? "on" : ""}">${chainLogo("Príma")}</a></div>`;
   }
   return "";
 }
@@ -751,7 +758,7 @@ function viewFeed(v, arg) {
     <div class="phone">
       <div class="ig-top"><b>${handle}</b><span>${ICON.more}</span></div>
       <div class="ig-prof">
-        <div class="ig-av">${chainTag(chain)}</div>
+        <div class="ig-av">${chainLogo(chain)}</div>
         <div class="ig-nums"><span><b>${list.length}</b>tervezett bejegyzés</span><span><b>${list.filter((p) => ["approved", "scheduled", "published"].includes(st(p.id).status)).length}</b>jóváhagyva</span></div>
       </div>
       <p class="ig-bio"><b>${chain}</b><br>HELLO! saját márka · 2027. január–május tervezett rácsa</p>
@@ -859,11 +866,11 @@ function renderPreview() {
         ${slides.length > 1 ? `<button class="sl sl-l" ${s ? "" : "disabled"} data-sl="-1">${ICON.left}</button><button class="sl sl-r" ${s < slides.length - 1 ? "" : "disabled"} data-sl="1">${ICON.right}</button><div class="dots">${slides.map((_, k) => `<i class="${k === s ? "on" : ""}"></i>`).join("")}</div>` : ""}
         ${p.format === "videó" ? `<span class="vbadge">${fmtIcon("videó")} Kulcskép · ${esc((p.size || "").split(",").pop().trim() || "videó")}</span>` : ""}
       </div>`
-    : `<div class="stage empty-stage"><div class="ph-big"><span class="hb-bubble">${esc(p.headline || p.title)}</span>${p.sub ? `<small>${esc(p.sub)}</small>` : ""}<em>A vizuál még készül. A szöveg már véleményezhető.</em></div></div>`;
+    : `<div class="stage empty-stage"><div class="ph-big">${bubbleLogo(true)}<span class="hb-bubble">${esc(p.headline || p.title)}</span>${p.sub ? `<small>${esc(p.sub)}</small>` : ""}<em>A vizuál még készül. A szöveg már véleményezhető.</em></div></div>`;
   const cap = `<p class="cap"><b>${esc(chainName.toLowerCase().replace(/ · /g, "_").replace("príma", "prima"))}</b> ${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>`;
   let frame;
-  if (mode === "ig") frame = `<div class="pv pv-ig"><div class="pv-h"><span class="pv-av">${chainTag(p.chain === "Közös" ? "CBA" : p.chain)}</span><b>${esc(chainName)}</b>${ICON.more}</div>${media}<div class="pv-act">${ICON.heart}${ICON.chat}${ICON.share}<span></span>${ICON.save}</div>${cap}</div>`;
-  else if (mode === "fb") frame = `<div class="pv pv-fb"><div class="pv-h"><span class="pv-av">${chainTag(p.chain === "Közös" ? "CBA" : p.chain)}</span><span><b>${esc(chainName)}</b><small>${fmtDate(pd(p.date))} · 🌐</small></span>${ICON.more}</div><p class="cap fb">${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>${media}<div class="pv-fbact"><span>👍 Tetszik</span><span>💬 Hozzászólás</span><span>↗ Megosztás</span></div></div>`;
+  if (mode === "ig") frame = `<div class="pv pv-ig"><div class="pv-h"><span class="pv-av">${p.chain === "Közös" ? bubbleLogo(true) : chainLogo(p.chain)}</span><b>${esc(chainName)}</b>${ICON.more}</div>${media}<div class="pv-act">${ICON.heart}${ICON.chat}${ICON.share}<span></span>${ICON.save}</div>${cap}</div>`;
+  else if (mode === "fb") frame = `<div class="pv pv-fb"><div class="pv-h"><span class="pv-av">${p.chain === "Közös" ? bubbleLogo(true) : chainLogo(p.chain)}</span><span><b>${esc(chainName)}</b><small>${fmtDate(pd(p.date))} · 🌐</small></span>${ICON.more}</div><p class="cap fb">${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>${media}<div class="pv-fbact"><span>👍 Tetszik</span><span>💬 Hozzászólás</span><span>↗ Megosztás</span></div></div>`;
   else frame = `<div class="pv pv-v ${mode}">${media}<div class="pv-vover"><b>${esc(chainName)}</b><p>${esc(d.caption.split("\n")[0])}</p><small>${esc(p.hashtags || "")}</small></div><div class="pv-vside">${ICON.heart}${ICON.chat}${ICON.share}</div></div>`;
   $("#mo-preview").innerHTML = `
     <div class="pv-tabs">${modes.map(([k, l]) => `<button class="${k === mode ? "on" : ""}" data-pv="${k}">${l}</button>`).join("")}

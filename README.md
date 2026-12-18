@@ -27,6 +27,7 @@ content/            FORRÁS, nyílt szöveg. Nem kerül ki a webre.
 site/               EZ megy ki a webre (gh-pages ág)
   index.html, app.js, app.css
   config.js         só, iteráció, Supabase-beállítás (nem titkos)
+  assets/           HELLO!, CBA, Príma, Privát logó (a cba-hello-kat repó public/brand mappájából), favicon
   vault/            titkosított adatok és képek (AES-256-GCM)
 supabase/schema.sql közös tárhely a visszajelzésekhez
 tools/build.mjs     content/ → site/vault titkosítása
