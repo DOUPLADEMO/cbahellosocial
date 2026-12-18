@@ -1,0 +1,1188 @@
+/* HELLO! social · jóváhagyó felület (DOUPLA)
+ * Statikus oldal: a tartalom titkosítva van (vault/), a jelszóból származtatott kulccsal nyílik.
+ * Visszajelzések: eseménynapló, Supabase-ben (közös) vagy localStorage-ben (helyi mód).
+ */
+(() => {
+"use strict";
+
+const C = window.HS_CONFIG || {};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const enc = new TextEncoder();
+const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+const fromHex = (h) => new Uint8Array(h.match(/../g).map((x) => parseInt(x, 16)));
+const b64e = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === "x" ? r : (r & 3) | 8).toString(16); }));
+
+/* ---------- Állapot ---------- */
+const S = {
+  key: null, sbSecret: null, data: null, posts: [], byId: {}, media: {},
+  user: null, store: null, events: [], derived: {},
+  filters: { chain: "all", format: "all", status: "all", q: "", mine: false },
+  selected: new Set(), openId: null, modalTab: "feedback", pinMode: false, slide: 0, preview: null,
+  lastSync: null, syncError: null,
+};
+
+const STATUS = {
+  draft:     { label: "Tervezet",          short: "Tervezet",   cls: "st-draft" },
+  internal:  { label: "Belső ellenőrzés",  short: "Belső",      cls: "st-internal" },
+  client:    { label: "Jóváhagyásra vár",  short: "Jóváhagyandó", cls: "st-client" },
+  changes:   { label: "Módosítás kérve",   short: "Módosítás",  cls: "st-changes" },
+  approved:  { label: "Jóváhagyva",        short: "Jóváhagyva", cls: "st-approved" },
+  scheduled: { label: "Időzítve",          short: "Időzítve",   cls: "st-scheduled" },
+  published: { label: "Megjelent",         short: "Megjelent",  cls: "st-published" },
+};
+const STATUS_ORDER = ["draft", "internal", "client", "changes", "approved", "scheduled", "published"];
+const MONTHS = ["január", "február", "március", "április", "május", "június", "július", "augusztus", "szeptember", "október", "november", "december"];
+const MONTHS_S = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."];
+const DAYS = ["vasárnap", "hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat"];
+const DAYS_S = ["V", "H", "K", "Sze", "Cs", "P", "Szo"];
+
+/* ---------- Dátumok ---------- */
+const pd = (s) => { const [y, m, d] = s.slice(0, 10).split("-").map(Number); return new Date(y, m - 1, d); };
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const diffDays = (a, b) => Math.round((a - b) / 86400000);
+const fmtDate = (d, withDay) => `${d.getFullYear() !== today().getFullYear() ? d.getFullYear() + ". " : ""}${MONTHS_S[d.getMonth()]} ${d.getDate()}.${withDay ? ", " + DAYS[d.getDay()] : ""}`;
+const fmtTime = (iso) => {
+  const d = new Date(iso), n = new Date();
+  const mins = Math.round((n - d) / 60000);
+  if (mins < 1) return "épp most";
+  if (mins < 60) return `${mins} perce`;
+  if (mins < 60 * 24 && d.getDate() === n.getDate()) return `ma ${d.toTimeString().slice(0, 5)}`;
+  return `${MONTHS_S[d.getMonth()]} ${d.getDate()}. ${d.toTimeString().slice(0, 5)}`;
+};
+const fmtShort = (d) => `${MONTHS_S[d.getMonth()]} ${d.getDate()}.`;
+const dueOf = (p) => addDays(pd(p.date), -(S.data?.meta?.dueDays ?? 7));
+
+/* ---------- Kripto ---------- */
+async function deriveKey(password) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: fromHex(C.salt), iterations: C.iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
+  );
+}
+async function openBin(path, key = S.key) {
+  const r = await fetch("vault/" + path, { cache: "no-cache" });
+  if (!r.ok) throw new Error("Nem található: " + path);
+  const buf = new Uint8Array(await r.arrayBuffer());
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, key, buf.slice(12));
+}
+const imgCache = new Map();
+function mediaUrl(rel) {
+  if (!rel || !S.media[rel]) return Promise.resolve(null);
+  if (!imgCache.has(rel)) {
+    imgCache.set(rel, openBin(S.media[rel].f).then((b) => URL.createObjectURL(new Blob([b], { type: S.media[rel].t }))).catch(() => null));
+  }
+  return imgCache.get(rel);
+}
+const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
+  ents.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); loadImg(e.target); } });
+}, { rootMargin: "300px" }) : null;
+function loadImg(el) {
+  mediaUrl(el.dataset.src).then((u) => { if (u) { el.src = u; el.classList.add("ok"); } else el.classList.add("missing"); });
+}
+function hydrate(root = document) {
+  $$("img[data-src]:not([src])", root).forEach((el) => (io ? io.observe(el) : loadImg(el)));
+}
+
+/* ---------- Tárhely ---------- */
+class LocalStore {
+  constructor() { this.k = "hs_events_v1"; this.shared = false; }
+  async list() { try { return JSON.parse(localStorage.getItem(this.k) || "[]"); } catch { return []; } }
+  async add(ev) { const a = await this.list(); a.push(ev); localStorage.setItem(this.k, JSON.stringify(a)); return ev; }
+  async replaceAll(arr) { localStorage.setItem(this.k, JSON.stringify(arr)); }
+}
+class SupaStore {
+  constructor(url, key, secret) { this.url = url.replace(/\/$/, ""); this.key = key; this.secret = secret; this.shared = true; }
+  async rpc(fn, body) {
+    const r = await fetch(`${this.url}/rest/v1/rpc/${fn}`, {
+      method: "POST",
+      headers: { apikey: this.key, Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_secret: this.secret, ...body }),
+    });
+    if (!r.ok) throw new Error(`Szerverhiba (${r.status})`);
+    return r.json();
+  }
+  async list(since) { return this.rpc("hs_list_events", { p_since: since || null }); }
+  async add(ev) { return this.rpc("hs_add_event", { p_event: ev }); }
+}
+
+async function syncEvents(initial) {
+  try {
+    const since = !initial && S.store.shared && S.lastSync ? S.lastSync : null;
+    const got = await S.store.list(since);
+    let changed = initial;
+    const ids = new Set(S.events.map((e) => e.id));
+    for (const e of got) if (!ids.has(e.id)) { S.events.push(e); changed = true; }
+    if (initial) S.events = got.slice();
+    S.events.sort((a, b) => a.created_at.localeCompare(b.created_at));
+    if (S.events.length) S.lastSync = S.events[S.events.length - 1].created_at;
+    S.syncError = null;
+    if (changed) { deriveAll(); if (!initial) softRefresh(); }
+  } catch (err) {
+    S.syncError = err.message;
+    renderSyncBadge();
+  }
+}
+
+async function addEvent(postId, type, body = "", data = {}, internal = false) {
+  const ev = {
+    id: uid(), post_id: postId, type, author: S.user.name, org: S.user.org, role: S.user.role,
+    body, data, internal: !!internal, created_at: new Date().toISOString(),
+  };
+  S.events.push(ev);
+  deriveAll();
+  try { await S.store.add(ev); S.syncError = null; }
+  catch (err) { S.syncError = err.message; toast("Nem sikerült menteni: " + err.message, "error"); }
+  renderSyncBadge();
+  return ev;
+}
+
+/* ---------- Posztállapot levezetése az eseményekből ---------- */
+const hasVisual = (p) => !!p.image;
+function deriveAll() {
+  const D = {};
+  for (const p of S.posts) {
+    D[p.id] = {
+      status: hasVisual(p) ? "client" : "draft",
+      copyOK: false, visualOK: false,
+      caption: p.caption, versions: [{ text: p.caption, author: "DOUPLA", at: null, v: 1 }],
+      comments: [], pins: [], log: [], lastAt: null, openPins: 0, openComments: 0,
+    };
+  }
+  const resolved = new Set();
+  for (const e of S.events) if (e.type === "resolve" && e.data?.target) resolved.add(e.data.target);
+  for (const e of S.events) {
+    const d = D[e.post_id]; if (!d) continue;
+    const p = S.byId[e.post_id];
+    if (e.internal && S.user?.role !== "agency") continue;
+    d.lastAt = e.created_at;
+    switch (e.type) {
+      case "comment":
+        d.comments.push({ ...e, resolved: resolved.has(e.id) });
+        break;
+      case "pin":
+        d.pins.push({ ...e, resolved: resolved.has(e.id), n: d.pins.length + 1 });
+        d.comments.push({ ...e, resolved: resolved.has(e.id), pinN: d.pins.length });
+        break;
+      case "approve": {
+        const sc = e.data?.scope || ["copy", "visual"];
+        if (sc.includes("copy")) d.copyOK = true;
+        if (sc.includes("visual") && hasVisual(p)) d.visualOK = true;
+        if (hasVisual(p) ? d.copyOK && d.visualOK : d.copyOK) {
+          if (hasVisual(p)) d.status = "approved";
+          else if (d.status === "changes") d.status = "draft";
+        } else if (d.status === "changes" && !(e.data?.keepStatus)) d.status = "client";
+        d.log.push(e); d.comments.push({ ...e, system: true });
+        break;
+      }
+      case "changes": {
+        const sc = e.data?.scope || ["copy", "visual"];
+        if (sc.includes("copy")) d.copyOK = false;
+        if (sc.includes("visual")) d.visualOK = false;
+        d.status = "changes";
+        d.log.push(e); d.comments.push({ ...e, resolved: resolved.has(e.id), system: true });
+        break;
+      }
+      case "status":
+        if (STATUS[e.data?.to]) {
+          d.status = e.data.to;
+          if (e.data.to === "approved") { d.copyOK = true; d.visualOK = hasVisual(p); }
+        }
+        d.log.push(e); d.comments.push({ ...e, system: true });
+        break;
+      case "caption":
+        d.caption = e.body;
+        d.versions.push({ text: e.body, author: e.author, at: e.created_at, v: d.versions.length + 1, note: e.data?.note });
+        d.copyOK = false;
+        if (["approved", "changes"].includes(d.status)) d.status = hasVisual(p) ? "client" : "draft";
+        d.log.push(e); d.comments.push({ ...e, system: true });
+        break;
+    }
+  }
+  for (const id in D) {
+    D[id].openPins = D[id].pins.filter((x) => !x.resolved).length;
+    D[id].openComments = D[id].comments.filter((x) => !x.system && !x.resolved).length + D[id].comments.filter((x) => x.type === "changes" && !x.resolved).length;
+  }
+  S.derived = D;
+}
+const st = (id) => S.derived[id];
+
+/* ---------- Szűrés ---------- */
+function needsMe(p) {
+  const d = st(p.id);
+  if (S.user.role === "client") return d.status === "client" || (d.status === "draft" && !d.copyOK);
+  return d.status === "changes" || d.status === "internal" || d.openComments > 0;
+}
+function filtered() {
+  const f = S.filters, q = f.q.trim().toLowerCase();
+  return S.posts.filter((p) => {
+    if (f.chain !== "all") {
+      if (f.chain === "CBA" && !(p.chain === "CBA" || p.chain === "Közös")) return false;
+      if (f.chain === "Príma" && !(p.chain === "Príma" || p.chain === "Közös")) return false;
+      if (f.chain === "Közös" && p.chain !== "Közös") return false;
+    }
+    if (f.format !== "all" && p.format !== f.format) return false;
+    if (f.status !== "all" && st(p.id).status !== f.status) return false;
+    if (f.mine && !needsMe(p)) return false;
+    if (q) {
+      const hay = [p.id, p.title, p.headline, p.sub, p.caption, p.product, p.pillar, p.hashtags].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+/* ---------- UI elemek ---------- */
+const chainTag = (c) => `<span class="chain chain-${c === "Príma" ? "prima" : c === "CBA" ? "cba" : "kozos"}">${esc(c)}</span>`;
+const statusPill = (s, big) => `<span class="pill ${STATUS[s].cls}${big ? " big" : ""}"><i></i>${esc(STATUS[s].label)}</span>`;
+const fmtIcon = (f) => f === "videó" ? `<svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>` : `<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="9.5" r="1.8"/><path d="M5 18l5-5 3 3 2-2 4 4z"/></svg>`;
+const ICON = {
+  check: `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  edit: `<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24"><path d="M12 22s7-7.2 7-12.2A7 7 0 0 0 5 9.8C5 14.8 12 22 12 22z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>`,
+  chat: `<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  close: `<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+  left: `<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  right: `<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  send: `<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  home: `<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  cal: `<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2"/></svg>`,
+  list: `<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/></svg>`,
+  grid: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+  board: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="4" width="5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="4" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+  more: `<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+  share: `<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  save: `<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  warn: `<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2"/></svg>`,
+};
+const bubbleLogo = (small) => `<span class="hb${small ? " sm" : ""}" aria-label="HELLO!"><b>HELLO!</b><i></i><i></i></span>`;
+const thumbImg = (p, cls = "") => p.thumb
+  ? `<img class="th ${cls}" data-src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`
+  : `<div class="th ph ${cls}"><span>${esc(p.headline || p.title)}</span><em>kép készül</em></div>`;
+const initials = (n) => String(n || "?").split(/\s+/).map((x) => x[0]).slice(0, 2).join("").toUpperCase();
+const avatar = (e) => `<span class="av ${e.role === "agency" ? "av-a" : "av-c"}" title="${esc(e.author)}${e.org ? " · " + esc(e.org) : ""}">${esc(initials(e.author))}</span>`;
+function toast(msg, kind = "") {
+  const el = document.createElement("div");
+  el.className = "toast " + kind; el.textContent = msg;
+  $("#toast-root").appendChild(el);
+  setTimeout(() => el.classList.add("out"), 2600);
+  setTimeout(() => el.remove(), 3100);
+}
+const approvalBadges = (p) => {
+  const d = st(p.id);
+  const vis = hasVisual(p);
+  return `<span class="ab ${d.copyOK ? "on" : ""}" title="Szöveg ${d.copyOK ? "jóváhagyva" : "még nincs jóváhagyva"}">${d.copyOK ? ICON.check : ""}Szöveg</span>` +
+    `<span class="ab ${d.visualOK ? "on" : ""} ${vis ? "" : "na"}" title="${vis ? "Vizuál " + (d.visualOK ? "jóváhagyva" : "még nincs jóváhagyva") : "A kép még nem készült el"}">${d.visualOK ? ICON.check : ""}Vizuál</span>`;
+};
+
+/* ---------- Belépés ---------- */
+function renderLogin(err) {
+  $("#app").innerHTML = `
+  <div class="login">
+    <form class="login-card" id="login-form" autocomplete="on">
+      ${bubbleLogo()}
+      <h1>Social tartalmak jóváhagyása</h1>
+      <p class="muted">CBA · Príma · 2027. január–május</p>
+      <label class="fld"><span>Jelszó</span>
+        <input type="password" name="pw" id="pw" autocomplete="current-password" required autofocus>
+      </label>
+      <label class="chk"><input type="checkbox" name="remember" checked> Maradjak bejelentkezve ezen a gépen</label>
+      ${err ? `<p class="err">${esc(err)}</p>` : ""}
+      <button class="btn primary wide" type="submit">Belépés</button>
+      <p class="fine">Készítette: DOUPLA. A tartalom titkosítva van, csak a jelszóval nyitható meg.</p>
+    </form>
+  </div>`;
+  $("#login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = $("button[type=submit]", e.target);
+    btn.disabled = true; btn.textContent = "Nyitás…";
+    const pw = $("#pw").value;
+    try {
+      const key = await deriveKey(pw);
+      await loadData(key);
+      const raw = b64e(await crypto.subtle.exportKey("raw", key));
+      const sb = hex(await crypto.subtle.digest("SHA-256", enc.encode("hs-sb:" + pw)));
+      const store = e.target.remember.checked ? localStorage : sessionStorage;
+      store.setItem("hs_key", raw); store.setItem("hs_sb", sb);
+      S.sbSecret = sb;
+      afterUnlock();
+    } catch (err2) {
+      renderLogin("Hibás jelszó, vagy nem sikerült betölteni a tartalmat.");
+    }
+  });
+}
+async function loadData(key) {
+  const buf = await openBin("data.bin", key);
+  S.key = key;
+  S.data = JSON.parse(new TextDecoder().decode(buf));
+  S.posts = S.data.posts.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  S.byId = Object.fromEntries(S.posts.map((p) => [p.id, p]));
+  S.media = S.data.media;
+}
+async function tryRestore() {
+  const raw = localStorage.getItem("hs_key") || sessionStorage.getItem("hs_key");
+  if (!raw) return false;
+  try {
+    const key = await crypto.subtle.importKey("raw", b64d(raw), { name: "AES-GCM" }, true, ["decrypt"]);
+    await loadData(key);
+    S.sbSecret = localStorage.getItem("hs_sb") || sessionStorage.getItem("hs_sb");
+    return true;
+  } catch { localStorage.removeItem("hs_key"); sessionStorage.removeItem("hs_key"); return false; }
+}
+function logout() {
+  ["hs_key", "hs_sb"].forEach((k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+  location.hash = ""; location.reload();
+}
+
+function renderWho() {
+  const people = S.data.meta.people || [];
+  $("#app").innerHTML = `
+  <div class="login">
+    <form class="login-card" id="who-form">
+      ${bubbleLogo()}
+      <h1>Ki vagy?</h1>
+      <p class="muted">A neved a hozzászólásaid és jóváhagyásaid mellett jelenik meg.</p>
+      <div class="people">${people.map((p, i) => `<button type="button" class="person" data-i="${i}">${avatar({ author: p.name, role: p.role })}<span><b>${esc(p.name)}</b><small>${esc(p.org)}</small></span></button>`).join("")}</div>
+      <div class="or"><span>vagy</span></div>
+      <label class="fld"><span>Név</span><input name="name" placeholder="pl. Kovács Anna" maxlength="60"></label>
+      <div class="seg" role="radiogroup" aria-label="Szervezet">
+        <label><input type="radio" name="role" value="client" checked><span>CBA / Príma</span></label>
+        <label><input type="radio" name="role" value="agency"><span>DOUPLA</span></label>
+      </div>
+      <button class="btn primary wide" type="submit">Tovább</button>
+    </form>
+  </div>`;
+  const done = (name, role, org) => {
+    S.user = { name, role, org };
+    localStorage.setItem("hs_user", JSON.stringify(S.user));
+    startApp();
+  };
+  $$(".person").forEach((b) => b.addEventListener("click", () => { const p = people[+b.dataset.i]; done(p.name, p.role, p.org); }));
+  $("#who-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = e.target.name.value.trim();
+    if (!name) { e.target.name.focus(); return; }
+    const role = e.target.role.value;
+    done(name, role, role === "agency" ? "DOUPLA" : "CBA");
+  });
+}
+
+function afterUnlock() {
+  try { S.user = JSON.parse(localStorage.getItem("hs_user") || "null"); } catch { S.user = null; }
+  if (!S.user) renderWho(); else startApp();
+}
+
+async function startApp() {
+  S.store = C.supabaseUrl && C.supabaseAnonKey && S.sbSecret ? new SupaStore(C.supabaseUrl, C.supabaseAnonKey, S.sbSecret) : new LocalStore();
+  deriveAll();
+  renderShell();
+  await syncEvents(true);
+  route();
+  if (S.store.shared) setInterval(() => { if (!document.hidden) syncEvents(false); }, (C.pollSeconds || 15) * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && S.store.shared) syncEvents(false); });
+}
+
+/* ---------- Váz ---------- */
+const NAV = [
+  ["attekintes", "Áttekintés", "home"],
+  ["naptar", "Naptár", "cal"],
+  ["lista", "Lista", "list"],
+  ["feed", "Feed-előnézet", "grid"],
+  ["tabla", "Munkafolyamat", "board"],
+];
+function renderShell() {
+  const m = S.data.meta;
+  $("#app").innerHTML = `
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="#/attekintes">${bubbleLogo(true)}<span><b>social</b><small>${esc(m.subtitle)}</small></span></a>
+      <nav class="nav">${NAV.map(([k, l, i]) => `<a href="#/${k}" data-nav="${k}">${ICON[i]}<span>${l}</span></a>`).join("")}</nav>
+      <div class="side-foot">
+        <div class="sync" id="sync-badge"></div>
+        <button class="me" id="me-btn">${avatar({ author: S.user.name, role: S.user.role })}<span><b>${esc(S.user.name)}</b><small>${esc(S.user.org)}${S.user.role === "agency" ? " · ügynökség" : " · ügyfél"}</small></span>${ICON.more}</button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="bar" id="bar"></header>
+      <section class="view" id="view"></section>
+    </main>
+  </div>`;
+  $("#me-btn").addEventListener("click", openMeMenu);
+  renderSyncBadge();
+}
+function renderSyncBadge() {
+  const el = $("#sync-badge"); if (!el) return;
+  if (!S.store) return;
+  if (S.syncError) el.innerHTML = `<span class="dot err"></span><span><b>Kapcsolati hiba</b><small>${esc(S.syncError)}</small></span>`;
+  else if (S.store.shared) el.innerHTML = `<span class="dot ok"></span><span><b>Közös tárhely</b><small>Mindenki ugyanazt látja</small></span>`;
+  else el.innerHTML = `<span class="dot warn"></span><span><b>Helyi mód</b><small>A visszajelzés csak ezen a gépen tárolódik</small></span>`;
+}
+function openMeMenu(ev) {
+  closePop();
+  const pop = document.createElement("div");
+  pop.className = "pop";
+  pop.innerHTML = `
+    <button data-a="who">Felhasználó váltása</button>
+    <button data-a="csv">Visszajelzések exportálása (CSV)</button>
+    ${!S.store.shared ? `<button data-a="exp">Visszajelzések mentése (JSON)</button><button data-a="imp">Visszajelzések betöltése (JSON)</button>` : ""}
+    <button data-a="help">Gyorsbillentyűk</button>
+    <hr><button data-a="out" class="danger">Kijelentkezés</button>`;
+  document.body.appendChild(pop);
+  const r = ev.currentTarget.getBoundingClientRect();
+  pop.style.left = Math.max(8, r.left) + "px";
+  pop.style.top = Math.max(8, r.top - pop.offsetHeight - 8) + "px";
+  pop.addEventListener("click", (e) => {
+    const a = e.target.dataset.a; if (!a) return; closePop();
+    if (a === "who") { localStorage.removeItem("hs_user"); location.reload(); }
+    if (a === "out") logout();
+    if (a === "csv") exportCsv();
+    if (a === "exp") download("hello-social-visszajelzesek.json", JSON.stringify(S.events, null, 1), "application/json");
+    if (a === "imp") importJson();
+    if (a === "help") showHelp();
+  });
+  setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
+}
+function closePop() { $$(".pop").forEach((p) => p.remove()); }
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function exportCsv() {
+  const rows = [["Poszt", "Dátum", "Lánc", "Formátum", "Cím", "Státusz", "Szöveg OK", "Vizuál OK", "Típus", "Szerző", "Időpont", "Szöveg"]];
+  for (const p of S.posts) {
+    const d = st(p.id);
+    const evs = S.events.filter((e) => e.post_id === p.id && (!e.internal || S.user.role === "agency"));
+    const base = [p.id, p.date, p.chain, p.format, p.title, STATUS[d.status].label, d.copyOK ? "igen" : "nem", hasVisual(p) ? (d.visualOK ? "igen" : "nem") : "nincs kép"];
+    if (!evs.length) rows.push([...base, "", "", "", ""]);
+    for (const e of evs) rows.push([...base, eventLabel(e), e.author, e.created_at.replace("T", " ").slice(0, 16), e.body || ""]);
+  }
+  const csv = "\ufeff" + rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  download(`hello-social-visszajelzesek-${new Date().toISOString().slice(0, 10)}.csv`, csv, "text/csv");
+}
+function importJson() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/json";
+  inp.onchange = async () => {
+    try {
+      const arr = JSON.parse(await inp.files[0].text());
+      const ids = new Set(S.events.map((e) => e.id));
+      let n = 0;
+      for (const e of arr) if (e.id && e.post_id && !ids.has(e.id)) { S.events.push(e); n++; }
+      S.events.sort((a, b) => a.created_at.localeCompare(b.created_at));
+      await S.store.replaceAll(S.events);
+      deriveAll(); route(); toast(`${n} új bejegyzés betöltve.`);
+    } catch { toast("A fájl nem olvasható.", "error"); }
+  };
+  inp.click();
+}
+function showHelp() {
+  openSheet(`<h2>Gyorsbillentyűk</h2>
+  <table class="keys">
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Előző / következő poszt a megnyitott nézetben</td></tr>
+    <tr><td><kbd>A</kbd></td><td>Jóváhagyás (ügyfél)</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Módosítás kérése</td></tr>
+    <tr><td><kbd>P</kbd></td><td>Megjegyzés a képre</td></tr>
+    <tr><td><kbd>C</kbd></td><td>Hozzászólás mező</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Bezárás</td></tr>
+  </table>`);
+}
+
+/* ---------- Eszköztár ---------- */
+function renderBar(view, extra = "") {
+  const f = S.filters;
+  const chains = [["all", "Mind"], ["CBA", "CBA"], ["Príma", "Príma"], ["Közös", "Közös"]];
+  const titles = { attekintes: "Áttekintés", naptar: "Naptár", lista: "Lista", feed: "Feed-előnézet", tabla: "Munkafolyamat" };
+  const showFilters = view !== "attekintes";
+  $("#bar").innerHTML = `
+    <div class="bar-l"><h1>${titles[view] || ""}</h1>${extra}</div>
+    ${showFilters ? `<div class="bar-r">
+      ${view !== "feed" ? `<div class="seg sm">${chains.map(([k, l]) => `<label><input type="radio" name="fc" value="${k}" ${f.chain === k ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>` : ""}
+      <select id="ff" aria-label="Formátum"><option value="all">Minden formátum</option><option value="statik" ${f.format === "statik" ? "selected" : ""}>Statikus</option><option value="videó" ${f.format === "videó" ? "selected" : ""}>Videó</option></select>
+      ${!["tabla", "feed"].includes(view) ? `<select id="fs" aria-label="Státusz"><option value="all">Minden státusz</option>${STATUS_ORDER.map((s) => `<option value="${s}" ${f.status === s ? "selected" : ""}>${STATUS[s].label}</option>`).join("")}</select>` : ""}
+      <label class="tgl"><input type="checkbox" id="fm" ${f.mine ? "checked" : ""}><span>Rám vár</span></label>
+      <input type="search" id="fq" placeholder="Keresés…" value="${esc(f.q)}">
+    </div>` : ""}`;
+  if (!showFilters) return;
+  $$("input[name=fc]").forEach((r) => r.addEventListener("change", () => { f.chain = r.value; route(); }));
+  $("#ff").addEventListener("change", (e) => { f.format = e.target.value; route(); });
+  $("#fs")?.addEventListener("change", (e) => { f.status = e.target.value; route(); });
+  $("#fm").addEventListener("change", (e) => { f.mine = e.target.checked; route(); });
+  let t; $("#fq").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { f.q = e.target.value; route(true); }, 200); });
+}
+
+/* ---------- Útválasztás ---------- */
+function parseHash() { const parts = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent); return { view: parts[0] || "attekintes", arg: parts[1], post: parts[0] === "poszt" ? parts[1] : null }; }
+let lastView = "attekintes", lastArg;
+function route(keepFocus) {
+  if (!S.user || !$("#view")) return;
+  const h = parseHash();
+  let view = h.view, arg = h.arg;
+  if (view === "poszt") { view = lastView; arg = lastArg; }
+  else { lastView = view; lastArg = arg; }
+  $$(".nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === view));
+  const focusSearch = keepFocus && document.activeElement?.id === "fq";
+  const caret = focusSearch ? document.activeElement.selectionStart : 0;
+  if (!keepFocus || !focusSearch) renderBar(view, barExtra(view, arg));
+  const v = $("#view");
+  v.className = "view v-" + view;
+  ({ attekintes: viewOverview, naptar: viewCalendar, lista: viewList, feed: viewFeed, tabla: viewBoard }[view] || viewOverview)(v, arg);
+  hydrate(v);
+  if (focusSearch) { const q = $("#fq"); q.focus(); q.setSelectionRange(caret, caret); }
+  if (h.post && S.byId[h.post]) openPost(h.post); else if (!h.post && S.openId) closePost(true);
+}
+function barExtra(view, arg) {
+  if (view === "naptar") {
+    const months = S.data.meta.months;
+    const cur = arg && months.includes(arg) ? arg : defaultMonth();
+    return `<div class="months">${months.map((mm) => { const [y, m] = mm.split("-").map(Number); return `<a href="#/naptar/${mm}" class="${mm === cur ? "on" : ""}">${MONTHS[m - 1]}</a>`; }).join("")}</div>`;
+  }
+  if (view === "feed") {
+    const cur = arg === "Príma" ? "Príma" : "CBA";
+    return `<div class="months"><a href="#/feed/CBA" class="${cur === "CBA" ? "on" : ""}">CBA</a><a href="#/feed/Príma" class="${cur === "Príma" ? "on" : ""}">Príma</a></div>`;
+  }
+  return "";
+}
+function defaultMonth() {
+  const months = S.data.meta.months;
+  const firstOpen = S.posts.find((p) => ["client", "changes"].includes(st(p.id).status));
+  const t = today(); const mm = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}`;
+  if (months.includes(mm)) return mm;
+  return firstOpen ? firstOpen.date.slice(0, 7) : months[0];
+}
+function softRefresh() {
+  renderSyncBadge();
+  const typing = document.activeElement && ["TEXTAREA", "INPUT"].includes(document.activeElement.tagName) && document.activeElement.value;
+  if (typing) return;
+  const scroll = $("#view")?.scrollTop;
+  route(true);
+  if ($("#view")) $("#view").scrollTop = scroll;
+  if (S.openId) renderModalSide();
+}
+
+/* ---------- Áttekintés ---------- */
+function eventLabel(e) {
+  const sc = (e.data?.scope || []).map((x) => x === "copy" ? "szöveg" : "vizuál").join(" + ");
+  switch (e.type) {
+    case "approve": return `jóváhagyta${sc ? ` (${sc})` : ""}`;
+    case "changes": return `módosítást kért${sc ? ` (${sc})` : ""}`;
+    case "status": return `státusz: ${STATUS[e.data?.to]?.label || e.data?.to}`;
+    case "caption": return "új szövegváltozatot töltött fel";
+    case "pin": return "megjegyzést tett a képre";
+    case "resolve": return "megoldottnak jelölt egy megjegyzést";
+    default: return e.data?.suggestion ? "szövegjavaslatot küldött" : "hozzászólt";
+  }
+}
+function viewOverview(v) {
+  const posts = S.posts, total = posts.length;
+  const count = Object.fromEntries(STATUS_ORDER.map((s) => [s, 0]));
+  posts.forEach((p) => count[st(p.id).status]++);
+  const done = count.approved + count.scheduled + count.published;
+  const copyDone = posts.filter((p) => st(p.id).copyOK).length;
+  const isClient = S.user.role === "client";
+  const waiting = posts.filter(needsMe).sort((a, b) => a.date.localeCompare(b.date));
+  const t = today();
+  const upcoming = posts.filter((p) => { const dd = diffDays(dueOf(p), t); return dd >= -3 && dd <= 14 && !["approved", "scheduled", "published"].includes(st(p.id).status); });
+  const checks = posts.filter((p) => p.check);
+  const recent = S.events.filter((e) => e.type !== "resolve" && (!e.internal || !isClient)).slice(-12).reverse();
+  const m = S.data.meta;
+  const bar = STATUS_ORDER.filter((s) => count[s]).map((s) => `<i class="${STATUS[s].cls}" style="flex:${count[s]}" title="${STATUS[s].label}: ${count[s]}"></i>`).join("");
+  const nextDue = waiting.length ? dueOf(waiting[0]) : null;
+  v.innerHTML = `
+  <div class="ov">
+    <section class="hero">
+      <div class="hero-txt">
+        <p class="eyebrow">${esc(m.client)} · ${esc(m.orderCode)}</p>
+        <h2>Szia, ${esc(S.user.name.split(" ").slice(-1)[0])}!</h2>
+        <p class="lead">${waiting.length
+          ? `<b>${waiting.length} poszt</b> vár rád${nextDue ? `, a legközelebbi határidő <b>${fmtDate(nextDue)}</b>` : "."}`
+          : "Most semmi nem vár rád. Ha jön új anyag, itt látod először."}</p>
+        <p class="muted small">${esc(m.rhythm)}. Jóváhagyási határidő: a megjelenés előtt ${m.dueDays} nappal.</p>
+        ${waiting.length ? `<a class="btn primary" href="#/poszt/${esc(waiting[0].id)}">${isClient ? "Jóváhagyás indítása" : "Következő teendő"} ${ICON.right}</a>` : ""}
+      </div>
+      <div class="hero-stats">
+        <div class="big-num"><b>${done}</b><span>/ ${total}</span></div>
+        <p>poszt teljesen jóváhagyva</p>
+        <div class="stackbar">${bar}</div>
+        <ul class="legend">${STATUS_ORDER.filter((s) => count[s]).map((s) => `<li><i class="${STATUS[s].cls}"></i>${STATUS[s].label}<b>${count[s]}</b></li>`).join("")}</ul>
+        <p class="muted small">Szövegek: ${copyDone} / ${total} jóváhagyva</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <header><h3>${isClient ? "Jóváhagyásra vár" : "Teendők"}</h3><span class="count">${waiting.length}</span></header>
+      ${waiting.length ? `<div class="rows">${waiting.slice(0, 8).map(rowMini).join("")}</div>${waiting.length > 8 ? `<a class="more" href="#/lista" data-mine="1">Mind a ${waiting.length} megnyitása ${ICON.right}</a>` : ""}` : `<p class="empty">Nincs nyitott teendő.</p>`}
+    </section>
+
+    <section class="card">
+      <header><h3>Közelgő határidők</h3><span class="count">${upcoming.length}</span></header>
+      ${upcoming.length ? `<div class="rows">${upcoming.slice(0, 8).map(rowMini).join("")}</div>` : `<p class="empty">A következő két hétben nincs lejáró jóváhagyás.</p>`}
+    </section>
+
+    <section class="card">
+      <header><h3>Egyeztetendő pontok</h3><span class="count">${checks.length}</span></header>
+      <div class="checks">${checks.map((p) => `<a href="#/poszt/${esc(p.id)}" class="chk-row"><span class="pid">${esc(p.id)}</span><span>${esc(p.check)}</span></a>`).join("")}</div>
+    </section>
+
+    <section class="card">
+      <header><h3>Legutóbbi aktivitás</h3></header>
+      ${recent.length ? `<ul class="feed-act">${recent.map((e) => `<li>${avatar(e)}<div><p><b>${esc(e.author)}</b> ${eventLabel(e)} · <a href="#/poszt/${esc(e.post_id)}">${esc(S.byId[e.post_id]?.title || e.post_id)}</a></p>${e.body && e.type !== "caption" ? `<q>${esc(e.body.slice(0, 160))}${e.body.length > 160 ? "…" : ""}</q>` : ""}<small>${fmtTime(e.created_at)}${e.internal ? " · belső" : ""}</small></div></li>`).join("")}</ul>` : `<p class="empty">Még nincs visszajelzés. Az első jóváhagyás vagy hozzászólás itt jelenik meg.</p>`}
+    </section>
+  </div>`;
+  $(".more[data-mine]", v)?.addEventListener("click", () => { S.filters.mine = true; });
+}
+function dueLabel(p) {
+  const d = st(p.id);
+  if (["approved", "scheduled", "published"].includes(d.status)) return "";
+  const dd = diffDays(dueOf(p), today());
+  if (dd < 0) return `<span class="due late">Határidő lejárt (${fmtDate(dueOf(p))})</span>`;
+  if (dd === 0) return `<span class="due soon">Határidő ma</span>`;
+  if (dd <= 3) return `<span class="due soon">Határidő: ${dd} nap</span>`;
+  return `<span class="due">Határidő: ${fmtDate(dueOf(p))}</span>`;
+}
+function rowMini(p) {
+  const d = st(p.id);
+  return `<a class="row-mini" href="#/poszt/${esc(p.id)}">
+    ${thumbImg(p)}
+    <span class="rm-main"><b>${esc(p.title)}</b><small>${fmtDate(pd(p.date), true)} · ${chainTag(p.chain)} · ${esc(p.format)}</small></span>
+    <span class="rm-side">${statusPill(d.status)}${dueLabel(p)}</span>
+  </a>`;
+}
+
+/* ---------- Naptár ---------- */
+function viewCalendar(v, arg) {
+  const months = S.data.meta.months;
+  const mm = arg && months.includes(arg) ? arg : defaultMonth();
+  const [y, m] = mm.split("-").map(Number);
+  const first = new Date(y, m - 1, 1);
+  const start = addDays(first, -((first.getDay() + 6) % 7));
+  const list = filtered();
+  const byDate = {};
+  list.forEach((p) => (byDate[p.date] ||= []).push(p));
+  const t = today();
+  let cells = "";
+  for (let i = 0; i < 42; i++) {
+    const d = addDays(start, i);
+    if (i >= 35 && d.getMonth() !== m - 1) break;
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const ps = byDate[key] || [];
+    cells += `<div class="cell ${d.getMonth() !== m - 1 ? "out" : ""} ${+d === +t ? "today" : ""}">
+      <span class="dn">${d.getDate()}</span>
+      ${ps.map((p) => { const s = st(p.id); return `<a class="cchip ${STATUS[s.status].cls}" href="#/poszt/${esc(p.id)}" title="${esc(p.title)}">
+        ${thumbImg(p)}
+        <span class="cc-txt"><span class="cc-top">${chainTag(p.chain)}${fmtIcon(p.format)}${s.openComments ? `<em class="cnt">${ICON.chat}${s.openComments}</em>` : ""}</span><b>${esc(p.title)}</b><span class="cc-st"><i></i>${STATUS[s.status].short}</span></span>
+      </a>`; }).join("")}
+    </div>`;
+  }
+  const monthPosts = list.filter((p) => p.date.startsWith(mm));
+  const appr = monthPosts.filter((p) => ["approved", "scheduled", "published"].includes(st(p.id).status)).length;
+  v.innerHTML = `
+    <div class="cal-head"><h2>${MONTHS[m - 1]} ${y}</h2><p class="muted">${monthPosts.length} poszt · ${appr} jóváhagyva</p></div>
+    <div class="cal">
+      ${["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"].map((d) => `<div class="wd">${d}</div>`).join("")}
+      ${cells}
+    </div>
+    <div class="cal-agenda">${monthPosts.map(rowMini).join("") || `<p class="empty">Ebben a hónapban nincs a szűrésnek megfelelő poszt.</p>`}</div>`;
+}
+
+/* ---------- Lista ---------- */
+function viewList(v) {
+  const list = filtered();
+  const isClient = S.user.role === "client";
+  S.selected.forEach((id) => { if (!list.find((p) => p.id === id)) S.selected.delete(id); });
+  v.innerHTML = `
+    <div class="bulk ${S.selected.size ? "on" : ""}" id="bulk">
+      <span><b id="bulk-n">${S.selected.size}</b> kijelölve</span>
+      ${isClient ? `<button class="btn ok sm" data-bulk="approve">${ICON.check} Jóváhagyom mindet</button>` : `<button class="btn sm" data-bulk="client">Ügyfélnek küldés</button><button class="btn sm" data-bulk="scheduled">Időzítve</button><button class="btn sm" data-bulk="published">Megjelent</button>`}
+      <button class="btn ghost sm" data-bulk="clear">Kijelölés törlése</button>
+    </div>
+    <div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th class="c-chk"><input type="checkbox" id="chk-all" aria-label="Összes kijelölése"></th><th>Poszt</th><th>Megjelenés</th><th>Lánc</th><th>Formátum</th><th>Pillér</th><th>Jóváhagyás</th><th>Státusz</th><th class="c-n">${ICON.chat}</th></tr></thead>
+      <tbody>${list.map((p) => { const d = st(p.id); return `<tr data-id="${esc(p.id)}" class="${S.selected.has(p.id) ? "sel" : ""}">
+        <td class="c-chk"><input type="checkbox" data-chk="${esc(p.id)}" ${S.selected.has(p.id) ? "checked" : ""} aria-label="Kijelölés"></td>
+        <td class="c-post">${thumbImg(p)}<span><b>${esc(p.title)}</b><small>${esc(p.id)} · ${esc(p.headline || "")}</small></span></td>
+        <td class="c-date"><b>${fmtDate(pd(p.date))}</b><small>${DAYS[pd(p.date).getDay()]}</small>${dueLabel(p)}</td>
+        <td>${chainTag(p.chain)}</td>
+        <td class="c-fmt">${fmtIcon(p.format)} ${esc(p.format)}</td>
+        <td class="c-pil">${esc(p.pillar)}</td>
+        <td class="c-ab">${approvalBadges(p)}</td>
+        <td>${statusPill(d.status)}</td>
+        <td class="c-n">${d.openComments || ""}</td>
+      </tr>`; }).join("")}</tbody>
+    </table></div>
+    ${list.length ? "" : `<p class="empty">Nincs a szűrésnek megfelelő poszt.</p>`}`;
+  const sync = () => {
+    $("#bulk-n").textContent = S.selected.size;
+    $("#bulk").classList.toggle("on", S.selected.size > 0);
+    $$("tr[data-id]", v).forEach((tr) => tr.classList.toggle("sel", S.selected.has(tr.dataset.id)));
+  };
+  $$("[data-chk]", v).forEach((c) => c.addEventListener("change", () => { c.checked ? S.selected.add(c.dataset.chk) : S.selected.delete(c.dataset.chk); sync(); }));
+  $("#chk-all").addEventListener("change", (e) => { $$("[data-chk]", v).forEach((c) => { c.checked = e.target.checked; c.checked ? S.selected.add(c.dataset.chk) : S.selected.delete(c.dataset.chk); }); sync(); });
+  $$("tbody tr", v).forEach((tr) => tr.addEventListener("click", (e) => { if (e.target.closest(".c-chk")) return; location.hash = "#/poszt/" + tr.dataset.id; }));
+  $$("[data-bulk]", v).forEach((b) => b.addEventListener("click", async () => {
+    const a = b.dataset.bulk;
+    if (a === "clear") { S.selected.clear(); sync(); $("#chk-all").checked = false; $$("[data-chk]", v).forEach((c) => (c.checked = false)); return; }
+    const ids = [...S.selected];
+    if (a === "approve") {
+      if (!confirm(`${ids.length} poszt jóváhagyása (szöveg + elkészült vizuál)?`)) return;
+      for (const id of ids) await addEvent(id, "approve", "", { scope: hasVisual(S.byId[id]) ? ["copy", "visual"] : ["copy"], bulk: true });
+      toast(`${ids.length} poszt jóváhagyva.`, "ok");
+    } else {
+      for (const id of ids) await addEvent(id, "status", "", { from: st(id).status, to: a, bulk: true });
+      toast(`${ids.length} poszt: ${STATUS[a].label}.`, "ok");
+    }
+    S.selected.clear(); route();
+  }));
+}
+
+/* ---------- Feed-előnézet ---------- */
+function viewFeed(v, arg) {
+  const chain = arg === "Príma" ? "Príma" : "CBA";
+  const list = S.posts.filter((p) => p.chain === chain || p.chain === "Közös").filter((p) => S.filters.format === "all" || p.format === S.filters.format).slice().reverse();
+  const handle = chain;
+  v.innerHTML = `
+  <div class="feedwrap">
+    <div class="phone">
+      <div class="ig-top"><b>${handle}</b><span>${ICON.more}</span></div>
+      <div class="ig-prof">
+        <div class="ig-av">${chainTag(chain)}</div>
+        <div class="ig-nums"><span><b>${list.length}</b>tervezett bejegyzés</span><span><b>${list.filter((p) => ["approved", "scheduled", "published"].includes(st(p.id).status)).length}</b>jóváhagyva</span></div>
+      </div>
+      <p class="ig-bio"><b>${chain}</b><br>HELLO! saját márka · 2027. január–május tervezett rácsa</p>
+      <div class="ig-tabs"><span class="on">${ICON.grid}</span><span>${fmtIcon("videó")}</span></div>
+      <div class="ig-grid">${list.map((p) => { const s = st(p.id); return `<a href="#/poszt/${esc(p.id)}" class="ig-cell ${STATUS[s.status].cls}">${thumbImg(p)}${p.format === "videó" ? `<span class="ig-v">${fmtIcon("videó")}</span>` : ""}${(p.slides || []).length > 1 || (p.carousel || []).length ? `<span class="ig-v car">▣</span>` : ""}<span class="ig-st"><i></i></span><span class="ig-d">${fmtDate(pd(p.date))}</span></a>`; }).join("")}</div>
+    </div>
+    <aside class="feed-side card">
+      <h3>Így áll össze a ${chain} rács</h3>
+      <p class="muted">A legfrissebb poszt van elöl, ahogy az Instagramon is. A hétfői közös HELLO! posztok mindkét lánc rácsában szerepelnek.</p>
+      <ul class="legend col">${["client", "changes", "approved", "draft"].map((s) => `<li><i class="${STATUS[s].cls}"></i>${STATUS[s].label}</li>`).join("")}</ul>
+      <p class="muted small">A szürke csempéknél a kép még készül, a szöveg már véleményezhető.</p>
+    </aside>
+  </div>`;
+}
+
+/* ---------- Munkafolyamat (kanban) ---------- */
+function viewBoard(v) {
+  const list = filtered();
+  const isAgency = S.user.role === "agency";
+  const cols = STATUS_ORDER;
+  v.innerHTML = `<div class="board">${cols.map((s) => {
+    const ps = list.filter((p) => st(p.id).status === s);
+    return `<div class="kcol" data-col="${s}">
+      <header class="${STATUS[s].cls}"><i></i><b>${STATUS[s].label}</b><span>${ps.length}</span></header>
+      <div class="col-body">${ps.map((p) => { const d = st(p.id); return `<a class="kcard" href="#/poszt/${esc(p.id)}" draggable="${isAgency}" data-id="${esc(p.id)}">
+        ${thumbImg(p)}
+        <div><span class="cc-top">${chainTag(p.chain)}${fmtIcon(p.format)}<small>${fmtShort(pd(p.date))}</small></span><b>${esc(p.title)}</b>
+        <span class="k-foot">${approvalBadges(p)}${d.openComments ? `<em class="cnt">${ICON.chat}${d.openComments}</em>` : ""}</span></div>
+      </a>`; }).join("") || `<p class="col-empty">—</p>`}</div>
+    </div>`; }).join("")}</div>
+    ${isAgency ? `<p class="muted small board-hint">Húzd a kártyákat az oszlopok között a státusz módosításához.</p>` : ""}`;
+  if (!isAgency) return;
+  $$(".kcard", v).forEach((c) => c.addEventListener("dragstart", (e) => { e.dataTransfer.setData("text/plain", c.dataset.id); c.classList.add("drag"); }));
+  $$(".kcard", v).forEach((c) => c.addEventListener("dragend", () => c.classList.remove("drag")));
+  $$(".kcol", v).forEach((col) => {
+    col.addEventListener("dragover", (e) => { e.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave", () => col.classList.remove("over"));
+    col.addEventListener("drop", async (e) => {
+      e.preventDefault(); col.classList.remove("over");
+      const id = e.dataTransfer.getData("text/plain"); const to = col.dataset.col;
+      if (!id || st(id).status === to) return;
+      await addEvent(id, "status", "", { from: st(id).status, to });
+      toast(`${S.byId[id].title}: ${STATUS[to].label}`, "ok"); route();
+    });
+  });
+}
+
+/* ---------- Poszt részletek (modal) ---------- */
+function navList() { const l = filtered(); return l.find((p) => p.id === S.openId) ? l : S.posts; }
+function openPost(id) {
+  const isNew = S.openId !== id;
+  S.openId = id;
+  if (isNew) { S.slide = 0; S.pinMode = false; S.modalTab = "feedback"; const p = S.byId[id]; S.preview = defaultPreview(p); }
+  const p = S.byId[id];
+  const root = $("#modal-root");
+  if (!root.firstChild) {
+    root.innerHTML = `<div class="mo" role="dialog" aria-modal="true"><div class="mo-in" id="mo-in"></div></div>`;
+    $(".mo", root).addEventListener("mousedown", (e) => { if (e.target.classList.contains("mo")) closePost(); });
+    document.body.classList.add("noscroll");
+  }
+  const list = navList(); const i = list.findIndex((x) => x.id === id);
+  const prev = list[i - 1], next = list[i + 1];
+  $("#mo-in").innerHTML = `
+    <header class="mo-head">
+      <div class="mo-nav">
+        <button class="icon" id="mo-prev" ${prev ? "" : "disabled"} title="Előző (←)">${ICON.left}</button>
+        <span class="muted small">${i + 1} / ${list.length}</span>
+        <button class="icon" id="mo-next" ${next ? "" : "disabled"} title="Következő (→)">${ICON.right}</button>
+      </div>
+      <div class="mo-title"><span class="pid">${esc(p.id)}</span><h2>${esc(p.title)}</h2></div>
+      <button class="icon" id="mo-close" title="Bezárás (Esc)">${ICON.close}</button>
+    </header>
+    <div class="mo-body">
+      <div class="mo-prev" id="mo-preview"></div>
+      <div class="mo-side" id="mo-side"></div>
+    </div>`;
+  $("#mo-close").onclick = () => closePost();
+  $("#mo-prev").onclick = () => prev && (location.hash = "#/poszt/" + prev.id);
+  $("#mo-next").onclick = () => next && (location.hash = "#/poszt/" + next.id);
+  renderPreview(); renderModalSide();
+}
+function closePost(silent) {
+  S.openId = null; $("#modal-root").innerHTML = ""; document.body.classList.remove("noscroll");
+  if (!silent) history.replaceState(null, "", `#/${lastView}${lastArg ? "/" + lastArg : ""}`);
+  route(true);
+}
+function defaultPreview(p) {
+  const pl = (p.platforms || []).join(" ").toLowerCase();
+  if (p.format === "videó") return pl.includes("tiktok") && !pl.includes("reels") ? "tiktok" : "reels";
+  return "ig";
+}
+function slidesOf(p) { return p.slides && p.slides.length ? p.slides : (p.image ? [p.image] : []); }
+function renderPreview() {
+  const p = S.byId[S.openId]; const d = st(p.id);
+  const slides = slidesOf(p);
+  const s = Math.min(S.slide, Math.max(0, slides.length - 1));
+  const modes = p.format === "videó" ? [["reels", "Reels"], ["tiktok", "TikTok"], ["fbr", "Facebook Reels"]] : [["ig", "Instagram"], ["fb", "Facebook"]];
+  const mode = modes.find((x) => x[0] === S.preview) ? S.preview : modes[0][0];
+  const vertical = ["reels", "tiktok", "fbr"].includes(mode);
+  const chainName = p.chain === "Közös" ? "CBA · Príma" : p.chain;
+  const pins = d.pins.filter((x) => (x.data?.slide || 0) === s);
+  const media = slides.length
+    ? `<div class="stage ${S.pinMode ? "pinning" : ""}" id="stage"><img data-src="${esc(slides[s])}" alt="${esc(p.title)}">
+        ${pins.map((x) => `<button class="pinm ${x.resolved ? "res" : ""}" style="left:${x.data.x}%;top:${x.data.y}%" data-pin="${esc(x.id)}" title="${esc(x.body)}">${x.n}</button>`).join("")}
+        ${slides.length > 1 ? `<button class="sl sl-l" ${s ? "" : "disabled"} data-sl="-1">${ICON.left}</button><button class="sl sl-r" ${s < slides.length - 1 ? "" : "disabled"} data-sl="1">${ICON.right}</button><div class="dots">${slides.map((_, k) => `<i class="${k === s ? "on" : ""}"></i>`).join("")}</div>` : ""}
+        ${p.format === "videó" ? `<span class="vbadge">${fmtIcon("videó")} Kulcskép · ${esc((p.size || "").split(",").pop().trim() || "videó")}</span>` : ""}
+      </div>`
+    : `<div class="stage empty-stage"><div class="ph-big"><span class="hb-bubble">${esc(p.headline || p.title)}</span>${p.sub ? `<small>${esc(p.sub)}</small>` : ""}<em>A vizuál még készül. A szöveg már véleményezhető.</em></div></div>`;
+  const cap = `<p class="cap"><b>${esc(chainName.toLowerCase().replace(/ · /g, "_").replace("príma", "prima"))}</b> ${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>`;
+  let frame;
+  if (mode === "ig") frame = `<div class="pv pv-ig"><div class="pv-h"><span class="pv-av">${chainTag(p.chain === "Közös" ? "CBA" : p.chain)}</span><b>${esc(chainName)}</b>${ICON.more}</div>${media}<div class="pv-act">${ICON.heart}${ICON.chat}${ICON.share}<span></span>${ICON.save}</div>${cap}</div>`;
+  else if (mode === "fb") frame = `<div class="pv pv-fb"><div class="pv-h"><span class="pv-av">${chainTag(p.chain === "Közös" ? "CBA" : p.chain)}</span><span><b>${esc(chainName)}</b><small>${fmtDate(pd(p.date))} · 🌐</small></span>${ICON.more}</div><p class="cap fb">${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>${media}<div class="pv-fbact"><span>👍 Tetszik</span><span>💬 Hozzászólás</span><span>↗ Megosztás</span></div></div>`;
+  else frame = `<div class="pv pv-v ${mode}">${media}<div class="pv-vover"><b>${esc(chainName)}</b><p>${esc(d.caption.split("\n")[0])}</p><small>${esc(p.hashtags || "")}</small></div><div class="pv-vside">${ICON.heart}${ICON.chat}${ICON.share}</div></div>`;
+  $("#mo-preview").innerHTML = `
+    <div class="pv-tabs">${modes.map(([k, l]) => `<button class="${k === mode ? "on" : ""}" data-pv="${k}">${l}</button>`).join("")}
+      ${slides.length ? `<button class="pinbtn ${S.pinMode ? "on" : ""}" id="pin-toggle" title="Megjegyzés a képre (P)">${ICON.pin}<span>${S.pinMode ? "Kattints a képre" : "Megjegyzés a képre"}</span></button>` : ""}
+    </div>
+    <div class="pv-wrap ${vertical ? "vert" : ""}">${frame}</div>
+    ${p.format === "videó" && p.storyboard?.length ? `<div class="sb"><h4>Storyboard</h4><ol>${p.storyboard.map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.s)}</span></li>`).join("")}</ol></div>` : ""}
+    ${p.carousel?.length ? `<div class="sb"><h4>Karusszel diák</h4><ol>${p.carousel.map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>` : ""}`;
+  hydrate($("#mo-preview"));
+  $$("[data-pv]").forEach((b) => b.onclick = () => { S.preview = b.dataset.pv; renderPreview(); });
+  $$("[data-sl]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); S.slide = s + +b.dataset.sl; renderPreview(); });
+  $("#pin-toggle")?.addEventListener("click", () => { S.pinMode = !S.pinMode; renderPreview(); });
+  $$(".pinm").forEach((b) => b.onclick = (e) => { e.stopPropagation(); S.modalTab = "feedback"; renderModalSide(); const el = $(`[data-cid="${b.dataset.pin}"]`); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400); } });
+  const stage = $("#stage");
+  if (stage) stage.addEventListener("click", (e) => {
+    if (!S.pinMode || e.target.closest(".pinm,.sl")) return;
+    const img = $("img", stage).getBoundingClientRect();
+    const x = ((e.clientX - img.left) / img.width) * 100, y = ((e.clientY - img.top) / img.height) * 100;
+    if (x < 0 || x > 100 || y < 0 || y > 100) return;
+    pinPrompt(stage, x, y, s);
+  });
+}
+function pinPrompt(stage, x, y, slide) {
+  $$(".pin-pop").forEach((n) => n.remove());
+  const pop = document.createElement("div");
+  pop.className = "pin-pop";
+  pop.style.left = Math.min(x, 70) + "%"; pop.style.top = Math.min(y, 80) + "%";
+  pop.innerHTML = `<span class="pinm new" style="position:static">+</span><textarea placeholder="Mi a gond ezen a ponton?" rows="3"></textarea><div><button class="btn ghost sm" data-x>Mégse</button><button class="btn primary sm" data-ok>Mentés</button></div>`;
+  stage.appendChild(pop);
+  const ta = $("textarea", pop); ta.focus();
+  pop.addEventListener("click", (e) => e.stopPropagation());
+  $("[data-x]", pop).onclick = () => pop.remove();
+  const save = async () => {
+    const body = ta.value.trim(); if (!body) { ta.focus(); return; }
+    await addEvent(S.openId, "pin", body, { x: +x.toFixed(2), y: +y.toFixed(2), slide }, S.user.role === "agency" && $("#internal-flag")?.checked);
+    S.pinMode = false; S.modalTab = "feedback"; renderPreview(); renderModalSide(); route(true);
+  };
+  $("[data-ok]", pop).onclick = save;
+  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) save(); if (e.key === "Escape") { e.stopPropagation(); pop.remove(); } });
+}
+
+function renderModalSide() {
+  const p = S.byId[S.openId]; if (!p) return;
+  const d = st(p.id);
+  const isClient = S.user.role === "client", isAgency = !isClient;
+  const vis = hasVisual(p);
+  const fullyOK = vis ? d.copyOK && d.visualOK : d.copyOK;
+  const tabs = [["feedback", `Visszajelzés${d.openComments ? ` <em>${d.openComments}</em>` : ""}`], ["copy", `Szöveg <em class="v">v${d.versions.length}</em>`], ["details", "Részletek"], ...(isAgency ? [["internal", "Gyártás"]] : []), ["log", "Előzmények"]];
+  if (!tabs.find((t) => t[0] === S.modalTab)) S.modalTab = "feedback";
+  let actions = "";
+  if (isClient) {
+    actions = fullyOK
+      ? `<div class="done-box">${ICON.check}<span><b>${vis ? "Jóváhagyva" : "A szöveg jóváhagyva"}</b><small>${vis ? "Köszönjük! Innen mi visszük tovább." : "A vizuált külön küldjük jóváhagyásra."}</small></span><button class="btn ghost sm" id="act-changes">Mégis módosítanék</button></div>`
+      : `<div class="act-row">
+          <div class="split"><button class="btn ok" id="act-approve">${ICON.check} ${vis ? "Jóváhagyom" : "A szöveget jóváhagyom"}</button>${vis ? `<button class="btn ok caret" id="act-approve-more" aria-label="Részleges jóváhagyás">▾</button>` : ""}</div>
+          <button class="btn danger-ghost" id="act-changes">Módosítást kérek</button>
+        </div>`;
+  } else {
+    const nextMap = { draft: "client", internal: "client", changes: "client", client: "approved", approved: "scheduled", scheduled: "published" };
+    const nxt = nextMap[d.status];
+    actions = `<div class="act-row">
+      ${nxt ? `<button class="btn primary" id="act-next" data-to="${nxt}">${nxt === "client" ? (d.status === "changes" ? "Javítva, újra ügyfélnek" : "Ügyfélnek küldés") : nxt === "approved" ? "Jóváhagyottnak jelölöm" : STATUS[nxt].label}</button>` : ""}
+      <select id="act-status" aria-label="Státusz">${STATUS_ORDER.map((s) => `<option value="${s}" ${s === d.status ? "selected" : ""}>${STATUS[s].label}</option>`).join("")}</select>
+    </div>`;
+  }
+  let body = "";
+  if (S.modalTab === "feedback") body = sideFeedback(p, d);
+  if (S.modalTab === "copy") body = sideCopy(p, d);
+  if (S.modalTab === "details") body = sideDetails(p, d);
+  if (S.modalTab === "internal") body = sideInternal(p);
+  if (S.modalTab === "log") body = sideLog(p, d);
+  $("#mo-side").innerHTML = `
+    <div class="ms-top">
+      <div class="ms-meta">${chainTag(p.chain)}<span>${fmtIcon(p.format)} ${esc(p.format)}</span><span>${fmtDate(pd(p.date), true)}</span></div>
+      <div class="ms-status">${statusPill(d.status, true)}${dueLabel(p)}</div>
+      <div class="ms-ab">${approvalBadges(p)}</div>
+      ${p.check ? `<div class="note-warn">${ICON.warn}<span><b>Egyeztetendő:</b> ${esc(p.check)}</span></div>` : ""}
+      ${actions}
+    </div>
+    <nav class="ms-tabs">${tabs.map(([k, l]) => `<button class="${k === S.modalTab ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")}</nav>
+    <div class="ms-body" id="ms-body">${body}</div>
+    ${S.modalTab === "feedback" ? composer(isAgency) : ""}`;
+  hydrate($("#mo-side"));
+  $$("[data-tab]").forEach((b) => b.onclick = () => { S.modalTab = b.dataset.tab; renderModalSide(); });
+  bindSide(p, d);
+  const mb = $("#ms-body"); if (S.modalTab === "feedback" && mb) mb.scrollTop = mb.scrollHeight;
+}
+function composer(isAgency) {
+  return `<form class="composer" id="composer">
+    <textarea id="c-text" rows="2" placeholder="Írj hozzászólást… (Ctrl+Enter: küldés)"></textarea>
+    <div class="c-row">
+      ${isAgency ? `<label class="tgl sm"><input type="checkbox" id="internal-flag"><span>Belső (az ügyfél nem látja)</span></label>` : `<span class="muted small">A hozzászólást a DOUPLA és a CBA csapata is látja.</span>`}
+      <button class="btn primary sm" type="submit">${ICON.send} Küldés</button>
+    </div>
+  </form>`;
+}
+function commentHtml(c) {
+  const p = S.byId[c.post_id];
+  if (c.system && c.type !== "changes") {
+    return `<li class="sys ${c.type}" data-cid="${esc(c.id)}">${c.type === "approve" ? ICON.check : c.type === "caption" ? ICON.edit : ""}<span><b>${esc(c.author)}</b> ${eventLabel(c)}${c.body && c.type !== "caption" ? `: „${esc(c.body)}”` : ""}${c.data?.note ? ` <i>(${esc(c.data.note)})</i>` : ""}</span><small>${fmtTime(c.created_at)}</small></li>`;
+  }
+  const sug = c.data?.suggestion;
+  return `<li class="cm ${c.type === "changes" ? "chg" : ""} ${c.resolved ? "res" : ""} ${c.internal ? "int" : ""}" data-cid="${esc(c.id)}">
+    ${avatar(c)}
+    <div class="cm-b">
+      <div class="cm-h"><b>${esc(c.author)}</b><small>${esc(c.org || "")} · ${fmtTime(c.created_at)}</small>${c.internal ? `<span class="tag-int">belső</span>` : ""}${c.pinN ? `<span class="tag-pin">${ICON.pin}${c.pinN}</span>` : ""}${c.type === "changes" ? `<span class="tag-chg">Módosítás kérve${c.data?.scope ? ": " + c.data.scope.map((x) => x === "copy" ? "szöveg" : "vizuál").join(" + ") : ""}</span>` : ""}</div>
+      <p>${esc(c.body).replace(/\n/g, "<br>")}</p>
+      ${sug ? `<div class="sug"><small>Szövegjavaslat</small><p>${diffHtml(st(p.id).caption, sug)}</p>${S.user.role === "agency" && !c.resolved ? `<button class="btn sm" data-accept="${esc(c.id)}">Javaslat átvétele új változatként</button>` : ""}</div>` : ""}
+      <div class="cm-f">${c.resolved ? `<span class="muted small">${ICON.check} Megoldva</span>` : `<button class="link" data-resolve="${esc(c.id)}">Megoldva</button>`}</div>
+    </div>
+  </li>`;
+}
+function sideFeedback(p, d) {
+  const items = d.comments;
+  return items.length
+    ? `<ul class="thread">${items.map(commentHtml).join("")}</ul>`
+    : `<div class="empty-thread">${ICON.chat}<p>Még nincs visszajelzés ehhez a poszthoz.</p><small>Hagyd jóvá, kérj módosítást, vagy jelölj meg egy pontot a képen a <b>Megjegyzés a képre</b> gombbal.</small></div>`;
+}
+function sideCopy(p, d) {
+  const isAgency = S.user.role === "agency";
+  const cur = d.versions[d.versions.length - 1];
+  return `
+    <div class="copy-block">
+      <div class="kv"><span>Képen lévő főcím</span><b>${esc(p.headline || "—")}</b></div>
+      ${p.sub ? `<div class="kv"><span>Alcím</span><b>${esc(p.sub)}</b></div>` : ""}
+      <div class="kv col"><span>Poszt szövege · v${cur.v}${cur.at ? ` · ${esc(cur.author)}, ${fmtTime(cur.at)}` : ""}</span>
+        <textarea id="cap-edit" rows="9" ${isAgency ? "" : "readonly"}>${esc(d.caption)}</textarea></div>
+      <div class="kv"><span>Hashtagek</span><b class="tags">${esc(p.hashtags || "—")}</b></div>
+      <div class="copy-act">
+        ${isAgency
+          ? `<input id="cap-note" placeholder="Mit változtattál? (nem kötelező)"><button class="btn primary sm" id="cap-save">Mentés új változatként</button>`
+          : `<button class="btn sm" id="cap-suggest">${ICON.edit} Szövegjavaslatot küldök</button>`}
+      </div>
+      ${d.versions.length > 1 ? `<h4>Változatok</h4><ol class="versions" reversed>${d.versions.slice().reverse().map((v, i, arr) => `<li><div class="v-h"><b>v${v.v}</b><small>${esc(v.author)}${v.at ? " · " + fmtTime(v.at) : " · eredeti"}${v.note ? " · " + esc(v.note) : ""}</small></div>${arr[i + 1] ? `<p>${diffHtml(arr[i + 1].text, v.text)}</p>` : `<p>${esc(v.text).replace(/\n/g, "<br>")}</p>`}</li>`).join("")}</ol>` : ""}
+    </div>`;
+}
+function sideDetails(p) {
+  const row = (k, v) => v ? `<div class="kv"><span>${k}</span><b>${v}</b></div>` : "";
+  return `<div class="details">
+    ${row("Megjelenés", `${fmtDate(pd(p.date), true)}`)}
+    ${row("Jóváhagyási határidő", fmtDate(dueOf(p), true))}
+    ${row("Lánc", chainTag(p.chain) + (p.chain === "Közös" ? " <small class='muted'>ugyanaz a poszt mindkét láncon</small>" : ""))}
+    ${row("Platformok", (p.platforms || []).map((x) => `<span class="chip">${esc(x)}</span>`).join(" "))}
+    ${row("Formátum, méret", `${esc(p.format)} · ${esc(p.size || "")}`)}
+    ${row("Tartalompillér", esc(p.pillar))}
+    ${row("Termék", esc(p.product))}
+    ${row("AI-jelölés", hasVisual(p) ? "Képen „AI-val készült kép” felirat + Meta „AI info” címke" : "A kép elkészülésekor kerül rá")}
+    ${p.storyboard?.length ? `<div class="kv col"><span>Storyboard</span><ol class="sb-list">${p.storyboard.map((x) => `<li><b>${esc(x.t)}</b> ${esc(x.s)}</li>`).join("")}</ol></div>` : ""}
+  </div>`;
+}
+function sideInternal(p) {
+  return `<div class="details">
+    <p class="muted small">Ez a fül csak a DOUPLA-felhasználóknak látszik a felületen.</p>
+    ${p.imageNote ? `<div class="kv col"><span>Képgyártás</span><b>${esc(p.imageNote)}</b></div>` : ""}
+    ${p.openartRefs?.length ? `<div class="kv"><span>OpenArt referenciák</span><b>${p.openartRefs.map((r) => `<span class="chip">@${esc(r)}</span>`).join(" ")}</b></div>` : ""}
+    ${p.imagePrompt ? `<div class="kv col"><span>Képprompt</span><pre>${esc(p.imagePrompt)}</pre><button class="btn sm" data-copy="imagePrompt">Másolás</button></div>` : ""}
+    ${p.videoPrompt ? `<div class="kv col"><span>Videóprompt</span><pre>${esc(p.videoPrompt)}</pre><button class="btn sm" data-copy="videoPrompt">Másolás</button></div>` : ""}
+    <div class="kv"><span>Eredeti státusz</span><b>${esc(p.status || "")}</b></div>
+  </div>`;
+}
+function sideLog(p, d) {
+  const evs = S.events.filter((e) => e.post_id === p.id && (!e.internal || S.user.role === "agency"));
+  return `<ul class="log">
+    ${evs.slice().reverse().map((e) => `<li>${avatar(e)}<span><b>${esc(e.author)}</b> ${eventLabel(e)}${e.internal ? " <span class='tag-int'>belső</span>" : ""}<small>${new Date(e.created_at).toLocaleString("hu-HU")}</small></span></li>`).join("")}
+    <li class="origin"><span class="av av-a">D</span><span><b>DOUPLA</b> elkészítette a posztot<small>${esc(p.status || "")}</small></span></li>
+  </ul>`;
+}
+function bindSide(p, d) {
+  const scopeAll = hasVisual(p) ? ["copy", "visual"] : ["copy"];
+  $("#act-approve")?.addEventListener("click", async () => {
+    await addEvent(p.id, "approve", "", { scope: scopeAll });
+    toast(hasVisual(p) ? "Jóváhagyva. Köszönjük!" : "A szöveg jóváhagyva.", "ok");
+    afterAction(p);
+  });
+  $("#act-approve-more")?.addEventListener("click", (e) => {
+    closePop();
+    const pop = document.createElement("div"); pop.className = "pop";
+    pop.innerHTML = `<button data-s="copy">Csak a szöveget hagyom jóvá</button><button data-s="visual">Csak a vizuált hagyom jóvá</button>`;
+    document.body.appendChild(pop);
+    const r = e.currentTarget.getBoundingClientRect();
+    pop.style.left = Math.max(8, r.right - pop.offsetWidth) + "px"; pop.style.top = r.bottom + 6 + "px";
+    pop.addEventListener("click", async (ev) => { const s = ev.target.dataset.s; if (!s) return; closePop(); await addEvent(p.id, "approve", "", { scope: [s] }); toast(s === "copy" ? "A szöveg jóváhagyva." : "A vizuál jóváhagyva.", "ok"); renderModalSide(); route(true); });
+    setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
+  });
+  $("#act-changes")?.addEventListener("click", () => changesDialog(p));
+  $("#act-next")?.addEventListener("click", async (e) => {
+    const to = e.currentTarget.dataset.to;
+    await addEvent(p.id, "status", "", { from: d.status, to });
+    toast(`Státusz: ${STATUS[to].label}`, "ok"); renderModalSide(); route(true);
+  });
+  $("#act-status")?.addEventListener("change", async (e) => {
+    await addEvent(p.id, "status", "", { from: d.status, to: e.target.value });
+    renderModalSide(); route(true);
+  });
+  $("#composer")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const ta = $("#c-text"); const body = ta.value.trim(); if (!body) return;
+    await addEvent(p.id, "comment", body, {}, $("#internal-flag")?.checked);
+    renderModalSide(); route(true);
+  });
+  $("#c-text")?.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("#composer").requestSubmit(); });
+  $$("[data-resolve]").forEach((b) => b.onclick = async () => { await addEvent(p.id, "resolve", "", { target: b.dataset.resolve }); renderModalSide(); renderPreview(); route(true); });
+  $$("[data-accept]").forEach((b) => b.onclick = async () => {
+    const c = S.events.find((x) => x.id === b.dataset.accept);
+    await addEvent(p.id, "caption", c.data.suggestion, { note: `${c.author} javaslata alapján` });
+    await addEvent(p.id, "resolve", "", { target: c.id });
+    toast("Új szövegváltozat mentve.", "ok"); renderModalSide(); renderPreview(); route(true);
+  });
+  $("#cap-save")?.addEventListener("click", async () => {
+    const t = $("#cap-edit").value.trim();
+    if (!t || t === d.caption) { toast("Nincs változás a szövegben."); return; }
+    await addEvent(p.id, "caption", t, { note: $("#cap-note").value.trim() || undefined });
+    toast(`Mentve: v${st(p.id).versions.length}`, "ok"); renderModalSide(); renderPreview(); route(true);
+  });
+  $("#cap-suggest")?.addEventListener("click", () => suggestDialog(p, d));
+  $$("[data-copy]").forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(p[b.dataset.copy]); toast("Vágólapra másolva."); });
+}
+function afterAction(p) {
+  renderModalSide(); route(true);
+  if (S.user.role !== "client") return;
+  const list = navList(); const i = list.findIndex((x) => x.id === p.id);
+  const nxt = list.slice(i + 1).find(needsMe);
+  if (nxt) {
+    const el = document.createElement("div");
+    el.className = "next-up";
+    el.innerHTML = `<span>Következő jóváhagyandó: <b>${esc(nxt.title)}</b></span><a class="btn sm primary" href="#/poszt/${esc(nxt.id)}">Tovább ${ICON.right}</a>`;
+    $(".ms-top")?.appendChild(el);
+  }
+}
+function openSheet(html, onMount) {
+  const el = document.createElement("div");
+  el.className = "sheet-bg";
+  el.innerHTML = `<div class="sheet">${html}</div>`;
+  document.body.appendChild(el);
+  el.addEventListener("mousedown", (e) => { if (e.target === el) el.remove(); });
+  el.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); el.remove(); } });
+  onMount?.(el);
+  return el;
+}
+function changesDialog(p) {
+  const vis = hasVisual(p);
+  openSheet(`
+    <h2>Módosítást kérek</h2>
+    <p class="muted">${esc(p.title)}</p>
+    <div class="seg">
+      <label><input type="checkbox" name="sc" value="copy" checked><span>Szöveg</span></label>
+      ${vis ? `<label><input type="checkbox" name="sc" value="visual"><span>Vizuál</span></label>` : ""}
+    </div>
+    <label class="fld"><span>Mit változtassunk?</span><textarea id="chg-text" rows="5" placeholder="Minél konkrétabb, annál gyorsabb a javítás. Képen lévő pontot a „Megjegyzés a képre” gombbal is jelölhetsz."></textarea></label>
+    <div class="sheet-act"><button class="btn ghost" data-x>Mégse</button><button class="btn danger" data-ok>Módosítás kérése</button></div>`, (el) => {
+    const ta = $("#chg-text", el); ta.focus();
+    $("[data-x]", el).onclick = () => el.remove();
+    $("[data-ok]", el).onclick = async () => {
+      const body = ta.value.trim(); const scope = $$("input[name=sc]:checked", el).map((x) => x.value);
+      if (!body) { ta.focus(); ta.classList.add("shake"); setTimeout(() => ta.classList.remove("shake"), 500); return; }
+      if (!scope.length) { toast("Jelöld be, mire vonatkozik."); return; }
+      await addEvent(p.id, "changes", body, { scope });
+      el.remove(); toast("Elküldve a DOUPLA csapatának.", "ok"); renderModalSide(); route(true);
+    };
+  });
+}
+function suggestDialog(p, d) {
+  openSheet(`
+    <h2>Szövegjavaslat</h2>
+    <p class="muted">Írd át a szöveget úgy, ahogy szerinted jó. A változtatásokat kiemelve látjuk.</p>
+    <label class="fld"><span>Javasolt szöveg</span><textarea id="sg-text" rows="9">${esc(d.caption)}</textarea></label>
+    <label class="fld"><span>Megjegyzés (nem kötelező)</span><input id="sg-note" placeholder="pl. rövidebb legyen, ne szerepeljen az ár"></label>
+    <div class="sheet-act"><button class="btn ghost" data-x>Mégse</button><button class="btn primary" data-ok>Javaslat küldése</button></div>`, (el) => {
+    $("#sg-text", el).focus();
+    $("[data-x]", el).onclick = () => el.remove();
+    $("[data-ok]", el).onclick = async () => {
+      const t = $("#sg-text", el).value.trim();
+      if (!t || t === d.caption) { toast("A szöveg nem változott."); return; }
+      await addEvent(p.id, "comment", $("#sg-note", el).value.trim() || "Szövegjavaslat", { suggestion: t });
+      el.remove(); S.modalTab = "feedback"; toast("Javaslat elküldve.", "ok"); renderModalSide(); route(true);
+    };
+  });
+}
+
+/* ---------- Szövegkülönbség (szavanként) ---------- */
+function diffHtml(a, b) {
+  const A = String(a).split(/(\s+)/), B = String(b).split(/(\s+)/);
+  const n = A.length, m = B.length;
+  if (n * m > 400000) return esc(b).replace(/\n/g, "<br>");
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, out = "";
+  const put = (t, cls) => { const h = esc(t).replace(/\n/g, "<br>"); out += cls ? `<${cls}>${h}</${cls}>` : h; };
+  while (i < n && j < m) {
+    if (A[i] === B[j]) { put(A[i]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) { put(A[i], A[i].trim() ? "del" : ""); i++; }
+    else { put(B[j], B[j].trim() ? "ins" : ""); j++; }
+  }
+  while (i < n) { put(A[i], A[i].trim() ? "del" : ""); i++; }
+  while (j < m) { put(B[j], B[j].trim() ? "ins" : ""); j++; }
+  return out;
+}
+
+/* ---------- Billentyűk ---------- */
+document.addEventListener("keydown", (e) => {
+  if (!S.openId || $(".sheet-bg")) return;
+  const tag = document.activeElement?.tagName;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) { if (e.key === "Escape") document.activeElement.blur(); return; }
+  if (e.key === "Escape") { if (S.pinMode) { S.pinMode = false; renderPreview(); } else closePost(); }
+  else if (e.key === "ArrowLeft") $("#mo-prev")?.click();
+  else if (e.key === "ArrowRight") $("#mo-next")?.click();
+  else if (e.key.toLowerCase() === "a") $("#act-approve")?.click();
+  else if (e.key.toLowerCase() === "m") $("#act-changes")?.click();
+  else if (e.key.toLowerCase() === "p") $("#pin-toggle")?.click();
+  else if (e.key.toLowerCase() === "c") { e.preventDefault(); if (S.modalTab !== "feedback") { S.modalTab = "feedback"; renderModalSide(); } $("#c-text")?.focus(); }
+});
+window.addEventListener("hashchange", () => route());
+
+/* ---------- Indulás ---------- */
+(async () => {
+  if (!window.crypto?.subtle) {
+    $("#app").innerHTML = `<div class="login"><div class="login-card">${bubbleLogo()}<h1>Biztonságos kapcsolat szükséges</h1><p class="muted">Az oldal csak HTTPS-en keresztül nyitható meg.</p></div></div>`;
+    return;
+  }
+  if (await tryRestore()) afterUnlock(); else renderLogin();
+})();
+})();

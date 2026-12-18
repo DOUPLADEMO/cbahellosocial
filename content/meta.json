@@ -1,0 +1,16 @@
+{
+  "title": "HELLO! social 2027",
+  "subtitle": "CBA + Príma · január–május",
+  "client": "CBA Kereskedelmi Kft.",
+  "agency": "DOUPLA",
+  "orderCode": "CBA27002",
+  "dueDays": 7,
+  "months": ["2027-01", "2027-02", "2027-03", "2027-04", "2027-05"],
+  "rhythm": "Hétfő: közös HELLO! poszt mindkét láncon · csütörtök: CBA · szombat: Príma",
+  "people": [
+    { "name": "Lőrincz Attila", "org": "DOUPLA", "role": "agency" },
+    { "name": "Lőrincz Vera", "org": "DOUPLA", "role": "agency" },
+    { "name": "Dárdai Adrienn", "org": "CBA", "role": "client" },
+    { "name": "CBA marketing", "org": "CBA", "role": "client" }
+  ]
+}
