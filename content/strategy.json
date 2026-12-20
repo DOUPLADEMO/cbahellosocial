@@ -1,0 +1,213 @@
+{
+  "title": "HELLO! social stratégia, 2026. december – 2027. május",
+  "northStar": "A HELLO! legyen az a saját márka, amelyet a vásárló a polcon ismerősként köszönt. Minden poszt ugyanarra a három kérdésre felel: kik ezek a napszemüveges figurák, mit főzök belőlük ma este, és miért éri meg HELLO! pontot gyűjtenem.",
+  "summary": "Hat hónap, három szakasz. Decemberben kíváncsiságot építünk név nélkül, januárban bemutatkozunk és elindítjuk a pontgyűjtést, februártól a szezonális főzés viszi a termékeket. A három indulótermék (Búzafinomliszt BL-55, Búzarétesliszt BFF-55, Étkezési búzadara BD) mindig egy konkrét fogáson keresztül jelenik meg, sosem csomagfotóként. A forgalmat két helyre terelünk: a hellopont.hu-ra (regisztráció, kártya-összekötés) és a HELLO! termékoldalra (receptek, termékadatok). A heti ritmus marad: hétfőn közös HELLO! poszt mindkét láncon, csütörtökön CBA, szombaton Príma.",
+  "principles": [
+    "Recept előbb, termék utána: a fogás a hős, a muki a kísérő, a csomag a végén 1 másodperc.",
+    "A muki sosem beszél emberi szájjal, a napszemüvege mindig rajta van, uborka muki nincs.",
+    "Minden második poszt kap konkrét cselekvésre hívást: hellopont.hu vagy recept a termékoldalon.",
+    "Boltszámot nem írunk, „országszerte” és „a CBA és a Príma boltjaiban” a megfogalmazás.",
+    "Minden AI-val készült képen és videón ott az „AI-val készült kép” jelölés.",
+    "Videó: első 1,5 másodpercben mozgás és arc vagy kéz, felirat mindig, mert a feedben sokan hang nélkül nézik."
+  ],
+  "traffic": {
+    "hellopont": "Regisztráció a HELLO! appban vagy a hellopont.hu-n, PontMaster/Privát kártya összekötése, a résztvevő boltok listája. Minden hűségposzt ide visz, a többiből a havi 2–3 legerősebb kap hellopont.hu-s utóiratot.",
+    "web": "HELLO! termékoldal (élesítésig: cbahello.douplademo.com, éles domain egyeztetendő). Minden receptposzt a saját receptoldalára mutat, a Reels/TikTok leírásban és a story-matricában. Az Instagram-bio linkje havonta a hónap fő receptgyűjteményére vált.",
+    "utm": "utm_source=facebook|instagram|tiktok · utm_medium=social · utm_campaign=hello27_<hónap> · utm_content=<posztazonosító>. Így a hellopont.hu regisztrációkat posztra le tudjuk bontani."
+  },
+  "ugc": [
+    {
+      "type": "AI UGC, fej nélkül",
+      "what": "Felülnézetes vagy POV kézi főzés (kéz, tál, serpenyő), természetes konyhai fénnyel, magyar narrációval (ElevenLabs), feliratozva. Arc nincs, így nincs arc-hitelességi kockázat, és gyorsan sorozatban gyártható.",
+      "len": "20–35 mp, 9:16"
+    },
+    {
+      "type": "Receptvideó, 3 lépésben",
+      "what": "Hozzávalók → egy kulcsmozdulat → kész fogás. Végén a csomag és a „Recept: link a leírásban” felirat. Ugyanaz a sablon minden termékre.",
+      "len": "15–25 mp, 9:16"
+    },
+    {
+      "type": "Valódi UGC",
+      "what": "Felhívás („Mutasd a farsangi fánkod!”), a legjobb beküldések repostja engedéllyel, havonta egy válogatás. Jutalom: HELLO! pontok vagy termékcsomag, a játékszabályzatot a CBA jogi csapata hagyja jóvá.",
+      "len": "repost karusszel vagy story"
+    },
+    {
+      "type": "Mikro-kreátor",
+      "what": "Áprilistól 2–3 helyi gasztro-kreátor (5–30 ezer követő), kész recepttel és szabad kezű előadással. Gyártásuk olcsóbb egy forgatásnál, és új közönséget hoznak.",
+      "len": "kreátoronként 1 Reels + 3 story"
+    }
+  ],
+  "months": [
+    {
+      "month": "2026-12",
+      "label": "December · Teaser",
+      "theme": "Ki köszön ránk a polcról?",
+      "cd": "Három poszt, egyetlen feladat: hogy a karácsony és az újév között valaki megálljon a görgetésben, és azt kérdezze, mi ez a napszemüveges valami. Nevet és terméket nem mutatunk. A „JAA… HELLO!” filmes demó az egész kampány tónusát mutatja meg: négy vásárló próbál rájönni, mi is a neve az új ismerősnek, és köszönésből lesz a márkanév. A Facebook-borítót december 27-én cseréljük, hogy aki a teaser után rákattint az oldalra, már az új világot lássa.",
+      "focusProducts": [
+        "Nincs termék, csak a muki-sziluettek és a köszönés-játék."
+      ],
+      "traffic": [
+        "Nincs link, a cél a kommentelés („Szerintetek mi a neve?”).",
+        "Borító: hellopont.hu felirattal, hogy a január 1-jei pontgyűjtésre már most rá lehessen keresni."
+      ],
+      "ugcPlan": [
+        "A teaserhez nem kell UGC. A kommentekből januárban válogatást készítünk („Ti így köszöntetek nekünk”)."
+      ],
+      "suggestions": [
+        "A T1K és a „JAA… HELLO!” demó közül egyet futtassunk fizetett elérésre (Meta, 18–65, országos, 3 nap), a másikat csak organikusan.",
+        "A kommentek kerüljenek egy közös táblázatba: januári bemutatkozó posztban visszahivatkozunk a legviccesebbekre.",
+        "December 31-én 18 óra után ne posztoljunk, a T1C reggel 9-kor menjen."
+      ],
+      "kpis": [
+        "3 mp-es videónézés aránya ≥ 35%",
+        "Komment/elérés ≥ 0,4%",
+        "Oldalkövetés-növekedés mindkét láncon"
+      ]
+    },
+    {
+      "month": "2027-01",
+      "label": "Január · Bemutatkozás + pontgyűjtés",
+      "theme": "Helló, ismerős! Ők az új szomszédok a polcon.",
+      "cd": "Január két dolgot csinál egyszerre: bemutatja a három indulóterméket, és elindítja a HELLO! Hűségprogramot, ami a szórólap szerint január 1-jén indul. Ezért a hűségposztok már januárban jönnek, nem februárban. Hetente egy, egyértelmű lépésekkel: mi ez, hogyan kötöd össze a régi kártyád, három lépés, hová fordulj, ha elakadsz. A termékeket hétköznapi, gyors fogások viszik (tejbegríz, palacsinta, pogácsa), mert januárban az emberek spórolnak és otthon főznek.",
+      "focusProducts": [
+        "HELLO! Étkezési búzadara BD: tejbegríz és grízgaluska, a januári komfortétel.",
+        "HELLO! Búzafinomliszt BL-55: palacsintaest és pogácsa, a legtöbb háztartás alapterméke.",
+        "HELLO! Búzarétesliszt BFF-55: szombati rétesnyújtás, a Príma közönségének szóló hétvégi projekt."
+      ],
+      "traffic": [
+        "hellopont.hu: mind a 4 hűségstatik (HL1–HL4) és a bemutatkozó videók leírása.",
+        "Termékoldal: a 7 termékposzt mindegyike a saját receptjére mutat.",
+        "Instagram-bio: januárban a hellopont.hu, februártól a receptgyűjtemény."
+      ],
+      "ugcPlan": [
+        "AI UGC, fej nélkül: „Tejbegríz 30 másodperc alatt” (U1, extra), POV kézi főzés narrációval.",
+        "Komment-válogatás a teaser-tippekből story-sorozatként."
+      ],
+      "suggestions": [
+        "A HL2 (PontMaster/Privát összekötés) kapjon fizetett elérést a meglévő hűségkártyások egyedi közönségére, ha a CBA tud ilyen listát adni.",
+        "A F1K „Indul a HELLO! Hűségprogram” címe februárban már nem igaz. Javaslat: „Egy hónapja gyűlnek a pontok” átírás.",
+        "Egyeztetendő: a szórólap „Regisztrálj az új kártyáddal!” mondata és a weboldal GYIK-je, amely szerint meglévő tagnak nem kell új kártya. Mindkettő igaz lehet (új tag: új kártya, régi tag: összekötés), de a posztokban egyformán kell mondanunk."
+      ],
+      "kpis": [
+        "hellopont.hu kattintás (UTM) ≥ 2 000",
+        "Mentés/elérés a receptposztokon ≥ 1%",
+        "Videó átlagos nézési idő ≥ 6 mp"
+      ]
+    },
+    {
+      "month": "2027-02",
+      "label": "Február · Farsang és első UGC",
+      "theme": "Farsang, böjt, Valentin: minden ünnephez egy liszt.",
+      "cd": "Februárban jön az első valódi felhasználói tartalom. A farsangi fánk a legjobb belépő: mindenki süti, mindenki fotózza. A „Mutasd a farsangi fánkod!” felhívás HELLO! pontot ígér, a legjobb képek karusszelben térnek vissza. A muki-világ két posztja (jelmez, „így születik egy muki”) a márka személyiségét építi, ezek a hónap legmegosztottabb posztjai lehetnek. A böjt eleje miatt a búzadara húsmentes fogásai kapnak hangsúlyt.",
+      "focusProducts": [
+        "HELLO! Búzafinomliszt BL-55: szalagos fánk, csöröge, csütörtöki palacsinta.",
+        "HELLO! Étkezési búzadara BD: böjti tejbegríz, szív alakú ravioli.",
+        "HELLO! Búzarétesliszt BFF-55: maradék rétes hétfőre, szombati almás rétes."
+      ],
+      "traffic": [
+        "hellopont.hu: F1K, F3P, F4C és a UGC-felhívás játékszabálya.",
+        "Termékoldal: a fánk- és a csöröge-recept legyen a hónap kiemelt receptje, a bio-link ide mutat."
+      ],
+      "ugcPlan": [
+        "Valódi UGC: „Mutasd a farsangi fánkod!” (U2, extra), repost-válogatás február 22. után.",
+        "AI UGC, fej nélkül: „Csöröge, három mozdulat” (U3, extra)."
+      ],
+      "suggestions": [
+        "A UGC-felhívás jutalma ne pénz legyen, hanem HELLO! pont: így a játék is a regisztrációt erősíti.",
+        "A Valentin-napi ravioli Reels-ét pároknak célozzuk (25–40), ez a hónap legjobb fizetett elérésre szánt anyaga.",
+        "A „Így születik egy muki” videóhoz jöhet egy kulisszák mögötti story a DOUPLA-gyártásról, ha a CBA vállalja az AI-gyártás nyílt kommunikálását."
+      ],
+      "kpis": [
+        "UGC-beküldés ≥ 40",
+        "Megosztás/elérés a muki-világ posztokon ≥ 0,5%",
+        "hellopont.hu regisztráció UTM-ről ≥ 300"
+      ]
+    },
+    {
+      "month": "2027-03",
+      "label": "Március · Tavasz, nőnap, húsvét",
+      "theme": "Ünnepi asztal, HELLO! alapanyagból.",
+      "cd": "Március a hosszú hétvégék hónapja, sok vendégvárással. A húsvéti kalácsfonás a félév legfontosabb receptje: lépésről lépésre videó, mentésre optimalizált karusszel és fej nélküli AI UGC változat is készül belőle. A nőnapi palacsintatorta és az ünnepi húsleves grízgaluskával a családi asztalt célozza. A hűségprogram itt már nem magyaráz, hanem jutalmaz: „Pontos kosár a hosszú hétvégére”.",
+      "focusProducts": [
+        "HELLO! Búzafinomliszt BL-55: kalács, palacsintatorta, útravaló pogácsa (a hónap fő terméke).",
+        "HELLO! Étkezési búzadara BD: grízgaluska, böjti grízes tészta, nagypénteki túrógombóc."
+      ],
+      "traffic": [
+        "Termékoldal: a kalácsrecept nyomtatható változata, ezt minden húsvéti poszt linkeli.",
+        "hellopont.hu: M2P és a húsvéti hét két posztjának utóirata („a húsvéti bevásárlás után nézd meg a pontjaidat”)."
+      ],
+      "ugcPlan": [
+        "AI UGC, fej nélkül: „Kalácsfonás kézből” (U4, extra), három fonási technika 30 mp-ben.",
+        "Valódi UGC: „Mutasd a húsvéti kalácsod!” repost-válogatás húsvét után (U5, extra)."
+      ],
+      "suggestions": [
+        "A kalácsfonás-videót március 18-tól húsvétig fizetett eléréssel toljuk, ez az egész félév legjobb hirdetési anyaga lehet.",
+        "Húsvétra érdemes egy kinyomtatható HELLO! receptkártyát tenni a termékoldalra (PDF), amit a bolti pénztárnál QR-kóddal is el lehet érni.",
+        "Március 15-re ne legyen termékes poszt, maradjon a családi ebéd hangulata."
+      ],
+      "kpis": [
+        "Mentés/elérés a kalácsposztokon ≥ 2%",
+        "Termékoldal-látogatás a húsvéti héten ≥ 5 000",
+        "Videó-végignézés (100%) ≥ 15%"
+      ]
+    },
+    {
+      "month": "2027-04",
+      "label": "Április · Kert, majális, kreátorok",
+      "theme": "Kint az első kerti ebéd.",
+      "cd": "Áprilisban kimegyünk a konyhából. A lángos (kerti ebéd, majális) a hónap fő témája, mert látványos, és mindenki tudja, hogy lisztből készül. Ebben a hónapban jönnek be az első mikro-kreátorok: két-három helyi gasztro-tartalomgyártó kap kész receptet és szabad kezet. A „Hello Start → Hello Star” hűségposzt a szintlépést mutatja be. A muki-szavazás közösségépítő poszt, az eredményét májusban visszaforgatjuk.",
+      "focusProducts": [
+        "HELLO! Búzafinomliszt BL-55: lángos, sonkás palacsinta.",
+        "HELLO! Búzarétesliszt BFF-55: túrós-kapros és diós rétes anyák napjára.",
+        "HELLO! Étkezési búzadara BD: friss tészta, maradékmentő grízfelfújt a Föld napjára."
+      ],
+      "traffic": [
+        "Termékoldal: a lángosrecept és egy „kerti menü” gyűjtőoldal.",
+        "hellopont.hu: A2C (szintlépés) és a kreátorok story-linkjei."
+      ],
+      "ugcPlan": [
+        "AI UGC, fej nélkül: „Lángos POV, a tésztától a fokhagymáig” (U6, extra).",
+        "Mikro-kreátor együttműködés: 2–3 kreátor, egy-egy Reels + story (U7, extra javaslat, külön költség)."
+      ],
+      "suggestions": [
+        "Az A2P „Új szomszéd a polcon” helyfoglaló: ha addig nincs új termék, cseréljük a muki-szavazás eredményhirdetésére.",
+        "A kreátoros együttműködésnél kérjünk felhasználási jogot fizetett hirdetéshez (whitelisting), mert ezek a legolcsóbb, legjobban teljesítő hirdetések szoktak lenni.",
+        "Anyák napjára egy közös poszt elég, a diós rétes szombaton hozza a terméket."
+      ],
+      "kpis": [
+        "Kreátoros tartalmak elérése ≥ 150 000",
+        "Szavazás-komment ≥ 300",
+        "hellopont.hu kattintás a hónapban ≥ 1 500"
+      ]
+    },
+    {
+      "month": "2027-05",
+      "label": "Május · Eperszezon, pünkösd, összegzés",
+      "theme": "Eper, rétes, pünkösd: öt hónapja ismerősök.",
+      "cd": "Május az eperszezon és a pünkösdi vendégvárás hónapja. Itt jön a második valódi UGC-kör („pünkösdi rétes kihívás”) és az ismerős-ajánló hűségmechanika, amely a meglévő tagokkal hozatna újakat. A hónapot az „Öt hónapja ismerősök” poszt zárja, amely a félév legjobb kommentjeit és UGC-képeit gyűjti össze. Ez a júniusi folytatás ajánlatának alapja is.",
+      "focusProducts": [
+        "HELLO! Étkezési búzadara BD: epres gríztorta, hideg grízpuding, spárgakrémleves grízgaluskával (a hónap fő terméke).",
+        "HELLO! Búzarétesliszt BFF-55: meggyes és túrós rétes pünkösdre.",
+        "HELLO! Búzafinomliszt BL-55: ballagási pogácsahegy, epres palacsinta."
+      ],
+      "traffic": [
+        "hellopont.hu: Ma2K (ismerős-ajánló) és Ma3C („nyár előtt nézz rá a pontjaidra”).",
+        "Termékoldal: epres receptgyűjtemény, a bio-link egész hónapban ide mutat."
+      ],
+      "ugcPlan": [
+        "Valódi UGC: „Pünkösdi rétes kihívás” (U8, extra).",
+        "AI UGC, fej nélkül: „Grízpuding 3 lépésben” (U9, extra)."
+      ],
+      "suggestions": [
+        "Az ismerős-ajánló csak akkor induljon, ha a hellopont.hu technikailag kezeli az ajánlói kódot. Ha nem, maradjon „hozd el az ismerősöd a boltba” üzenet.",
+        "A félévet egy egyoldalas eredményriporttal zárjuk (elérés, regisztrációk UTM-ről, top 5 poszt), ez kerüljön ide, a Stratégia oldalra.",
+        "A Ma4K összegző posztból készüljön 15 mp-es vágott videó is a legjobb pillanatokból."
+      ],
+      "kpis": [
+        "UGC-beküldés ≥ 60",
+        "Ajánlóval érkező regisztráció ≥ 200 (ha mérhető)",
+        "Félév összesen: hellopont.hu kattintás ≥ 8 000"
+      ]
+    }
+  ]
+}

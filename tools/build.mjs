@@ -54,12 +54,15 @@ async function addMedia(rel) {
   const name = await vaultName(rel);
   fs.writeFileSync(path.join(VAULT, "i", name), await seal(fs.readFileSync(file)));
   const ext = path.extname(rel).toLowerCase();
-  media[rel] = { f: "i/" + name, t: ext === ".png" ? "image/png" : "image/jpeg" };
+  const types = { ".png": "image/png", ".webp": "image/webp", ".mp4": "video/mp4" };
+  media[rel] = { f: "i/" + name, t: types[ext] || "image/jpeg" };
 }
 
 for (const p of posts) {
   await addMedia(p.image);
   await addMedia(p.thumb);
+  await addMedia(p.video);
+  for (const c of p.compare || []) await addMedia(c);
   for (const s of p.slides || []) {
     await addMedia(s);
     await addMedia(s.replace("img/posts/", "img/thumbs/"));
@@ -68,7 +71,9 @@ for (const p of posts) {
 for (const f of fs.readdirSync(path.join(CONTENT, "img/brand"))) await addMedia("img/brand/" + f);
 
 const meta = JSON.parse(fs.readFileSync(path.join(CONTENT, "meta.json"), "utf8"));
-const bundle = { builtAt: new Date().toISOString(), meta, posts, media };
+const stratPath = path.join(CONTENT, "strategy.json");
+const strategy = fs.existsSync(stratPath) ? JSON.parse(fs.readFileSync(stratPath, "utf8")) : null;
+const bundle = { builtAt: new Date().toISOString(), meta, posts, media, strategy };
 fs.writeFileSync(path.join(VAULT, "data.bin"), await seal(enc.encode(JSON.stringify(bundle))));
 
 // config.js: csak nyilvános beállítások (a Supabase publishable kulcs nyilvános, a jogosultságot az RLS adja).

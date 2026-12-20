@@ -80,6 +80,48 @@ function loadImg(el) {
 }
 function hydrate(root = document) {
   $$("img[data-src]:not([src])", root).forEach((el) => (io ? io.observe(el) : loadImg(el)));
+  $$("video[data-src]:not([src])", root).forEach((el) => mediaUrl(el.dataset.src).then((u) => { if (u) el.src = u; }));
+}
+
+/* ---------- Hangjelzések (Web Audio, fájl nélkül; beUI Sounds ötlete alapján) ---------- */
+const SND = {
+  on() { try { return localStorage.getItem("hs-sound") === "1"; } catch { return false; } },
+  set(v) { try { localStorage.setItem("hs-sound", v ? "1" : "0"); } catch {} },
+  ctx: null,
+  tone(freq, t0, dur, type = "sine", gain = 0.06) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + t0);
+    g.gain.setValueAtTime(0, c.currentTime + t0);
+    g.gain.linearRampToValueAtTime(gain, c.currentTime + t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+    o.connect(g).connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.02);
+  },
+  play(kind) {
+    if (!this.on()) return;
+    try { this.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); } catch { return; }
+    if (this.ctx.state === "suspended") this.ctx.resume();
+    if (kind === "approve") { this.tone(660, 0, 0.18, "triangle"); this.tone(990, 0.09, 0.28, "triangle"); }
+    else if (kind === "notify") { this.tone(880, 0, 0.12); this.tone(1175, 0.08, 0.2); }
+    else if (kind === "tap") this.tone(520, 0, 0.06, "square", 0.025);
+  },
+};
+/* Jóváhagyás-pipa animáció a kattintás helyén */
+function burst(ev) {
+  const x = ev?.clientX ?? innerWidth / 2, y = ev?.clientY ?? innerHeight / 2;
+  const el = document.createElement("div");
+  el.className = "burst"; el.style.left = x + "px"; el.style.top = y + "px";
+  el.innerHTML = `<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>${"<i></i>".repeat(8)}`;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 900);
+}
+function copied(btn, text) {
+  navigator.clipboard?.writeText(text);
+  if (!btn) return;
+  const old = btn.innerHTML; btn.classList.add("copied"); btn.innerHTML = `${ICON.check}<span>Másolva</span>`;
+  setTimeout(() => { btn.classList.remove("copied"); btn.innerHTML = old; }, 1400);
+}
+/* Split-flap számláló (beUI Split-Flap ötlete) */
+function flap(text) {
+  return `<span class="flap" aria-label="${esc(text)}">${[...String(text)].map((ch, i) => `<b class="${ch === " " ? "sp" : ""}" style="animation-delay:${i * 70}ms">${ch === " " ? "&nbsp;" : esc(ch)}</b>`).join("")}</span>`;
 }
 
 /* ---------- Supabase (belépés + közös visszajelzés) ---------- */
@@ -278,6 +320,8 @@ const ICON = {
   heart: `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
   share: `<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
   save: `<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  target: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6"/></svg>`,
+  play: `<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>`,
   warn: `<svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2"/></svg>`,
 };
 const bubbleLogo = (small, white) => `<img class="hl${small ? " sm" : ""}" src="assets/${white ? "hello-feher" : "hello"}.png" alt="HELLO!" width="160" height="120">`;
@@ -397,7 +441,7 @@ async function startApp() {
   S.store.subscribe((e) => {
     if (!e || !e.id || !e.created_at) { syncEvents(false); return; }
     if (e.internal && S.user.role !== "agency") return;
-    if (mergeEvent(e)) { S.lastSync = S.events[S.events.length - 1].created_at; deriveAll(); softRefresh(); }
+    if (mergeEvent(e)) { S.lastSync = S.events[S.events.length - 1].created_at; deriveAll(); softRefresh(); if (e.author !== S.user.name) SND.play("notify"); }
   });
   setInterval(() => { if (!document.hidden) syncEvents(false); }, (C.pollSeconds || 30) * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) syncEvents(false); });
@@ -411,6 +455,7 @@ const NAV = [
   ["lista", "Lista", "list"],
   ["feed", "Feed-előnézet", "grid"],
   ["tabla", "Munkafolyamat", "board"],
+  ["strategia", "Stratégia", "target"],
   ["felhasznalok", "Felhasználók", "users", true],
 ];
 function renderShell() {
@@ -448,6 +493,7 @@ function openMeMenu(ev) {
     <div class="pop-who"><b>${esc(S.user.name)}</b><small>${esc(S.user.email)}</small></div>
     <button data-a="pw">Jelszó módosítása</button>
     ${S.user.superadmin ? `<button data-a="users">Felhasználók kezelése</button>` : ""}
+    <button data-a="snd">Hangjelzések: ${SND.on() ? "bekapcsolva" : "kikapcsolva"}</button>
     <button data-a="csv">Visszajelzések exportálása (CSV)</button>
     <button data-a="help">Gyorsbillentyűk</button>
     <hr><button data-a="out" class="danger">Kijelentkezés</button>`;
@@ -461,6 +507,7 @@ function openMeMenu(ev) {
     if (a === "pw") passwordDialog();
     if (a === "users") location.hash = "#/felhasznalok";
     if (a === "csv") exportCsv();
+    if (a === "snd") { SND.set(!SND.on()); SND.play("tap"); toast(SND.on() ? "Hangjelzések bekapcsolva." : "Hangjelzések kikapcsolva."); }
     if (a === "help") showHelp();
   });
   setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
@@ -517,8 +564,8 @@ function showHelp() {
 function renderBar(view, extra = "") {
   const f = S.filters;
   const chains = [["all", "Mind"], ["CBA", chainLogo("CBA")], ["Príma", chainLogo("Príma")], ["Közös", "Közös"]];
-  const titles = { attekintes: "Áttekintés", naptar: "Naptár", lista: "Lista", feed: "Feed-előnézet", tabla: "Munkafolyamat", felhasznalok: "Felhasználók" };
-  const showFilters = !["attekintes", "felhasznalok"].includes(view);
+  const titles = { attekintes: "Áttekintés", naptar: "Naptár", lista: "Lista", feed: "Feed-előnézet", tabla: "Munkafolyamat", strategia: "Stratégia", felhasznalok: "Felhasználók" };
+  const showFilters = !["attekintes", "felhasznalok", "strategia"].includes(view);
   $("#bar").innerHTML = `
     <div class="bar-l"><a class="m-logo" href="#/attekintes">${bubbleLogo(true)}</a><h1>${titles[view] || ""}</h1>${extra}</div>
     ${showFilters ? `<div class="bar-r">
@@ -551,7 +598,7 @@ function route(keepFocus) {
   if (!keepFocus || !focusSearch) renderBar(view, barExtra(view, arg));
   const v = $("#view");
   v.className = "view v-" + view;
-  ({ attekintes: viewOverview, naptar: viewCalendar, lista: viewList, feed: viewFeed, tabla: viewBoard, felhasznalok: viewUsers }[view] || viewOverview)(v, arg);
+  ({ attekintes: viewOverview, naptar: viewCalendar, lista: viewList, feed: viewFeed, tabla: viewBoard, strategia: viewStrategy, felhasznalok: viewUsers }[view] || viewOverview)(v, arg);
   hydrate(v);
   if (focusSearch) { const q = $("#fq"); q.focus(); q.setSelectionRange(caret, caret); }
   if (h.post && S.byId[h.post]) openPost(h.post); else if (!h.post && S.openId) closePost(true);
@@ -631,6 +678,7 @@ function viewOverview(v) {
       <div class="hero-txt">
         <p class="eyebrow">${esc(m.client)} · ${esc(m.orderCode)}</p>
         <h2>Szia, ${esc(S.user.name.split(" ").slice(-1)[0])}!</h2>
+        ${nextDue ? `<div class="flap-row">${flap(Math.max(0, diffDays(nextDue, t)) + " NAP")}<small>a következő jóváhagyási határidőig</small></div>` : ""}
         <p class="lead">${waiting.length
           ? `<b>${waiting.length} poszt</b> vár rád${nextDue ? `, a legközelebbi határidő <b>${fmtDate(nextDue)}</b>` : "."}`
           : "Most semmi nem vár rád. Ha jön új anyag, itt látod először."}</p>
@@ -686,6 +734,97 @@ function rowMini(p) {
   </a>`;
 }
 
+/* ---------- Stratégia ---------- */
+function monthStats(mm) {
+  const ps = S.posts.filter((p) => p.date.startsWith(mm));
+  const core = ps.filter((p) => !p.extra), extra = ps.filter((p) => p.extra);
+  const isUgc = (p) => /UGC|kreátor/i.test(p.title + " " + (p.imageNote || ""));
+  const products = {};
+  ps.forEach((p) => (p.product || "").split(/,| és /).map((x) => x.trim()).filter((x) => x.startsWith("HELLO! ") && !/Hűség/.test(x)).forEach((x) => (products[x] = (products[x] || 0) + 1)));
+  return {
+    ps, core, extra,
+    stat: ps.filter((p) => p.format === "statik" && !isUgc(p)).length,
+    vid: ps.filter((p) => p.format === "videó" && !isUgc(p)).length,
+    ugc: extra.filter((p) => isUgc(p) && !/AI UGC/.test(p.title)).length,
+    aiugc: extra.filter((p) => /AI UGC/.test(p.title)).length,
+    loyal: ps.filter((p) => p.pillar === "Hűségprogram").length,
+    hp: ps.filter((p) => /hellopont/i.test(p.caption + p.sub)).length,
+    web: ps.filter((p) => /termékoldal|recept/i.test(p.caption) || (p.pillar !== "Hűségprogram" && /^HELLO! (Búza|Étkezési)/.test(p.product || ""))).length,
+    products,
+  };
+}
+function viewStrategy(v) {
+  const ST = S.data.strategy;
+  if (!ST) { v.innerHTML = `<p class="empty">A stratégia még nincs feltöltve.</p>`; return; }
+  const months = ST.months;
+  const all = months.map((m) => [m, monthStats(m.month)]);
+  const tot = all.reduce((a, [, x]) => { ["stat", "vid", "ugc", "aiugc", "loyal", "hp", "web"].forEach((k) => (a[k] = (a[k] || 0) + x[k])); a.extra = (a.extra || 0) + x.extra.length; return a; }, {});
+  const maxN = Math.max(...all.map(([, x]) => x.ps.length));
+  const li = (arr) => `<ul>${(arr || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  v.innerHTML = `
+  <div class="strat">
+    <section class="hero st-hero">
+      <div class="hero-txt">
+        <p class="eyebrow">Kreatív igazgatói összefoglaló</p>
+        <h2>${esc(ST.title)}</h2>
+        <p class="lead">${esc(ST.northStar)}</p>
+        <p>${esc(ST.summary)}</p>
+      </div>
+      <div class="st-totals">
+        <div><b>${tot.stat}</b><span>statikus</span></div>
+        <div><b>${tot.vid}</b><span>videó</span></div>
+        <div><b>${tot.aiugc}</b><span>AI UGC</span></div>
+        <div><b>${tot.ugc}</b><span>valódi UGC</span></div>
+        <div><b>${tot.hp}</b><span>hellopont.hu CTA</span></div>
+        <div><b>${tot.web}</b><span>recept / web CTA</span></div>
+        <p class="muted small">Az alapcsomagon felül ${tot.extra} extra javaslat van a naptárban, „Extra” jelöléssel.</p>
+      </div>
+    </section>
+
+    <section class="card st-chart">
+      <header><h3>Havi mix</h3><span class="muted small">a naptár posztjaiból számolva</span></header>
+      <div class="bars">${all.map(([m, x]) => `<a class="bcol" href="#strat-${m.month}">
+        <span class="bstack" style="height:${Math.round((x.ps.length / maxN) * 100)}%">
+          <i class="b-st" style="flex:${x.stat}" title="Statikus: ${x.stat}"></i><i class="b-vid" style="flex:${x.vid}" title="Videó: ${x.vid}"></i><i class="b-ex" style="flex:${x.ugc + x.aiugc}" title="UGC / AI UGC: ${x.ugc + x.aiugc}"></i>
+        </span><b>${x.ps.length}</b><small>${esc(m.label.split(" · ")[0])}</small></a>`).join("")}</div>
+      <ul class="legend inline"><li><i class="b-st"></i>Statikus</li><li><i class="b-vid"></i>Videó</li><li><i class="b-ex"></i>UGC és AI UGC</li></ul>
+    </section>
+
+    <section class="card">
+      <header><h3>Alapelvek</h3></header>${li(ST.principles)}
+    </section>
+    <section class="card">
+      <header><h3>Forgalomterelés</h3></header>
+      <dl class="st-dl"><dt>hellopont.hu</dt><dd>${esc(ST.traffic.hellopont)}</dd><dt>HELLO! termékoldal</dt><dd>${esc(ST.traffic.web)}</dd><dt>Mérés (UTM)</dt><dd><code>${esc(ST.traffic.utm)}</code></dd></dl>
+    </section>
+    <section class="card st-wide">
+      <header><h3>UGC és AI UGC formátumok</h3></header>
+      <div class="st-ugc">${ST.ugc.map((u) => `<div><b>${esc(u.type)}</b><p>${esc(u.what)}</p><small>${esc(u.len)}</small></div>`).join("")}</div>
+    </section>
+
+    ${all.map(([m, x]) => `<section class="card st-month" id="strat-${m.month}">
+      <header><div><p class="eyebrow">${esc(m.label)}</p><h3>${esc(m.theme)}</h3></div>
+        <a class="btn sm" href="#/naptar/${m.month}">${ICON.cal} Naptár</a></header>
+      <div class="st-kpis">
+        <span><b>${x.stat}</b> statikus</span><span><b>${x.vid}</b> videó</span>
+        ${x.aiugc ? `<span><b>${x.aiugc}</b> AI UGC</span>` : ""}${x.ugc ? `<span><b>${x.ugc}</b> valódi UGC</span>` : ""}
+        ${x.extra.length ? `<span class="ex"><b>${x.extra.length}</b> extra javaslat</span>` : ""}
+        <span><b>${x.loyal}</b> hűségposzt</span><span><b>${x.hp}</b> hellopont.hu</span><span><b>${x.web}</b> recept/web</span>
+      </div>
+      <blockquote class="st-cd">${esc(m.cd)}</blockquote>
+      <div class="st-grid">
+        <div><h4>Fókusztermékek</h4>${li(m.focusProducts)}${Object.keys(x.products).length ? `<p class="muted small">Posztok termékenként: ${Object.entries(x.products).map(([k, n]) => `${esc(k.replace("HELLO! ", ""))} ${n}`).join(" · ")}</p>` : ""}</div>
+        <div><h4>Forgalomterelés</h4>${li(m.traffic)}</div>
+        <div><h4>UGC / AI UGC</h4>${li(m.ugcPlan)}</div>
+        <div><h4>Javaslatok</h4>${li(m.suggestions)}</div>
+        <div><h4>Mérőszámok</h4>${li(m.kpis)}</div>
+        <div><h4>A hónap posztjai</h4><div class="st-posts">${x.ps.map((p) => `<a href="#/poszt/${esc(p.id)}" title="${esc(p.title)}">${thumbImg(p)}<small>${esc(p.id)}${p.extra ? " · extra" : ""}</small></a>`).join("")}</div></div>
+      </div>
+    </section>`).join("")}
+  </div>`;
+  $$(".bcol", v).forEach((a) => a.onclick = (e) => { e.preventDefault(); $(a.getAttribute("href"), v)?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+}
+
 /* ---------- Naptár ---------- */
 function viewCalendar(v, arg) {
   const months = S.data.meta.months;
@@ -707,7 +846,7 @@ function viewCalendar(v, arg) {
       <span class="dn">${d.getDate()}</span>
       ${ps.map((p) => { const s = st(p.id); return `<a class="cchip ${STATUS[s.status].cls}" href="#/poszt/${esc(p.id)}" title="${esc(p.title)}">
         ${thumbImg(p)}
-        <span class="cc-txt"><span class="cc-top">${chainTag(p.chain)}${fmtIcon(p.format)}${s.openComments ? `<em class="cnt">${ICON.chat}${s.openComments}</em>` : ""}</span><b>${esc(p.title)}</b><span class="cc-st"><i></i>${STATUS[s.status].short}</span></span>
+        <span class="cc-txt"><span class="cc-top">${chainTag(p.chain)}${fmtIcon(p.format)}${p.extra ? `<em class="xtag">extra</em>` : ""}${s.openComments ? `<em class="cnt">${ICON.chat}${s.openComments}</em>` : ""}</span><b>${esc(p.title)}</b><span class="cc-st"><i></i>${STATUS[s.status].short}</span></span>
       </a>`; }).join("")}
     </div>`;
   }
@@ -943,7 +1082,7 @@ function showLink(u, link, first) {
     <div class="linkbox"><input id="lk" readonly value="${esc(link)}"><button class="btn sm" id="lk-copy">Másolás</button></div>
     <div class="sheet-act"><button class="btn ghost" data-x>Bezárás</button><a class="btn primary" href="${esc(mailto)}">Levél megnyitása</a></div>`, (el) => {
     $("[data-x]", el).onclick = () => el.remove();
-    $("#lk-copy", el).onclick = () => { navigator.clipboard?.writeText(link); toast("Link vágólapra másolva."); };
+    $("#lk-copy", el).onclick = (e) => { copied(e.currentTarget, link); toast("Link vágólapra másolva."); };
     $("#lk", el).onfocus = (e) => e.target.select();
   });
 }
@@ -953,7 +1092,7 @@ function navList() { const l = filtered(); return l.find((p) => p.id === S.openI
 function openPost(id) {
   const isNew = S.openId !== id;
   S.openId = id;
-  if (isNew) { S.slide = 0; S.pinMode = false; S.modalTab = "feedback"; const p = S.byId[id]; S.preview = defaultPreview(p); }
+  if (isNew) { S.slide = 0; S.pinMode = false; S.pvMedia = "video"; S.modalTab = "feedback"; const p = S.byId[id]; S.preview = defaultPreview(p); }
   const p = S.byId[id];
   const root = $("#modal-root");
   if (!root.firstChild) {
@@ -970,7 +1109,7 @@ function openPost(id) {
         <span class="muted small">${i + 1} / ${list.length}</span>
         <button class="icon" id="mo-next" ${next ? "" : "disabled"} title="Következő (→)">${ICON.right}</button>
       </div>
-      <div class="mo-title"><span class="pid">${esc(p.id)}</span><h2>${esc(p.title)}</h2></div>
+      <div class="mo-title"><span class="pid">${esc(p.id)}</span>${p.extra ? `<em class="xtag">extra javaslat</em>` : ""}<h2>${esc(p.title)}</h2></div>
       <button class="icon" id="mo-close" title="Bezárás (Esc)">${ICON.close}</button>
     </header>
     <div class="mo-body">
@@ -998,12 +1137,15 @@ function renderPreview() {
   const slides = slidesOf(p);
   const s = Math.min(S.slide, Math.max(0, slides.length - 1));
   const modes = p.format === "videó" ? [["reels", "Reels"], ["tiktok", "TikTok"], ["fbr", "Facebook Reels"]] : [["ig", "Instagram"], ["fb", "Facebook"]];
+  if (p.compare?.length === 2) modes.push(["cmp", "Összehasonlítás"]);
+  const showVideo = p.video && !S.pinMode && S.pvMedia !== "key";
   const mode = modes.find((x) => x[0] === S.preview) ? S.preview : modes[0][0];
   const vertical = ["reels", "tiktok", "fbr"].includes(mode);
   const chainName = p.chain === "Közös" ? "CBA · Príma" : p.chain;
   const pins = d.pins.filter((x) => (x.data?.slide || 0) === s);
   const media = slides.length
-    ? `<div class="stage ${S.pinMode ? "pinning" : ""}" id="stage"><img data-src="${esc(slides[s])}" alt="${esc(p.title)}">
+    ? showVideo ? `<div class="stage vstage" id="stage"><video data-src="${esc(p.video)}" controls playsinline preload="auto"></video><span class="vbadge">${fmtIcon("videó")} Videó</span></div>`
+    : `<div class="stage ${S.pinMode ? "pinning" : ""}" id="stage"><img data-src="${esc(slides[s])}" alt="${esc(p.title)}">
         ${pins.map((x) => `<button class="pinm ${x.resolved ? "res" : ""}" style="left:${x.data.x}%;top:${x.data.y}%" data-pin="${esc(x.id)}" title="${esc(x.body)}">${x.n}</button>`).join("")}
         ${slides.length > 1 ? `<button class="sl sl-l" ${s ? "" : "disabled"} data-sl="-1">${ICON.left}</button><button class="sl sl-r" ${s < slides.length - 1 ? "" : "disabled"} data-sl="1">${ICON.right}</button><div class="dots">${slides.map((_, k) => `<i class="${k === s ? "on" : ""}"></i>`).join("")}</div>` : ""}
         ${p.format === "videó" ? `<span class="vbadge">${fmtIcon("videó")} Kulcskép · ${esc((p.size || "").split(",").pop().trim() || "videó")}</span>` : ""}
@@ -1011,12 +1153,14 @@ function renderPreview() {
     : `<div class="stage empty-stage"><div class="ph-big">${bubbleLogo(true)}<span class="hb-bubble">${esc(p.headline || p.title)}</span>${p.sub ? `<small>${esc(p.sub)}</small>` : ""}<em>A vizuál még készül. A szöveg már véleményezhető.</em></div></div>`;
   const cap = `<p class="cap"><b>${esc(chainName.toLowerCase().replace(/ · /g, "_").replace("príma", "prima"))}</b> ${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>`;
   let frame;
-  if (mode === "ig") frame = `<div class="pv pv-ig"><div class="pv-h"><span class="pv-av">${p.chain === "Közös" ? bubbleLogo(true) : chainLogo(p.chain)}</span><b>${esc(chainName)}</b>${ICON.more}</div>${media}<div class="pv-act">${ICON.heart}${ICON.chat}${ICON.share}<span></span>${ICON.save}</div>${cap}</div>`;
+  if (mode === "cmp") frame = `<div class="cmp" id="cmp" style="--pos:50%"><img data-src="${esc(p.compare[1])}" alt=""><div class="cmp-top"><img data-src="${esc(p.compare[0])}" alt=""></div><i class="cmp-bar"><b>‹ ›</b></i><input type="range" min="0" max="100" value="50" aria-label="Összehasonlítás csúszka"><span class="cmp-l">${esc((p.carousel?.[0] || "A").replace(/^\d+\.\s*/, ""))}</span><span class="cmp-r">${esc((p.carousel?.[1] || "B").replace(/^\d+\.\s*/, ""))}</span></div>`;
+  else if (mode === "ig") frame = `<div class="pv pv-ig"><div class="pv-h"><span class="pv-av">${p.chain === "Közös" ? bubbleLogo(true) : chainLogo(p.chain)}</span><b>${esc(chainName)}</b>${ICON.more}</div>${media}<div class="pv-act">${ICON.heart}${ICON.chat}${ICON.share}<span></span>${ICON.save}</div>${cap}</div>`;
   else if (mode === "fb") frame = `<div class="pv pv-fb"><div class="pv-h"><span class="pv-av">${p.chain === "Közös" ? bubbleLogo(true) : chainLogo(p.chain)}</span><span><b>${esc(chainName)}</b><small>${fmtDate(pd(p.date))} · 🌐</small></span>${ICON.more}</div><p class="cap fb">${esc(d.caption).replace(/\n/g, "<br>")}${p.hashtags ? `<br><span class="tags">${esc(p.hashtags)}</span>` : ""}</p>${media}<div class="pv-fbact"><span>👍 Tetszik</span><span>💬 Hozzászólás</span><span>↗ Megosztás</span></div></div>`;
   else frame = `<div class="pv pv-v ${mode}">${media}<div class="pv-vover"><b>${esc(chainName)}</b><p>${esc(d.caption.split("\n")[0])}</p><small>${esc(p.hashtags || "")}</small></div><div class="pv-vside">${ICON.heart}${ICON.chat}${ICON.share}</div></div>`;
   $("#mo-preview").innerHTML = `
     <div class="pv-tabs">${modes.map(([k, l]) => `<button class="${k === mode ? "on" : ""}" data-pv="${k}">${l}</button>`).join("")}
-      ${slides.length ? `<button class="pinbtn ${S.pinMode ? "on" : ""}" id="pin-toggle" title="Megjegyzés a képre (P)">${ICON.pin}<span>${S.pinMode ? "Kattints a képre" : "Megjegyzés a képre"}</span></button>` : ""}
+      ${p.video ? `<button class="pinbtn ${showVideo ? "on" : ""}" id="vid-toggle" title="Videó lejátszása">${ICON.play}<span>${showVideo ? "Videó" : "Videó lejátszása"}</span></button>` : ""}
+      ${slides.length && mode !== "cmp" ? `<button class="pinbtn ${S.pinMode ? "on" : ""}" id="pin-toggle" title="Megjegyzés a képre (P)">${ICON.pin}<span>${S.pinMode ? "Kattints a képre" : "Megjegyzés a képre"}</span></button>` : ""}
     </div>
     <div class="pv-wrap ${vertical ? "vert" : ""}">${frame}</div>
     ${p.format === "videó" && p.storyboard?.length ? `<div class="sb"><h4>Storyboard</h4><ol>${p.storyboard.map((x) => `<li><b>${esc(x.t)}</b><span>${esc(x.s)}</span></li>`).join("")}</ol></div>` : ""}
@@ -1024,7 +1168,10 @@ function renderPreview() {
   hydrate($("#mo-preview"));
   $$("[data-pv]").forEach((b) => b.onclick = () => { S.preview = b.dataset.pv; renderPreview(); });
   $$("[data-sl]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); S.slide = s + +b.dataset.sl; renderPreview(); });
-  $("#pin-toggle")?.addEventListener("click", () => { S.pinMode = !S.pinMode; renderPreview(); });
+  $("#pin-toggle")?.addEventListener("click", () => { S.pinMode = !S.pinMode; if (S.pinMode) S.pvMedia = "key"; renderPreview(); });
+  $("#vid-toggle")?.addEventListener("click", () => { S.pinMode = false; S.pvMedia = showVideo ? "key" : "video"; renderPreview(); });
+  const cmp = $("#cmp");
+  if (cmp) $("input", cmp).addEventListener("input", (e) => cmp.style.setProperty("--pos", e.target.value + "%"));
   $$(".pinm").forEach((b) => b.onclick = (e) => { e.stopPropagation(); S.modalTab = "feedback"; renderModalSide(); const el = $(`[data-cid="${b.dataset.pin}"]`); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400); } });
   const stage = $("#stage");
   if (stage) stage.addEventListener("click", (e) => {
@@ -1182,7 +1329,8 @@ function sideLog(p, d) {
 }
 function bindSide(p, d) {
   const scopeAll = hasVisual(p) ? ["copy", "visual"] : ["copy"];
-  $("#act-approve")?.addEventListener("click", async () => {
+  $("#act-approve")?.addEventListener("click", async (ev) => {
+    burst(ev); SND.play("approve");
     await addEvent(p.id, "approve", "", { scope: scopeAll });
     toast(hasVisual(p) ? "Jóváhagyva. Köszönjük!" : "A szöveg jóváhagyva.", "ok");
     afterAction(p);
@@ -1194,7 +1342,7 @@ function bindSide(p, d) {
     document.body.appendChild(pop);
     const r = e.currentTarget.getBoundingClientRect();
     pop.style.left = Math.max(8, r.right - pop.offsetWidth) + "px"; pop.style.top = r.bottom + 6 + "px";
-    pop.addEventListener("click", async (ev) => { const s = ev.target.dataset.s; if (!s) return; closePop(); await addEvent(p.id, "approve", "", { scope: [s] }); toast(s === "copy" ? "A szöveg jóváhagyva." : "A vizuál jóváhagyva.", "ok"); renderModalSide(); route(true); });
+    pop.addEventListener("click", async (ev) => { const s = ev.target.dataset.s; if (!s) return; closePop(); burst(ev); SND.play("approve"); await addEvent(p.id, "approve", "", { scope: [s] }); toast(s === "copy" ? "A szöveg jóváhagyva." : "A vizuál jóváhagyva.", "ok"); renderModalSide(); route(true); });
     setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
   });
   $("#act-changes")?.addEventListener("click", () => changesDialog(p));
@@ -1228,7 +1376,7 @@ function bindSide(p, d) {
     toast(`Mentve: v${st(p.id).versions.length}`, "ok"); renderModalSide(); renderPreview(); route(true);
   });
   $("#cap-suggest")?.addEventListener("click", () => suggestDialog(p, d));
-  $$("[data-copy]").forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(p[b.dataset.copy]); toast("Vágólapra másolva."); });
+  $$("[data-copy]").forEach((b) => b.onclick = () => copied(b, p[b.dataset.copy]));
 }
 function afterAction(p) {
   renderModalSide(); route(true);
