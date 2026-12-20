@@ -1,4 +1,4 @@
-// Generálta: tools/build.mjs (2026-12-20T18:57:20.775Z).
+// Generálta: tools/build.mjs (2026-12-20T19:15:58.851Z).
 window.HS_CONFIG = {
   supabaseUrl: "https://fzfpxkrotvhvtnfjizyt.supabase.co",
   supabaseAnonKey: "sb_publishable_dVQSU_3iSY9U1UsANB5NzA_oYX1VEHU",
