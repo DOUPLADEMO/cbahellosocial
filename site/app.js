@@ -18,7 +18,7 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx
 
 /* ---------- Állapot ---------- */
 const S = {
-  key: null, sbSecret: null, data: null, posts: [], byId: {}, media: {},
+  key: null, live: false, data: null, posts: [], byId: {}, media: {},
   user: null, store: null, events: [], derived: {},
   filters: { chain: "all", format: "all", status: "all", q: "", mine: false },
   selected: new Set(), openId: null, modalTab: "feedback", pinMode: false, slide: 0, preview: null,
@@ -58,13 +58,6 @@ const fmtShort = (d) => `${MONTHS_S[d.getMonth()]} ${d.getDate()}.`;
 const dueOf = (p) => addDays(pd(p.date), -(S.data?.meta?.dueDays ?? 7));
 
 /* ---------- Kripto ---------- */
-async function deriveKey(password) {
-  const base = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey(
-    { name: "PBKDF2", salt: fromHex(C.salt), iterations: C.iterations, hash: "SHA-256" },
-    base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
-  );
-}
 async function openBin(path, key = S.key) {
   const r = await fetch("vault/" + path, { cache: "no-cache" });
   if (!r.ok) throw new Error("Nem található: " + path);
@@ -89,40 +82,57 @@ function hydrate(root = document) {
   $$("img[data-src]:not([src])", root).forEach((el) => (io ? io.observe(el) : loadImg(el)));
 }
 
-/* ---------- Tárhely ---------- */
-class LocalStore {
-  constructor() { this.k = "hs_events_v1"; this.shared = false; }
-  async list() { try { return JSON.parse(localStorage.getItem(this.k) || "[]"); } catch { return []; } }
-  async add(ev) { const a = await this.list(); a.push(ev); localStorage.setItem(this.k, JSON.stringify(a)); return ev; }
-  async replaceAll(arr) { localStorage.setItem(this.k, JSON.stringify(arr)); }
+/* ---------- Supabase (belépés + közös visszajelzés) ---------- */
+let sb = null;
+function sbClient() {
+  if (!sb) sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: "hs-auth" },
+  });
+  return sb;
 }
+const EV_COLS = "id,post_id,type,author,org,role,body,data,internal,created_at";
 class SupaStore {
-  constructor(url, key, secret) { this.url = url.replace(/\/$/, ""); this.key = key; this.secret = secret; this.shared = true; }
-  async rpc(fn, body) {
-    const r = await fetch(`${this.url}/rest/v1/rpc/${fn}`, {
-      method: "POST",
-      headers: { apikey: this.key, Authorization: `Bearer ${this.key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_secret: this.secret, ...body }),
-    });
-    if (!r.ok) throw new Error(`Szerverhiba (${r.status})`);
-    return r.json();
+  constructor() { this.shared = true; }
+  async list(since) {
+    let q = sbClient().from("hs_events").select(EV_COLS).order("created_at", { ascending: true }).limit(5000);
+    if (since) q = q.gt("created_at", since);
+    const { data, error } = await q;
+    if (error) throw new Error(error.message);
+    return data;
   }
-  async list(since) { return this.rpc("hs_list_events", { p_since: since || null }); }
-  async add(ev) { return this.rpc("hs_add_event", { p_event: ev }); }
+  async add(ev) {
+    const { data, error } = await sbClient().from("hs_events")
+      .insert({ id: ev.id, post_id: ev.post_id, type: ev.type, body: ev.body, data: ev.data, internal: ev.internal })
+      .select(EV_COLS).single();
+    if (error) throw new Error(error.message);
+    return data;
+  }
+  subscribe(onInsert) {
+    this.ch = sbClient().channel("hs-events")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "hs_events" }, (msg) => onInsert(msg.new))
+      .subscribe((status) => { S.live = status === "SUBSCRIBED"; renderSyncBadge(); });
+  }
+}
+function mergeEvent(e) {
+  const i = S.events.findIndex((x) => x.id === e.id);
+  if (i >= 0) { S.events[i] = e; return false; }
+  S.events.push(e);
+  S.events.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+  return true;
 }
 
 async function syncEvents(initial) {
   try {
-    const since = !initial && S.store.shared && S.lastSync ? S.lastSync : null;
+    const since = !initial && S.lastSync ? S.lastSync : null;
     const got = await S.store.list(since);
     let changed = initial;
-    const ids = new Set(S.events.map((e) => e.id));
-    for (const e of got) if (!ids.has(e.id)) { S.events.push(e); changed = true; }
     if (initial) S.events = got.slice();
-    S.events.sort((a, b) => a.created_at.localeCompare(b.created_at));
+    else for (const e of got) if (mergeEvent(e)) changed = true;
+    S.events.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
     if (S.events.length) S.lastSync = S.events[S.events.length - 1].created_at;
     S.syncError = null;
     if (changed) { deriveAll(); if (!initial) softRefresh(); }
+    else renderSyncBadge();
   } catch (err) {
     S.syncError = err.message;
     renderSyncBadge();
@@ -136,8 +146,14 @@ async function addEvent(postId, type, body = "", data = {}, internal = false) {
   };
   S.events.push(ev);
   deriveAll();
-  try { await S.store.add(ev); S.syncError = null; }
-  catch (err) { S.syncError = err.message; toast("Nem sikerült menteni: " + err.message, "error"); }
+  try {
+    const saved = await S.store.add(ev);
+    if (saved) { mergeEvent(saved); deriveAll(); }
+    S.syncError = null;
+  } catch (err) {
+    S.events = S.events.filter((x) => x.id !== ev.id); deriveAll();
+    S.syncError = err.message; toast("Nem sikerült menteni: " + err.message, "error");
+  }
   renderSyncBadge();
   return ev;
 }
@@ -257,6 +273,7 @@ const ICON = {
   list: `<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="6" r="1.3"/><circle cx="5" cy="12" r="1.3"/><circle cx="5" cy="18" r="1.3"/></svg>`,
   grid: `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
   board: `<svg viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="4" width="5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="17" y="4" width="4" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+  users: `<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
   more: `<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>`,
   heart: `<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
   share: `<svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
@@ -287,40 +304,53 @@ const approvalBadges = (p) => {
 };
 
 /* ---------- Belépés ---------- */
-function renderLogin(err) {
-  $("#app").innerHTML = `
-  <div class="login">
-    <form class="login-card" id="login-form" autocomplete="on">
-      ${bubbleLogo()}
+const loginShell = (inner) => `<div class="login"><form class="login-card" id="auth-form" autocomplete="on">${bubbleLogo()}${inner}</form></div>`;
+function renderLogin(err, email = "") {
+  $("#app").innerHTML = loginShell(`
       <h1>Social tartalmak jóváhagyása</h1>
       <p class="muted">2026. december – 2027. május</p>
       ${chainsLockup()}
-      <label class="fld"><span>Jelszó</span>
-        <input type="password" name="pw" id="pw" autocomplete="current-password" required autofocus>
-      </label>
-      <label class="chk"><input type="checkbox" name="remember" checked> Maradjak bejelentkezve ezen a gépen</label>
+      <label class="fld"><span>E-mail cím</span><input type="email" name="email" autocomplete="username" required value="${esc(email)}" ${email ? "" : "autofocus"}></label>
+      <label class="fld"><span>Jelszó</span><input type="password" name="pw" autocomplete="current-password" required ${email ? "autofocus" : ""}></label>
       ${err ? `<p class="err">${esc(err)}</p>` : ""}
       <button class="btn primary wide" type="submit">Belépés</button>
-      <p class="fine">Készítette: DOUPLA. A tartalom titkosítva van, csak a jelszóval nyitható meg.</p>
-    </form>
-  </div>`;
-  $("#login-form").addEventListener("submit", async (e) => {
+      <p class="fine">Elfelejtetted a jelszavad, vagy még nincs fiókod? Írj a DOUPLA-nak (attila.lorincz@doupla.com), és küldünk új belépési linket.</p>`);
+  $("#auth-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const btn = $("button[type=submit]", e.target);
-    btn.disabled = true; btn.textContent = "Nyitás…";
-    const pw = $("#pw").value;
-    try {
-      const key = await deriveKey(pw);
-      await loadData(key);
-      const raw = b64e(await crypto.subtle.exportKey("raw", key));
-      const sb = hex(await crypto.subtle.digest("SHA-256", enc.encode("hs-sb:" + pw)));
-      const store = e.target.remember.checked ? localStorage : sessionStorage;
-      store.setItem("hs_key", raw); store.setItem("hs_sb", sb);
-      S.sbSecret = sb;
-      afterUnlock();
-    } catch (err2) {
-      renderLogin("Hibás jelszó, vagy nem sikerült betölteni a tartalmat.");
-    }
+    const btn = $("button[type=submit]", e.target); btn.disabled = true; btn.textContent = "Belépés…";
+    const email = e.target.email.value.trim().toLowerCase();
+    const { error } = await sbClient().auth.signInWithPassword({ email, password: e.target.pw.value });
+    if (error) return renderLogin(error.message.includes("Invalid") ? "Hibás e-mail cím vagy jelszó." : error.message, email);
+    afterLogin();
+  });
+}
+async function renderInvite() {
+  const q = new URLSearchParams(location.hash.split("?")[1] || "");
+  const th = q.get("th"), type = q.get("t") || "invite", email = q.get("e") || "";
+  history.replaceState(null, "", location.pathname + "#/");
+  $("#app").innerHTML = loginShell(`<h1>Belépési link ellenőrzése…</h1><p class="muted">${esc(email)}</p>`);
+  if (!th) return renderLogin("A link hiányos. Kérj újat a DOUPLA-tól.", email);
+  const { error } = await sbClient().auth.verifyOtp({ token_hash: th, type });
+  if (error) return renderLogin("Ez a belépési link lejárt vagy már felhasználták. Kérj újat a DOUPLA-tól.", email);
+  renderSetPassword(email, type === "invite");
+}
+function renderSetPassword(email, first, err) {
+  $("#app").innerHTML = loginShell(`
+      <h1>${first ? "Üdv a HELLO! social felületén!" : "Új jelszó beállítása"}</h1>
+      <p class="muted">${esc(email)}</p>
+      <label class="fld"><span>Jelszó (legalább 10 karakter)</span><input type="password" name="pw" autocomplete="new-password" minlength="10" required autofocus></label>
+      <label class="fld"><span>Jelszó még egyszer</span><input type="password" name="pw2" autocomplete="new-password" minlength="10" required></label>
+      ${err ? `<p class="err">${esc(err)}</p>` : ""}
+      <button class="btn primary wide" type="submit">Jelszó mentése és belépés</button>
+      <p class="fine">Ezzel az e-mail címmel és jelszóval léphetsz be legközelebb.</p>`);
+  $("#auth-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = e.target.pw.value, pw2 = e.target.pw2.value;
+    if (pw.length < 10) return renderSetPassword(email, first, "A jelszó legalább 10 karakter legyen.");
+    if (pw !== pw2) return renderSetPassword(email, first, "A két jelszó nem egyezik.");
+    const { error } = await sbClient().auth.updateUser({ password: pw });
+    if (error) return renderSetPassword(email, first, error.message);
+    afterLogin();
   });
 }
 async function loadData(key) {
@@ -331,67 +361,47 @@ async function loadData(key) {
   S.byId = Object.fromEntries(S.posts.map((p) => [p.id, p]));
   S.media = S.data.media;
 }
-async function tryRestore() {
-  const raw = localStorage.getItem("hs_key") || sessionStorage.getItem("hs_key");
-  if (!raw) return false;
+async function afterLogin() {
+  const c = sbClient();
+  const { data: { session } } = await c.auth.getSession();
+  if (!session) return renderLogin();
+  $("#app").innerHTML = loginShell(`<h1>Betöltés…</h1><p class="muted">${esc(session.user.email)}</p>`);
+  const [{ data: prof }, { data: keyRow }] = await Promise.all([
+    c.from("hs_profiles").select("name,org,role,email").eq("id", session.user.id).maybeSingle(),
+    c.from("hs_content_key").select("key_b64").maybeSingle(),
+  ]);
+  if (!prof || !keyRow) {
+    await c.auth.signOut();
+    return renderLogin("Ehhez a fiókhoz most nincs hozzáférés. Írj a DOUPLA-nak.", session.user.email);
+  }
   try {
-    const key = await crypto.subtle.importKey("raw", b64d(raw), { name: "AES-GCM" }, true, ["decrypt"]);
+    const key = await crypto.subtle.importKey("raw", b64d(keyRow.key_b64), { name: "AES-GCM" }, false, ["decrypt"]);
     await loadData(key);
-    S.sbSecret = localStorage.getItem("hs_sb") || sessionStorage.getItem("hs_sb");
-    return true;
-  } catch { localStorage.removeItem("hs_key"); sessionStorage.removeItem("hs_key"); return false; }
+  } catch {
+    return renderLogin("A tartalmat nem sikerült megnyitni. Szólj a DOUPLA-nak.", session.user.email);
+  }
+  S.user = { name: prof.name, org: prof.org, email: prof.email, superadmin: prof.role === "superadmin", role: prof.role === "superadmin" ? "agency" : "client" };
+  startApp();
 }
-function logout() {
-  ["hs_key", "hs_sb"].forEach((k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
+async function logout() {
+  try { await sbClient().auth.signOut(); } catch { /* mindegy */ }
   location.hash = ""; location.reload();
 }
 
-function renderWho() {
-  const people = S.data.meta.people || [];
-  $("#app").innerHTML = `
-  <div class="login">
-    <form class="login-card" id="who-form">
-      ${bubbleLogo()}
-      <h1>Ki vagy?</h1>
-      <p class="muted">A neved a hozzászólásaid és jóváhagyásaid mellett jelenik meg.</p>
-      <div class="people">${people.map((p, i) => `<button type="button" class="person" data-i="${i}">${avatar({ author: p.name, role: p.role })}<span><b>${esc(p.name)}</b><small>${esc(p.org)}</small></span></button>`).join("")}</div>
-      <div class="or"><span>vagy</span></div>
-      <label class="fld"><span>Név</span><input name="name" placeholder="pl. Kovács Anna" maxlength="60"></label>
-      <div class="seg" role="radiogroup" aria-label="Szervezet">
-        <label><input type="radio" name="role" value="client" checked><span>CBA / Príma</span></label>
-        <label><input type="radio" name="role" value="agency"><span>DOUPLA</span></label>
-      </div>
-      <button class="btn primary wide" type="submit">Tovább</button>
-    </form>
-  </div>`;
-  const done = (name, role, org) => {
-    S.user = { name, role, org };
-    localStorage.setItem("hs_user", JSON.stringify(S.user));
-    startApp();
-  };
-  $$(".person").forEach((b) => b.addEventListener("click", () => { const p = people[+b.dataset.i]; done(p.name, p.role, p.org); }));
-  $("#who-form").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = e.target.name.value.trim();
-    if (!name) { e.target.name.focus(); return; }
-    const role = e.target.role.value;
-    done(name, role, role === "agency" ? "DOUPLA" : "CBA");
-  });
-}
-
-function afterUnlock() {
-  try { S.user = JSON.parse(localStorage.getItem("hs_user") || "null"); } catch { S.user = null; }
-  if (!S.user) renderWho(); else startApp();
-}
-
 async function startApp() {
-  S.store = C.supabaseUrl && C.supabaseAnonKey && S.sbSecret ? new SupaStore(C.supabaseUrl, C.supabaseAnonKey, S.sbSecret) : new LocalStore();
+  S.store = new SupaStore();
   deriveAll();
   renderShell();
   await syncEvents(true);
   route();
-  if (S.store.shared) setInterval(() => { if (!document.hidden) syncEvents(false); }, (C.pollSeconds || 15) * 1000);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && S.store.shared) syncEvents(false); });
+  S.store.subscribe((e) => {
+    if (!e || !e.id || !e.created_at) { syncEvents(false); return; }
+    if (e.internal && S.user.role !== "agency") return;
+    if (mergeEvent(e)) { S.lastSync = S.events[S.events.length - 1].created_at; deriveAll(); softRefresh(); }
+  });
+  setInterval(() => { if (!document.hidden) syncEvents(false); }, (C.pollSeconds || 30) * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) syncEvents(false); });
+  sbClient().auth.onAuthStateChange((ev) => { if (ev === "SIGNED_OUT") location.reload(); });
 }
 
 /* ---------- Váz ---------- */
@@ -401,18 +411,20 @@ const NAV = [
   ["lista", "Lista", "list"],
   ["feed", "Feed-előnézet", "grid"],
   ["tabla", "Munkafolyamat", "board"],
+  ["felhasznalok", "Felhasználók", "users", true],
 ];
 function renderShell() {
   const m = S.data.meta;
+  const nav = NAV.filter((n) => !n[3] || S.user.superadmin);
   $("#app").innerHTML = `
   <div class="shell">
     <aside class="side">
       <a class="brand" href="#/attekintes">${bubbleLogo(true)}<span><b>social</b><small>${esc(m.subtitle)}</small></span></a>
-      <nav class="nav">${NAV.map(([k, l, i]) => `<a href="#/${k}" data-nav="${k}">${ICON[i]}<span>${l}</span></a>`).join("")}</nav>
+      <nav class="nav">${nav.map(([k, l, i]) => `<a href="#/${k}" data-nav="${k}">${ICON[i]}<span>${l}</span></a>`).join("")}</nav>
       <div class="side-foot">
         <div class="side-chains">${chainsLockup()}</div>
         <div class="sync" id="sync-badge"></div>
-        <button class="me" id="me-btn">${avatar({ author: S.user.name, role: S.user.role })}<span><b>${esc(S.user.name)}</b><small>${esc(S.user.org)}${S.user.role === "agency" ? " · ügynökség" : " · ügyfél"}</small></span>${ICON.more}</button>
+        <button class="me" id="me-btn">${avatar({ author: S.user.name, role: S.user.role })}<span><b>${esc(S.user.name)}</b><small>${esc(S.user.org)}${S.user.superadmin ? " · admin" : " · ügyfél"}</small></span>${ICON.more}</button>
       </div>
     </aside>
     <main class="main">
@@ -424,36 +436,51 @@ function renderShell() {
   renderSyncBadge();
 }
 function renderSyncBadge() {
-  const el = $("#sync-badge"); if (!el) return;
-  if (!S.store) return;
+  const el = $("#sync-badge"); if (!el || !S.store) return;
   if (S.syncError) el.innerHTML = `<span class="dot err"></span><span><b>Kapcsolati hiba</b><small>${esc(S.syncError)}</small></span>`;
-  else if (S.store.shared) el.innerHTML = `<span class="dot ok"></span><span><b>Közös tárhely</b><small>Mindenki ugyanazt látja</small></span>`;
-  else el.innerHTML = `<span class="dot warn"></span><span><b>Helyi mód</b><small>A visszajelzés csak ezen a gépen tárolódik</small></span>`;
+  else el.innerHTML = `<span class="dot ok"></span><span><b>${S.live ? "Élő kapcsolat" : "Közös tárhely"}</b><small>Mindenki ugyanazt látja</small></span>`;
 }
 function openMeMenu(ev) {
   closePop();
   const pop = document.createElement("div");
   pop.className = "pop";
   pop.innerHTML = `
-    <button data-a="who">Felhasználó váltása</button>
+    <div class="pop-who"><b>${esc(S.user.name)}</b><small>${esc(S.user.email)}</small></div>
+    <button data-a="pw">Jelszó módosítása</button>
+    ${S.user.superadmin ? `<button data-a="users">Felhasználók kezelése</button>` : ""}
     <button data-a="csv">Visszajelzések exportálása (CSV)</button>
-    ${!S.store.shared ? `<button data-a="exp">Visszajelzések mentése (JSON)</button><button data-a="imp">Visszajelzések betöltése (JSON)</button>` : ""}
     <button data-a="help">Gyorsbillentyűk</button>
     <hr><button data-a="out" class="danger">Kijelentkezés</button>`;
   document.body.appendChild(pop);
   const r = ev.currentTarget.getBoundingClientRect();
-  pop.style.left = Math.max(8, r.left) + "px";
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)) + "px";
   pop.style.top = Math.max(8, r.top - pop.offsetHeight - 8) + "px";
   pop.addEventListener("click", (e) => {
-    const a = e.target.dataset.a; if (!a) return; closePop();
-    if (a === "who") { localStorage.removeItem("hs_user"); location.reload(); }
+    const a = e.target.closest("[data-a]")?.dataset.a; if (!a) return; closePop();
     if (a === "out") logout();
+    if (a === "pw") passwordDialog();
+    if (a === "users") location.hash = "#/felhasznalok";
     if (a === "csv") exportCsv();
-    if (a === "exp") download("hello-social-visszajelzesek.json", JSON.stringify(S.events, null, 1), "application/json");
-    if (a === "imp") importJson();
     if (a === "help") showHelp();
   });
   setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
+}
+function passwordDialog() {
+  openSheet(`<h2>Jelszó módosítása</h2>
+    <label class="fld"><span>Új jelszó (legalább 10 karakter)</span><input type="password" id="np1" autocomplete="new-password" minlength="10"></label>
+    <label class="fld"><span>Még egyszer</span><input type="password" id="np2" autocomplete="new-password" minlength="10"></label>
+    <div class="sheet-act"><button class="btn ghost" data-x>Mégse</button><button class="btn primary" data-ok>Mentés</button></div>`, (el) => {
+    $("#np1", el).focus();
+    $("[data-x]", el).onclick = () => el.remove();
+    $("[data-ok]", el).onclick = async () => {
+      const a = $("#np1", el).value, b = $("#np2", el).value;
+      if (a.length < 10) return toast("Legalább 10 karakter kell.", "error");
+      if (a !== b) return toast("A két jelszó nem egyezik.", "error");
+      const { error } = await sbClient().auth.updateUser({ password: a });
+      if (error) return toast(error.message, "error");
+      el.remove(); toast("Jelszó módosítva.", "ok");
+    };
+  });
 }
 function closePop() { $$(".pop").forEach((p) => p.remove()); }
 function download(name, text, type) {
@@ -474,21 +501,6 @@ function exportCsv() {
   const csv = "\ufeff" + rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
   download(`hello-social-visszajelzesek-${new Date().toISOString().slice(0, 10)}.csv`, csv, "text/csv");
 }
-function importJson() {
-  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/json";
-  inp.onchange = async () => {
-    try {
-      const arr = JSON.parse(await inp.files[0].text());
-      const ids = new Set(S.events.map((e) => e.id));
-      let n = 0;
-      for (const e of arr) if (e.id && e.post_id && !ids.has(e.id)) { S.events.push(e); n++; }
-      S.events.sort((a, b) => a.created_at.localeCompare(b.created_at));
-      await S.store.replaceAll(S.events);
-      deriveAll(); route(); toast(`${n} új bejegyzés betöltve.`);
-    } catch { toast("A fájl nem olvasható.", "error"); }
-  };
-  inp.click();
-}
 function showHelp() {
   openSheet(`<h2>Gyorsbillentyűk</h2>
   <table class="keys">
@@ -505,8 +517,8 @@ function showHelp() {
 function renderBar(view, extra = "") {
   const f = S.filters;
   const chains = [["all", "Mind"], ["CBA", chainLogo("CBA")], ["Príma", chainLogo("Príma")], ["Közös", "Közös"]];
-  const titles = { attekintes: "Áttekintés", naptar: "Naptár", lista: "Lista", feed: "Feed-előnézet", tabla: "Munkafolyamat" };
-  const showFilters = view !== "attekintes";
+  const titles = { attekintes: "Áttekintés", naptar: "Naptár", lista: "Lista", feed: "Feed-előnézet", tabla: "Munkafolyamat", felhasznalok: "Felhasználók" };
+  const showFilters = !["attekintes", "felhasznalok"].includes(view);
   $("#bar").innerHTML = `
     <div class="bar-l"><a class="m-logo" href="#/attekintes">${bubbleLogo(true)}</a><h1>${titles[view] || ""}</h1>${extra}</div>
     ${showFilters ? `<div class="bar-r">
@@ -539,7 +551,7 @@ function route(keepFocus) {
   if (!keepFocus || !focusSearch) renderBar(view, barExtra(view, arg));
   const v = $("#view");
   v.className = "view v-" + view;
-  ({ attekintes: viewOverview, naptar: viewCalendar, lista: viewList, feed: viewFeed, tabla: viewBoard }[view] || viewOverview)(v, arg);
+  ({ attekintes: viewOverview, naptar: viewCalendar, lista: viewList, feed: viewFeed, tabla: viewBoard, felhasznalok: viewUsers }[view] || viewOverview)(v, arg);
   hydrate(v);
   if (focusSearch) { const q = $("#fq"); q.focus(); q.setSelectionRange(caret, caret); }
   if (h.post && S.byId[h.post]) openPost(h.post); else if (!h.post && S.openId) closePost(true);
@@ -580,7 +592,7 @@ function softRefresh() {
   const typing = document.activeElement && ["TEXTAREA", "INPUT"].includes(document.activeElement.tagName) && document.activeElement.value;
   if (typing) return;
   const scroll = $("#view")?.scrollTop;
-  route(true);
+  if (parseHash().view !== "felhasznalok") route(true);
   if ($("#view")) $("#view").scrollTop = scroll;
   if (S.openId) renderModalSide();
 }
@@ -815,6 +827,124 @@ function viewBoard(v) {
       await addEvent(id, "status", "", { from: st(id).status, to });
       toast(`${S.byId[id].title}: ${STATUS[to].label}`, "ok"); route();
     });
+  });
+}
+
+/* ---------- Felhasználók (csak admin) ---------- */
+async function adminCall(body) {
+  const { data: { session } } = await sbClient().auth.getSession();
+  const r = await fetch(`${C.supabaseUrl}/functions/v1/hs-admin`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: C.supabaseAnonKey, Authorization: `Bearer ${session?.access_token || ""}` },
+    body: JSON.stringify({ origin: location.origin, ...body }),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `Hiba (${r.status})`);
+  return j;
+}
+const ROLE_LABEL = { superadmin: "DOUPLA admin", user: "Ügyfél" };
+function userStatus(u) {
+  if (!u.active) return `<span class="pill st-draft"><i></i>Hozzáférés szünetel</span>`;
+  if (u.password_set) return `<span class="pill st-approved"><i></i>Aktív</span>`;
+  return `<span class="pill st-client"><i></i>Még nem lépett be</span>`;
+}
+async function viewUsers(v) {
+  if (!S.user.superadmin) { v.innerHTML = `<p class="empty">Ehhez az oldalhoz admin jogosultság kell.</p>`; return; }
+  v.innerHTML = `<div class="users">
+    <section class="card">
+      <header><h3>Hozzáférések</h3><button class="btn primary sm" id="u-new">+ Új felhasználó</button></header>
+      <div id="u-list"><p class="empty">Betöltés…</p></div>
+    </section>
+    <section class="card u-help">
+      <h3>Hogyan működik?</h3>
+      <p>Új felhasználónál a rendszer egyszer használható belépési linket készít. Ezt te küldöd el neki a saját postafiókodból, a <b>Levél megnyitása</b> gomb kitölti a levelet. A linkre kattintva beállítja a jelszavát, utána e-mail címmel és jelszóval lép be.</p>
+      <p>A link korlátozott ideig érvényes. Ha lejár, vagy valaki elfelejti a jelszavát, itt kérj neki <b>új belépési linket</b>.</p>
+      <p class="muted small">DOUPLA admin: lát mindent, a belső megjegyzéseket és a gyártási adatokat is, léptetheti a státuszokat, szerkesztheti a szövegeket. Ügyfél: jóváhagy, módosítást kér, hozzászól.</p>
+    </section>
+  </div>`;
+  $("#u-new").onclick = () => inviteDialog();
+  try {
+    const { users } = await adminCall({ action: "list" });
+    $("#u-list", v).innerHTML = `<div class="u-wrap"><table class="tbl utbl"><thead><tr><th>Név</th><th>E-mail</th><th>Szerep</th><th>Állapot</th><th>Utolsó belépés</th><th></th></tr></thead><tbody>
+      ${users.map((u) => `<tr data-email="${esc(u.email)}">
+        <td><div class="u-name">${avatar({ author: u.name, role: u.role === "superadmin" ? "agency" : "client" })}<span><b>${esc(u.name)}</b><small>${esc(u.org)}</small></span></div></td>
+        <td>${esc(u.email)}</td>
+        <td>${esc(ROLE_LABEL[u.role] || u.role)}</td>
+        <td>${userStatus(u)}</td>
+        <td class="muted small">${u.last_sign_in_at ? fmtTime(u.last_sign_in_at) : "–"}</td>
+        <td class="u-act">${u.active ? `<button class="btn sm" data-link="${esc(u.email)}">Új belépési link</button>` : ""}<button class="icon" data-more="${esc(u.email)}" title="További műveletek">${ICON.more}</button></td>
+      </tr>`).join("")}</tbody></table></div>`;
+    $$("[data-link]", v).forEach((b) => b.onclick = async () => {
+      b.disabled = true;
+      try { const u = users.find((x) => x.email === b.dataset.link); const r = await adminCall({ action: "link", email: u.email }); showLink(u, r.link, r.type === "invite"); }
+      catch (e) { toast(e.message, "error"); }
+      b.disabled = false;
+    });
+    $$("[data-more]", v).forEach((b) => b.onclick = (ev) => {
+      ev.stopPropagation(); closePop();
+      const u = users.find((x) => x.email === b.dataset.more);
+      const self = u.email === S.user.email;
+      const pop = document.createElement("div"); pop.className = "pop";
+      pop.innerHTML = `${self ? `<div class="pop-who"><small>A saját fiókodat itt nem módosíthatod.</small></div>` : `
+        <button data-r="${u.role === "superadmin" ? "user" : "superadmin"}">${u.role === "superadmin" ? "Legyen ügyfél" : "Legyen DOUPLA admin"}</button>
+        <button data-act="${u.active ? "off" : "on"}" class="${u.active ? "danger" : ""}">${u.active ? "Hozzáférés elvétele" : "Hozzáférés visszaadása"}</button>`}`;
+      document.body.appendChild(pop);
+      const r = b.getBoundingClientRect();
+      pop.style.left = Math.max(8, r.right - pop.offsetWidth) + "px"; pop.style.top = r.bottom + 6 + "px";
+      pop.addEventListener("click", async (e) => {
+        const t = e.target.closest("button"); if (!t) return; closePop();
+        try {
+          if (t.dataset.r) await adminCall({ action: "update", email: u.email, role: t.dataset.r });
+          if (t.dataset.act) {
+            if (t.dataset.act === "off" && !confirm(`${u.name} (${u.email}) nem tud majd belépni. Folytatod?`)) return;
+            await adminCall({ action: "update", email: u.email, active: t.dataset.act === "on" });
+          }
+          toast("Mentve.", "ok"); viewUsers(v);
+        } catch (err) { toast(err.message, "error"); }
+      });
+      setTimeout(() => document.addEventListener("click", closePop, { once: true }), 0);
+    });
+  } catch (e) {
+    $("#u-list", v).innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+function inviteDialog() {
+  openSheet(`<h2>Új felhasználó</h2>
+    <label class="fld"><span>Név</span><input id="iv-name" maxlength="60" placeholder="pl. Dárdai Adrienn"></label>
+    <label class="fld"><span>E-mail cím</span><input id="iv-email" type="email" placeholder="nev@cba.hu"></label>
+    <label class="fld"><span>Cég</span><input id="iv-org" maxlength="40" value="CBA"></label>
+    <div class="seg"><label><input type="radio" name="iv-role" value="user" checked><span>Ügyfél</span></label><label><input type="radio" name="iv-role" value="superadmin"><span>DOUPLA admin</span></label></div>
+    <div class="sheet-act"><button class="btn ghost" data-x>Mégse</button><button class="btn primary" data-ok>Meghívólink készítése</button></div>`, (el) => {
+    $("#iv-name", el).focus();
+    $$("input[name=iv-role]", el).forEach((r) => r.onchange = () => { $("#iv-org", el).value = r.value === "superadmin" ? "DOUPLA" : "CBA"; });
+    $("[data-x]", el).onclick = () => el.remove();
+    $("[data-ok]", el).onclick = async (e) => {
+      const name = $("#iv-name", el).value.trim(), email = $("#iv-email", el).value.trim().toLowerCase();
+      const role = $("input[name=iv-role]:checked", el).value, org = $("#iv-org", el).value.trim();
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("Név és érvényes e-mail cím kell.", "error");
+      e.target.disabled = true;
+      try {
+        const r = await adminCall({ action: "invite", name, email, role, org });
+        el.remove();
+        if (location.hash.startsWith("#/felhasznalok")) viewUsers($("#view"));
+        showLink({ name, email, role }, r.link, true);
+      } catch (err) { toast(err.message, "error"); e.target.disabled = false; }
+    };
+  });
+}
+function showLink(u, link, first) {
+  const subject = first ? "Meghívó: HELLO! social jóváhagyó felület" : "Új belépési link: HELLO! social";
+  const body = first
+    ? `Szia!\n\nElkészült a HELLO! social tartalmak jóváhagyó felülete, itt látjátok és hagyjátok jóvá a CBA és a Príma posztjait.\n\nEzzel a linkkel tudod beállítani a jelszavad (egyszer használható, és pár órán belül lejár):\n${link}\n\nUtána ezen a címen lépsz be az e-mail címeddel és a jelszavaddal:\nhttps://cbahellosocial.douplademo.com\n\nÜdv,\n${S.user.name}\nDOUPLA`
+    : `Szia!\n\nEzzel a linkkel tudsz új jelszót beállítani a HELLO! social felülethez (egyszer használható, és pár órán belül lejár):\n${link}\n\nÜdv,\n${S.user.name}\nDOUPLA`;
+  const mailto = `mailto:${encodeURIComponent(u.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  openSheet(`<h2>${first ? "Meghívólink" : "Új belépési link"}: ${esc(u.name || u.email)}</h2>
+    <p class="muted">Egyszer használható, és korlátozott ideig érvényes. Úgy add tovább, mint egy jelszót.</p>
+    <div class="linkbox"><input id="lk" readonly value="${esc(link)}"><button class="btn sm" id="lk-copy">Másolás</button></div>
+    <div class="sheet-act"><button class="btn ghost" data-x>Bezárás</button><a class="btn primary" href="${esc(mailto)}">Levél megnyitása</a></div>`, (el) => {
+    $("[data-x]", el).onclick = () => el.remove();
+    $("#lk-copy", el).onclick = () => { navigator.clipboard?.writeText(link); toast("Link vágólapra másolva."); };
+    $("#lk", el).onfocus = (e) => e.target.select();
   });
 }
 
@@ -1202,6 +1332,12 @@ window.addEventListener("hashchange", () => route());
     $("#app").innerHTML = `<div class="login"><div class="login-card">${bubbleLogo()}<h1>Biztonságos kapcsolat szükséges</h1><p class="muted">Az oldal csak HTTPS-en keresztül nyitható meg.</p></div></div>`;
     return;
   }
-  if (await tryRestore()) afterUnlock(); else renderLogin();
+  if (!window.supabase || !C.supabaseUrl) {
+    $("#app").innerHTML = `<div class="login"><div class="login-card">${bubbleLogo()}<h1>Nem sikerült betölteni</h1><p class="muted">Frissítsd az oldalt. Ha a hiba marad, szólj a DOUPLA-nak.</p></div></div>`;
+    return;
+  }
+  if (location.hash.startsWith("#/meghivo")) return renderInvite();
+  const { data: { session } } = await sbClient().auth.getSession();
+  if (session) afterLogin(); else renderLogin();
 })();
 })();

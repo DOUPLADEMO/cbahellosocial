@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Titkosított build: content/ -> site/vault/
-// A posztadatokat és minden képet AES-GCM-mel titkosítja, a kulcsot a jelszóból
-// PBKDF2-vel (SHA-256) származtatja. A site/ mappában így nincs olvasható tartalom.
+// A posztadatokat és minden képet AES-256-GCM-mel titkosítja egy véletlen kulccsal.
+// A site/ mappában így nincs olvasható tartalom.
 //
-// Használat:  HS_PASSWORD='...' node tools/build.mjs
+// Használat:  HS_KEY_B64='...' node tools/build.mjs
+// A kulcs a Supabase hs_content_key táblájában van (select key_b64 from hs_content_key;).
+// Belépés után a böngésző onnan kéri le, ezért a két helyen ugyanannak kell lennie.
 import { webcrypto as crypto } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,31 +14,21 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const CONTENT = path.join(ROOT, "content");
 const SITE = path.join(ROOT, "site");
 const VAULT = path.join(SITE, "vault");
-const ITER = 250000;
 
-const password = process.env.HS_PASSWORD;
-if (!password) {
-  console.error("Hiányzik a jelszó: HS_PASSWORD='...' node tools/build.mjs");
+const keyB64 = process.env.HS_KEY_B64;
+if (!keyB64) {
+  console.error("Hiányzik a kulcs: HS_KEY_B64='...' node tools/build.mjs (Supabase: select key_b64 from hs_content_key;)");
   process.exit(1);
 }
-
 const enc = new TextEncoder();
 const hex = (buf) => Buffer.from(buf).toString("hex");
-
-// A só fix marad, amíg a jelszó nem változik, így a régi munkamenetek kulcsa érvényes marad.
+const rawKey = Buffer.from(keyB64, "base64");
+if (rawKey.length !== 32) { console.error("A kulcs nem 32 bájtos."); process.exit(1); }
+const key = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["encrypt"]);
 const cfgPath = path.join(SITE, "config.js");
-let salt;
 const prev = fs.existsSync(cfgPath) ? fs.readFileSync(cfgPath, "utf8") : "";
-const m = prev.match(/salt:\s*"([0-9a-f]{32})"/);
-// Új jelszónál: HS_NEW_SALT=1 (ekkor mindenkinek újra be kell lépnie).
-if (m && !process.env.HS_NEW_SALT) salt = Buffer.from(m[1], "hex");
-else salt = Buffer.from(crypto.getRandomValues(new Uint8Array(16)));
-
-const baseKey = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]);
-const key = await crypto.subtle.deriveKey(
-  { name: "PBKDF2", salt, iterations: ITER, hash: "SHA-256" },
-  baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]
-);
+// Fájlnév-só: a titkosított képek neve ne árulja el a posztazonosítót.
+const salt = Buffer.from((await crypto.subtle.digest("SHA-256", Buffer.concat([Buffer.from("hs-names:"), rawKey]))).slice(0, 16));
 
 async function seal(bytes) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -79,16 +71,14 @@ const meta = JSON.parse(fs.readFileSync(path.join(CONTENT, "meta.json"), "utf8")
 const bundle = { builtAt: new Date().toISOString(), meta, posts, media };
 fs.writeFileSync(path.join(VAULT, "data.bin"), await seal(enc.encode(JSON.stringify(bundle))));
 
-// config.js: csak a nem titkos beállítások. A Supabase-adatokat a build megtartja.
+// config.js: csak nyilvános beállítások (a Supabase publishable kulcs nyilvános, a jogosultságot az RLS adja).
 const sbUrl = (prev.match(/supabaseUrl:\s*"([^"]*)"/) || [])[1] || "";
 const sbKey = (prev.match(/supabaseAnonKey:\s*"([^"]*)"/) || [])[1] || "";
-fs.writeFileSync(cfgPath, `// Generálta: tools/build.mjs (${bundle.builtAt}). A Supabase-sorokat kézzel is kitöltheted.
+fs.writeFileSync(cfgPath, `// Generálta: tools/build.mjs (${bundle.builtAt}).
 window.HS_CONFIG = {
-  salt: "${hex(salt)}",
-  iterations: ${ITER},
   supabaseUrl: "${sbUrl}",
   supabaseAnonKey: "${sbKey}",
-  pollSeconds: 15
+  pollSeconds: 30
 };
 `);
 

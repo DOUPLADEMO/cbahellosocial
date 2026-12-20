@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Titkosít, majd a site/ mappát a gh-pages ágra teszi (csak ez kerül ki a webre).
-# Használat: HS_PASSWORD='...' ./tools/deploy.sh
+# Használat: HS_KEY_B64='...' ./tools/deploy.sh   (kulcs: Supabase SQL: select key_b64 from hs_content_key;)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-: "${HS_PASSWORD:?Add meg: HS_PASSWORD='...' ./tools/deploy.sh}"
+: "${HS_KEY_B64:?Add meg: HS_KEY_B64='...' ./tools/deploy.sh}"
 node tools/build.mjs
 git add site && git commit -m "Build: titkosított tartalom frissítése" || true
 git push origin main

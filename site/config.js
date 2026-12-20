@@ -1,8 +1,6 @@
-// Generálta: tools/build.mjs (2026-12-18T16:25:23.383Z). A Supabase-sorokat kézzel is kitöltheted.
+// Generálta: tools/build.mjs (2026-12-20T08:05:41.471Z).
 window.HS_CONFIG = {
-  salt: "0a46980878e2a765987849630639e018",
-  iterations: 250000,
-  supabaseUrl: "",
-  supabaseAnonKey: "",
-  pollSeconds: 15
+  supabaseUrl: "https://fzfpxkrotvhvtnfjizyt.supabase.co",
+  supabaseAnonKey: "sb_publishable_dVQSU_3iSY9U1UsANB5NzA_oYX1VEHU",
+  pollSeconds: 30
 };

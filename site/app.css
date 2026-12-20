@@ -542,3 +542,23 @@ kbd{font:600 12px var(--cond);background:var(--line2);border:1px solid var(--lin
 .stage .ph-big img.hl{width:auto;min-height:0;height:46px;aspect-ratio:auto;object-fit:contain}
 .m-logo{display:none}
 @media (max-width:860px){.m-logo{display:block}.m-logo .hl.sm{height:30px}}
+
+/* Felhasználók, fiók */
+.users{display:grid;grid-template-columns:1fr;gap:20px;max-width:1120px;align-items:start}
+.u-wrap{overflow-x:auto}
+.u-name span{white-space:nowrap}
+.users .card>header{justify-content:space-between}
+.utbl td{vertical-align:middle}
+.utbl tbody tr{cursor:default}
+.u-name{display:flex;align-items:center;gap:10px}
+.u-name b{display:block}.u-name small{color:var(--muted);font-size:12px}
+.u-act{white-space:nowrap;text-align:right}
+.u-act .icon{vertical-align:middle;margin-left:4px}
+.u-help p{font-size:13.5px;line-height:1.5;margin:8px 0}
+.u-help h3{margin-bottom:4px}
+.pop-who{padding:8px 12px 6px;display:grid;gap:1px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.pop-who small{color:var(--muted);font-size:12px}
+.linkbox{display:flex;gap:8px;margin:14px 0 6px}
+.linkbox input{flex:1;font:12.5px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--bg);min-width:0}
+.sheet-act a.btn{text-decoration:none}
+@media (max-width:1100px){.users{grid-template-columns:1fr}}

@@ -2,7 +2,7 @@
 
 CBA + Príma HELLO! social tartalmak (teaser 2026. december, 2027. január–május) véleményezése és jóváhagyása. DOUPLA belső eszköz, a CBA marketing csapatának.
 
-Cím: **https://cbahellosocial.douplademo.com** (jelszóval védett)
+Cím: **https://cbahellosocial.douplademo.com** (e-mail címes belépés)
 
 ## Mit tud
 
@@ -29,20 +29,21 @@ site/               EZ megy ki a webre (gh-pages ág)
   config.js         só, iteráció, Supabase-beállítás (nem titkos)
   assets/           HELLO!, CBA, Príma, Privát logó (a cba-hello-kat repó public/brand mappájából), favicon
   vault/            titkosított adatok és képek (AES-256-GCM)
-supabase/schema.sql közös tárhely a visszajelzésekhez
+supabase/migrations/ adatbázis-séma (fiókok, szerepek, események, RLS)
+supabase/functions/hs-admin/  felhasználókezelés (meghívás, belépési link)
 tools/build.mjs     content/ → site/vault titkosítása
 tools/deploy.sh     build + kitétel a gh-pages ágra
 ```
 
-A jelszóból a böngésző PBKDF2-vel (250 000 kör) kulcsot képez, és csak ezzel nyílnak meg az adatok és a képek. A jelszó nincs benne a repóban és a kitett oldalban sem. A „DOUPLA / CBA” szerep választása bizalmi alapú: aki ismeri a jelszót, bármelyiket választhatja.
+Belépés: Supabase-fiók e-mail címmel és jelszóval (projekt: `cbahellosocial`, Frankfurt). Fiók csak a meghívólistán (`hs_allowlist`) szereplő címre jöhet létre. A szerepet is a lista adja: `superadmin` (DOUPLA) vagy `user` (ügyfél). A felhasználókat a felület **Felhasználók** oldalán kezelik a DOUPLA-adminok: meghívás, új belépési link, hozzáférés elvétele.
+
+A posztok és képek AES-256-GCM-mel titkosítva vannak a `site/vault/` mappában. A kulcs a Supabase `hs_content_key` táblájában van, és csak belépett, aktív felhasználó olvashatja (RLS). A visszajelzések a `hs_events` táblába kerülnek, élőben frissülnek. A szerző nevét és szerepét az adatbázis a fiókból tölti ki, a böngésző nem tudja meghamisítani. Ügyfél nem léptethet státuszt és nem írhat belső megjegyzést (RLS).
 
 ## Tartalom frissítése
 
 1. Szerkeszd a `content/posts.json`-t, vagy tedd az új képet a `content/img/posts/` mappába (és a posztnál töltsd ki az `image` és `thumb` mezőt).
 2. Bélyegkép: 480 px széles JPG a `content/img/thumbs/` mappába, ugyanazzal a névvel.
-3. Kitétel: `HS_PASSWORD='…' ./tools/deploy.sh`
-
-Jelszócsere: `HS_NEW_SALT=1 HS_PASSWORD='új' ./tools/deploy.sh`, és a Supabase-ben is frissítsd a titkot (lásd a schema.sql elejét).
+3. Kitétel: `HS_KEY_B64='…' ./tools/deploy.sh` (a kulcs: Supabase SQL Editor → `select key_b64 from hs_content_key;`)
 
 ## Kitétel (egyszeri beállítás)
 
@@ -52,16 +53,9 @@ Jelszócsere: `HS_NEW_SALT=1 HS_PASSWORD='új' ./tools/deploy.sh`, és a Supabas
 
 HTTPS nélkül a titkosítás nem működik a böngészőben, ezért az első percekben, amíg a tanúsítvány elkészül, az oldal hibát írhat.
 
-## Közös visszajelzés (Supabase)
+## Meghívólevelek
 
-Alapból **helyi módban** fut: a jóváhagyások és hozzászólások annak a böngészőnek a tárhelyébe kerülnek, ahol születtek. Hogy a CBA és a DOUPLA ugyanazt lássa:
-
-1. Új Supabase-projekt (az ingyenes csomag elég).
-2. SQL Editor: futtasd a `supabase/schema.sql`-t, előtte írd be a jelszót az `IDE_A_JELSZOT` helyére.
-3. Project Settings → API: a Project URL és az `anon` kulcs menjen a `site/config.js` `supabaseUrl` és `supabaseAnonKey` mezőjébe.
-4. `HS_PASSWORD='…' ./tools/deploy.sh`
-
-A tábla közvetlenül nem érhető el, csak két függvényen keresztül, amelyek a jelszóból képzett titkot ellenőrzik. Az oldal 15 másodpercenként frissít.
+A meghívó- és jelszóvisszaállító linket a felület készíti, a **Levél megnyitása** gomb kitölti a levelet a saját levelezőprogramodban. Automatikus levélküldéshez a Supabase-ben saját SMTP kell (Authentication → Emails → SMTP Settings), mert a beépített csak a Supabase-szervezet tagjainak küld. Ajánlott még: Authentication → Providers → Email → Email OTP Expiration 86400 (a link így 24 óráig él), és a Site URL legyen `https://cbahellosocial.douplademo.com`.
 
 ## Helyi futtatás
 
