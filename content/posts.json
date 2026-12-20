@@ -12,7 +12,7 @@
     "size": "1640×624 (asztali 820×312, mobilon a középső rész látszik)",
     "pillar": "Teaser",
     "product": "Mind a HELLO! mukik",
-    "title": "Facebook-borító (CBA, Príma)",
+    "title": "Facebook-borító (CBA, Príma, Privát)",
     "headline": "Új ismerősök a polcon.",
     "sub": "Pontgyűjtés: hellopont.hu",
     "caption": "Borítókép-csere, poszt nélkül. Ha a Facebook automatikusan posztot csinál belőle, ez legyen a szöveg:\n\nÚj ismerősök költöztek a polcra. Hamarosan bemutatkoznak. 😎",
@@ -21,7 +21,8 @@
     "videoPrompt": "",
     "carousel": [
       "1. CBA-oldal borítója",
-      "2. Príma-oldal borítója"
+      "2. Príma-oldal borítója",
+      "3. Privát-oldal borítója"
     ],
     "check": "Csere időpontja: december 27. A teaser idején a mukik már látszanak a borítón. Ha a márkanevet a teaser végéig titkolnánk, a borító január 4-én kerüljön ki.",
     "image": "img/posts/FBC-cba.jpg",
@@ -32,7 +33,8 @@
     "status": "Kép kész, jóváhagyásra",
     "slides": [
       "img/posts/FBC-cba.jpg",
-      "img/posts/FBC-prima.jpg"
+      "img/posts/FBC-prima.jpg",
+      "img/posts/FBC-privat.jpg"
     ],
     "compare": [
       "img/posts/FBC-cba.jpg",
@@ -108,43 +110,43 @@
     "pillar": "Teaser",
     "product": "–",
     "title": "JAA… HELLO! (filmes teaser-demó)",
-    "headline": "Mit is kért…? Hogy is hívják…? JAA… HELLO!",
-    "sub": "Hamarosan a CBA és a Príma boltjaiban.",
-    "caption": "Mit is kért…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon, akinek a nevét hamarosan mindenki tudni fogja.\n\nHamarosan a CBA és a Príma boltjaiban.",
+    "headline": "Mit is kellett venni…? Hogy is hívják…? JAA… HELLO!",
+    "sub": "Hamarosan a CBA, a Príma és a Privát boltjaiban.",
+    "caption": "Mit is kellett venni…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon, akinek a nevét hamarosan mindenki tudni fogja.\n\nHamarosan a CBA, a Príma és a Privát boltjaiban.",
     "hashtags": "#HELLO #hamarosan #CBA #Príma",
     "storyboard": [
       {
-        "t": "0–3,3 mp",
-        "s": "Ötvenes férfi a homályos polcok között, cetlivel, a fejét vakarja. Belső hang: „Mit is kért az asszony…? Hogy is hívták…?”"
+        "t": "0–3,2 mp",
+        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
       },
       {
-        "t": "3,3–6,1 mp",
-        "s": "Fiatal nő a telefonjával a szája előtt hunyorog. „Ott van a nyelvem hegyén…”"
+        "t": "3,2–6,1 mp",
+        "s": "Fiatal nő, lassú kocsizás oldalcsúszással, telefon a szája előtt. „Ott van a nyelvem hegyén…”"
       },
       {
-        "t": "6,1–9,1 mp",
-        "s": "Idős néni kézzel az arcán, zavart félmosollyal. „Jónapot…? Szervusz…? Csókolom…?”"
+        "t": "6,1–9,2 mp",
+        "s": "Idős néni, a kamera daruval ereszkedik szemmagasságba. „Jónapot…? Szervusz…? Csókolom…?”"
       },
       {
-        "t": "9,1–12 mp",
+        "t": "9,2–12,2 mp",
         "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
       },
       {
-        "t": "12–14,4 mp",
-        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak. Zenei „aha!” ütés, négy hang egyszerre: „JAA… HELLO!”"
+        "t": "12,2–14,6 mp",
+        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak. Zenei „aha!” ütés, négy hang: „JAA… HELLO!”"
       },
       {
-        "t": "14,4–15,5 mp",
-        "s": "A srác közelije, nevet."
+        "t": "14,6–15,6 mp",
+        "s": "Hirtelen közelítés a nevető srácra."
       },
       {
-        "t": "15,5–20 mp",
-        "s": "Piros végkártya: HELLO! logó, „HAMAROSAN.”, CBA és Príma, szkenner-csippanás. Narrátor: „Hamarosan a CBA és a Príma boltjaiban.”"
+        "t": "15,6–20,3 mp",
+        "s": "Piros végkártya: HELLO! logó, „HAMAROSAN.”, CBA, Príma és Privát logó, szkenner-csippanás. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltjaiban.”"
       }
     ],
     "videoPrompt": "Kulcsképek: Nano Banana 3 (4 szereplő, filmes 35 mm-es képi világ). Mozgás: Kling 4.0 image2video, 4 × 6 mp, 1080p. Hangok: ElevenLabs (4 szereplő + narrátor), zene: ElevenLabs Music, bolti zörej: ElevenLabs SFX. Vágás, háttérelmosás, feliratok, végkártya: kódból.",
     "carousel": [],
-    "check": "Demó a koncepció bemutatására: a T1K helyére vagy mellé. A fiatal nő a katarzisnál nem csap a homlokára (Kling), élesben ezt a snittet újragenerálnánk.",
+    "check": "Demó a koncepció bemutatására: a T1K helyére vagy mellé. Világos, modern bolti környezet, filmes kameramozgással.",
     "image": "img/posts/T0K.jpg",
     "thumb": "img/thumbs/T0K.jpg",
     "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
@@ -171,8 +173,8 @@
     "product": "–",
     "title": "Nem szia, nem jónapot… (első demó, tartalék)",
     "headline": "Nem szia. Nem jónapot. Hanem… HELLO!",
-    "sub": "Hamarosan a CBA és a Príma boltjaiban.",
-    "caption": "Nem szia. Nem jónapot. Nem is csókolom.\n\nAkkor mégis hogyan köszönj egy új ismerősnek a polcon? 🤔\n\nHamarosan kiderül, a CBA és a Príma boltjaiban.",
+    "sub": "Hamarosan a CBA, a Príma és a Privát boltjaiban.",
+    "caption": "Nem szia. Nem jónapot. Nem is csókolom.\n\nAkkor mégis hogyan köszönj egy új ismerősnek a polcon? 🤔\n\nHamarosan kiderül, a CBA, a Príma és a Privát boltjaiban.",
     "hashtags": "#HELLO #hamarosan #CBA #Príma",
     "storyboard": [
       {
@@ -310,7 +312,7 @@
     "title": "Helló, ismerős! – bemutatkozás (CBA-verzió)",
     "headline": "Helló, ismerős!",
     "sub": "Új év, új ismerősök a polcon.",
-    "caption": "Helló, ismerős! 👋\n\nÚj évben új arcok: napszemüveges mukik költöztek a polcokra. Ők a HELLO!, a saját márkánk, országszerte a CBA és Príma boltokban. Minden karakter egy valódi étel, rajzolt kezekkel és lábakkal és minden karakternek van egy saját mondata.\n\nAz első hármat már keresheted: búzafinomliszt, búzarétesliszt, étkezési búzadara. Ha meglátod őket, integess vissza!\n\nÖrülök, hogy láttalak!",
+    "caption": "Helló, ismerős! 👋\n\nÚj évben új arcok: napszemüveges mukik költöztek a polcokra. Ők a HELLO!, a saját márkánk, országszerte a CBA, Príma és Privát boltokban. Minden karakter egy valódi étel, rajzolt kezekkel és lábakkal és minden karakternek van egy saját mondata.\n\nAz első hármat már keresheted: búzafinomliszt, búzarétesliszt, étkezési búzadara. Ha meglátod őket, integess vissza!\n\nÖrülök, hogy láttalak!",
     "hashtags": "#HELLO #helloismerős #CBA",
     "storyboard": [
       {
@@ -367,7 +369,7 @@
     "title": "Helló, ismerős! – bemutatkozás (Príma-verzió)",
     "headline": "Helló, ismerős!",
     "sub": "Új év, új ismerősök a polcon.",
-    "caption": "Helló, ismerős! 👋\n\nÚj évben új arcok: napszemüveges mukik költöztek a polcokra. Ők a HELLO!, a saját márkánk, országszerte a CBA és Príma boltokban. Minden karakter egy valódi étel, rajzolt kezekkel és lábakkal és minden karakternek van egy saját mondata.\n\nAz első hármat már keresheted: búzafinomliszt, búzarétesliszt, étkezési búzadara. Ha meglátod őket, integess vissza!\n\nÖrülök, hogy láttalak!",
+    "caption": "Helló, ismerős! 👋\n\nÚj évben új arcok: napszemüveges mukik költöztek a polcokra. Ők a HELLO!, a saját márkánk, országszerte a CBA, Príma és Privát boltokban. Minden karakter egy valódi étel, rajzolt kezekkel és lábakkal és minden karakternek van egy saját mondata.\n\nAz első hármat már keresheted: búzafinomliszt, búzarétesliszt, étkezési búzadara. Ha meglátod őket, integess vissza!\n\nÖrülök, hogy láttalak!",
     "hashtags": "#HELLO #helloismerős #Príma",
     "storyboard": [
       {
@@ -423,12 +425,12 @@
     "title": "Január 1-jétől gyűlnek a pontok",
     "headline": "Január 1-jétől gyűlnek a pontok.",
     "sub": "Csatlakozz: hellopont.hu",
-    "caption": "Elindult a HELLO! Hűségprogram a CBA és a Príma boltjaiban! 🎉\n\nTöltsd le a HELLO! appot, vagy regisztrálj a hellopont.hu-n, és vásárlás közben gyűjtsd a pontokat.\n\nRészletek és a résztvevő boltok listája: hellopont.hu",
+    "caption": "Elindult a HELLO! Hűségprogram! 🎉\n\nTöltsd le a HELLO! appot, vagy regisztrálj a hellopont.hu-n, és vásárlás közben gyűjtsd a pontokat a programban részt vevő boltokban.\n\nRészletek és a résztvevő boltok listája: hellopont.hu",
     "hashtags": "#HELLO #hellopont #hűségprogram #CBA #Príma",
     "storyboard": [],
     "videoPrompt": "",
     "carousel": [],
-    "check": "A szórólap szerint a program január 1-jén indul. A februári F1K („Indul a HELLO! Hűségprogram”) címét ehhez igazítani kell.",
+    "check": "A szórólap szerint a program január 1-jén indul. A februári F1K („Indul a HELLO! Hűségprogram”) címét ehhez igazítani kell. A program a hellopont.hu-n listázott boltokban működik: ha a Privát boltok is benne vannak, a képre is felírhatjuk.",
     "image": "img/posts/HL1.jpg",
     "thumb": "img/thumbs/HL1.jpg",
     "imageNote": "Grafika a szórólap stílusában, meglévő muki-kivágásokkal",
@@ -522,7 +524,7 @@
     "title": "Itt az első három (termékbevezetés)",
     "headline": "Itt az első három.",
     "sub": "Búzafinomliszt • Búzarétesliszt • Étkezési búzadara",
-    "caption": "Itt az első három HELLO! termék, mind 1 kg-os papírzacskóban:\n\n🥣 Búzafinomliszt BL-55: palacsinta, pogácsa, linzer\n🥣 Búzarétesliszt BFF-55: rétes, nokedli, galuska, házi metélt\n🥣 Étkezési búzadara BD: tejbegríz, grízgaluska, grízes tészta\n\nKeresd őket a CBA és Príma boltok polcán! Melyikkel kezdesz?",
+    "caption": "Itt az első három HELLO! termék, mind 1 kg-os papírzacskóban:\n\n🥣 Búzafinomliszt BL-55: palacsinta, pogácsa, linzer\n🥣 Búzarétesliszt BFF-55: rétes, nokedli, galuska, házi metélt\n🥣 Étkezési búzadara BD: tejbegríz, grízgaluska, grízes tészta\n\nKeresd őket a CBA, a Príma és a Privát boltok polcán! Melyikkel kezdesz?",
     "hashtags": "#HELLO #liszt #búzadara #rétesliszt",
     "storyboard": [],
     "videoPrompt": "",
