@@ -136,3 +136,26 @@ if __name__ == '__main__':
             pack_post('P07', 'pack_dara.png', 'A harmadik:\nÉtkezési búzadara.')
         else:
             globals()[n]()
+
+
+def wrap(d, s, f, maxw):
+    words, lines, cur = s.split(), [], ''
+    for w in words:
+        t = (cur + ' ' + w).strip()
+        if d.textlength(t, font=f) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    lines.append(cur)
+    return '\n'.join(lines)
+
+
+def clean_post(id, src, head, sub, chain):
+    im = Image.open(src).convert('RGB').resize((W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    f = font('Black', 76)
+    headline(im, head if '\n' in head else wrap(d, head, f, W - 2 * M - 190), sub, size=76)
+    corner_logo(im)
+    ai_label(im)
+    chain_logo(im, chain, 120)
+    save(im, id)

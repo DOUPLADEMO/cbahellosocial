@@ -197,42 +197,38 @@
       "Facebook Reels",
       "TikTok"
     ],
-    "size": "1080×1920 (9:16), 23 mp",
+    "size": "1080×1920 (9:16), 22 mp",
     "pillar": "Teaser",
     "product": "–",
     "title": "JAA… HELLO! (teaser 7.)",
     "headline": "Mit is kellett venni…? Hogy is hívják…? JAA… HELLO!",
-    "sub": "Hamarosan.",
+    "sub": "Hamarosan a CBA, a Príma és a Privát boltok polcain.",
     "caption": "Mit is kellett venni…? Hogy is hívják…? Jó napot? Szia? Csá? 🤯\n\nOtt van a nyelvünk hegyén. Hamarosan a CBA, a Príma és a Privát boltokban. 😎",
     "hashtags": "#HELLO #hamarosan #CBA #Príma #Privát",
     "storyboard": [
       {
         "t": "0–3,2 mp",
-        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
+        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan megkerüli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
       },
       {
         "t": "3,2–6,2 mp",
-        "s": "Fiatal nő üres kézzel, vállán vászontáska, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
+        "s": "Fiatal nő vászontáskával, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
       },
       {
         "t": "6,2–9,3 mp",
-        "s": "Idős néni (idős, reszelős hang), a kamera daruval ereszkedik. „Jónapot…? Szervusz…? Csókolom…?”"
+        "s": "Idős néni, a kamera daruval ereszkedik. „Jó napot…? Szervusz…? Csókolom…?”"
       },
       {
         "t": "9,3–12,3 mp",
-        "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
+        "s": "Harmincas srác a halántékát dörzsöli. „Szia…? Üdv…? Csá…?”"
       },
       {
-        "t": "11,3–13,7 mp",
-        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak (csattanás), zenei „aha!” ütés, négy hang: „JAA… HELLO!”"
+        "t": "12,3–14,7 mp",
+        "s": "Felismerés: osztott kép, mind a négyen a homlokukra csapnak, „JAA… HELLO!”"
       },
       {
-        "t": "13,7–15,2 mp",
-        "s": "A férfi felnevet. Narrátor: „Saját márkás termékek.”"
-      },
-      {
-        "t": "15,2–22,1 mp",
-        "s": "Piros végkártya: HELLO!, „Saját márkás termékek”, „HAMAROSAN.”, „a CBA, a Príma és a Privát boltok polcain”, „KERESD, ISMERD MEG ŐKET!”, három logó. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
+        "t": "14,7–21,6 mp",
+        "s": "Piros végkártya: HELLO!, „HAMAROSAN.”, „a CBA, a Príma és a Privát boltok polcain”, „KERESD, ISMERD MEG ŐKET!”, három logó. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
       }
     ],
     "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
@@ -258,46 +254,42 @@
       "Facebook Reels",
       "TikTok"
     ],
-    "size": "1080×1920 (9:16)",
+    "size": "1080×1920 (9:16), 25 mp",
     "pillar": "Teaser",
     "product": "–",
     "title": "JAA… HELLO! – napszemüveges vég (teaser 7., alternatíva)",
     "headline": "JAA… HELLO! És hirtelen mindenki cool lesz.",
-    "sub": "HELLO! saját márkás termékek, hamarosan a CBA, a Príma és a Privát boltok polcain.",
+    "sub": "Hamarosan a CBA, a Príma és a Privát boltok polcain.",
     "caption": "Mit is kellett venni…? Hogy is hívják…? Jó napot? Szia? Csá? 🤯\n\nOtt van a nyelvünk hegyén. Hamarosan a CBA, a Príma és a Privát boltokban. 😎",
     "hashtags": "#HELLO #hamarosan #CBA #Príma #Privát",
     "storyboard": [
       {
         "t": "0–3,2 mp",
-        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
+        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan megkerüli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
       },
       {
         "t": "3,2–6,2 mp",
-        "s": "Fiatal nő üres kézzel, vállán vászontáska, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
+        "s": "Fiatal nő vászontáskával, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
       },
       {
         "t": "6,2–9,3 mp",
-        "s": "Idős néni (idős, reszelős hang), a kamera daruval ereszkedik. „Jónapot…? Szervusz…? Csókolom…?”"
+        "s": "Idős néni, a kamera daruval ereszkedik. „Jó napot…? Szervusz…? Csókolom…?”"
       },
       {
         "t": "9,3–12,3 mp",
-        "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
+        "s": "Harmincas srác a halántékát dörzsöli. „Szia…? Üdv…? Csá…?”"
       },
       {
-        "t": "11,3–13,1 mp",
+        "t": "12,3–14,1 mp",
         "s": "Osztott kép, homlokra csapás, „JAA… HELLO!”"
       },
       {
-        "t": "13,1–16,7 mp",
-        "s": "Gyors vágások suhanással: egymás után mind a négyen felveszik a fekete wayfarer napszemüveget."
+        "t": "14,1–17,7 mp",
+        "s": "Gyors vágások: egymás után mind a négyen felveszik a fekete napszemüveget."
       },
       {
-        "t": "16,7–18,3 mp",
-        "s": "Osztott kép: négy cool póz, basszusos csillanás. Narrátor: „Saját márkás termékek.”"
-      },
-      {
-        "t": "18,3–25,2 mp",
-        "s": "Piros végkártya, narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
+        "t": "17,7–24,6 mp",
+        "s": "Piros végkártya, ugyanaz, mint a T1K-nál. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
       }
     ],
     "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
@@ -402,7 +394,7 @@
     "storyboard": [
       {
         "t": "0–2 mp",
-        "s": "Üres konyhapult újévi szerpentinnel. Felirat: „Helló!”"
+        "s": "Üres, krémszínű háttér. Felirat: „Helló!”"
       },
       {
         "t": "2–5 mp",
@@ -410,7 +402,7 @@
       },
       {
         "t": "5–9 mp",
-        "s": "Bebillegnek a tálak: liszt, rétesliszt, búzadara figura. "
+        "s": "Bebillegnek a tálak: a liszt, a rétesliszt és a búzadara figura."
       },
       {
         "t": "9–12 mp",
@@ -418,7 +410,7 @@
       },
       {
         "t": "12–15 mp",
-        "s": "Végkép: HELLO! logó, „Országszerte a CBA és Príma boltokban.” + „Örülök, hogy láttalak!”"
+        "s": "Végkép: HELLO! logó, „Országszerte a CBA, a Príma és a Privát boltokban.” + „Örülünk, hogy megismertél!”"
       }
     ],
     "videoPrompt": "15-second vertical commercial, photoreal kitchen counter on New Year's morning with paper streamers and gold confetti. One by one, HELLO! food mascots hop into frame (a strawberry, a chocolate chip cookie, a corn kernel, then three wooden bowls of flour and semolina), each with flat black sunglasses and thin black doodle arms, waving at camera. Snappy cuts on the beat, gentle handheld push-in, warm morning light, final wide shot of all six waving together, empty top third for titles. No people, no text, no logos generated.",
@@ -459,7 +451,7 @@
     "storyboard": [
       {
         "t": "0–2 mp",
-        "s": "Üres konyhapult újévi szerpentinnel. Felirat: „Helló!”"
+        "s": "Üres, krémszínű háttér. Felirat: „Helló!”"
       },
       {
         "t": "2–5 mp",
@@ -467,7 +459,7 @@
       },
       {
         "t": "5–9 mp",
-        "s": "Bebillegnek a tálak: liszt, rétesliszt, búzadara figura. "
+        "s": "Bebillegnek a tálak: a liszt, a rétesliszt és a búzadara figura."
       },
       {
         "t": "9–12 mp",
@@ -475,7 +467,7 @@
       },
       {
         "t": "12–15 mp",
-        "s": "Végkép: HELLO! logó, „Országszerte a CBA és Príma boltokban.” + „Örülök, hogy láttalak!”"
+        "s": "Végkép: HELLO! logó, „Országszerte a CBA, a Príma és a Privát boltokban.” + „Örülünk, hogy megismertél!”"
       }
     ],
     "videoPrompt": "15-second vertical commercial, photoreal kitchen counter on New Year's morning with paper streamers and gold confetti. One by one, HELLO! food mascots hop into frame (a strawberry, a chocolate chip cookie, a corn kernel, then three wooden bowls of flour and semolina), each with flat black sunglasses and thin black doodle arms, waving at camera. Snappy cuts on the beat, gentle handheld push-in, warm morning light, final wide shot of all six waving together, empty top third for titles. No people, no text, no logos generated.",
@@ -856,11 +848,11 @@
       },
       {
         "t": "3–5 mp",
-        "s": "A pihentetett tészta a kockás terítő közepén."
+        "s": "A pihentetett tészta a fehér vászonterítő közepén."
       },
       {
         "t": "5–10 mp",
-        "s": "Kézfejjel nyújtás, a piros-fehér kocka átlátszik a tésztán. Felirat: „Nyújtsd, ameddig bírod!”"
+        "s": "Kézfejjel nyújtás, a terítő szövése átlátszik a tésztán. Felirat: „Nyújtsd, ameddig bírod!”"
       },
       {
         "t": "10–12 mp",
@@ -868,7 +860,7 @@
       },
       {
         "t": "12–15 mp",
-        "s": "Kész, porcukros rétes + packshot + logó."
+        "s": "Kész, porcukros rétes, a végén 1 mp packshot + logó."
       }
     ],
     "videoPrompt": "15-second vertical clip: homemade Hungarian strudel. Close-ups of kneading, then a big paper-thin dough stretched over a red-and-white checked tablecloth by adult hands (no faces) until the pattern shows through. A wooden bowl of strudel flour with black sunglasses and a wheat-ear 'hair' cheers from the table corner. Ends on a sugared baked strudel. Bright weekend daylight, crisp textures, gentle slider moves. No text, no logos.",
@@ -895,7 +887,7 @@
     "pillar": "Termék",
     "product": "HELLO! Étkezési búzadara BD",
     "title": "A harmadik: Étkezési búzadara BD",
-    "headline": "A harmadik: Étkezési.",
+    "headline": "A harmadik: Étkezési búzadara.",
     "sub": "1 kg",
     "caption": "A harmadik: HELLO! Étkezési búzadara BD, 1 kg. 😎\n\nJó társ tejbegrízhez, grízgaluskához, grízes tésztához. Keresd a CBA, a Príma és a Privát boltok polcán!",
     "hashtags": "#HELLO #CBA #Príma #Privát",
