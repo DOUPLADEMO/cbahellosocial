@@ -71,9 +71,9 @@ for (const p of posts) {
 for (const f of fs.readdirSync(path.join(CONTENT, "img/brand"))) await addMedia("img/brand/" + f);
 
 const meta = JSON.parse(fs.readFileSync(path.join(CONTENT, "meta.json"), "utf8"));
-const stratPath = path.join(CONTENT, "strategy.json");
-const strategy = fs.existsSync(stratPath) ? JSON.parse(fs.readFileSync(stratPath, "utf8")) : null;
-const bundle = { builtAt: new Date().toISOString(), meta, posts, media, strategy };
+// A stratégia nem kerül a titkosított csomagba: a Supabase hs_strategy táblájából jön,
+// jogosultság szerint (admin: minden, ügyfél: csak a következő hónap).
+const bundle = { builtAt: new Date().toISOString(), meta, posts, media };
 fs.writeFileSync(path.join(VAULT, "data.bin"), await seal(enc.encode(JSON.stringify(bundle))));
 
 // config.js: csak nyilvános beállítások (a Supabase publishable kulcs nyilvános, a jogosultságot az RLS adja).

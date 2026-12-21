@@ -425,6 +425,10 @@ async function afterLogin() {
     return renderLogin("A tartalmat nem sikerült megnyitni. Szólj a DOUPLA-nak.", session.user.email);
   }
   S.user = { name: prof.name, org: prof.org, email: prof.email, superadmin: prof.role === "superadmin", role: prof.role === "superadmin" ? "agency" : "client" };
+  try {
+    const { data: rows } = await c.from("hs_strategy").select("month,data,sort").order("sort");
+    S.strategy = { general: (rows || []).find((r) => r.month === "_general")?.data || null, months: (rows || []).filter((r) => r.month !== "_general").map((r) => r.data) };
+  } catch { S.strategy = { general: null, months: [] }; }
   startApp();
 }
 async function logout() {
@@ -753,74 +757,83 @@ function monthStats(mm) {
     products,
   };
 }
-function viewStrategy(v) {
-  const ST = S.data.strategy;
-  if (!ST) { v.innerHTML = `<p class="empty">A stratégia még nincs feltöltve.</p>`; return; }
-  const months = ST.months;
-  const all = months.map((m) => [m, monthStats(m.month)]);
-  const tot = all.reduce((a, [, x]) => { ["stat", "vid", "ugc", "aiugc", "loyal", "hp", "web"].forEach((k) => (a[k] = (a[k] || 0) + x[k])); a.extra = (a.extra || 0) + x.extra.length; return a; }, {});
-  const maxN = Math.max(...all.map(([, x]) => x.ps.length));
-  const li = (arr) => `<ul>${(arr || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  v.innerHTML = `
-  <div class="strat">
-    <section class="hero st-hero">
-      <div class="hero-txt">
-        <p class="eyebrow">Kreatív igazgatói összefoglaló</p>
-        <h2>${esc(ST.title)}</h2>
-        <p class="lead">${esc(ST.northStar)}</p>
-        <p>${esc(ST.summary)}</p>
-      </div>
-      <div class="st-totals">
-        <div><b>${tot.stat}</b><span>statikus</span></div>
-        <div><b>${tot.vid}</b><span>videó</span></div>
-        <div><b>${tot.aiugc}</b><span>AI UGC</span></div>
-        <div><b>${tot.ugc}</b><span>valódi UGC</span></div>
-        <div><b>${tot.hp}</b><span>hellopont.hu CTA</span></div>
-        <div><b>${tot.web}</b><span>recept / web CTA</span></div>
-        <p class="muted small">Az alapcsomagon felül ${tot.extra} extra javaslat van a naptárban, „Extra” jelöléssel.</p>
-      </div>
-    </section>
-
-    <section class="card st-chart">
-      <header><h3>Havi mix</h3><span class="muted small">a naptár posztjaiból számolva</span></header>
-      <div class="bars">${all.map(([m, x]) => `<a class="bcol" href="#strat-${m.month}">
-        <span class="bstack" style="height:${Math.round((x.ps.length / maxN) * 100)}%">
-          <i class="b-st" style="flex:${x.stat}" title="Statikus: ${x.stat}"></i><i class="b-vid" style="flex:${x.vid}" title="Videó: ${x.vid}"></i><i class="b-ex" style="flex:${x.ugc + x.aiugc}" title="UGC / AI UGC: ${x.ugc + x.aiugc}"></i>
-        </span><b>${x.ps.length}</b><small>${esc(m.label.split(" · ")[0])}</small></a>`).join("")}</div>
-      <ul class="legend inline"><li><i class="b-st"></i>Statikus</li><li><i class="b-vid"></i>Videó</li><li><i class="b-ex"></i>UGC és AI UGC</li></ul>
-    </section>
-
-    <section class="card">
-      <header><h3>Alapelvek</h3></header>${li(ST.principles)}
-    </section>
-    <section class="card">
-      <header><h3>Forgalomterelés</h3></header>
-      <dl class="st-dl"><dt>hellopont.hu</dt><dd>${esc(ST.traffic.hellopont)}</dd><dt>HELLO! termékoldal</dt><dd>${esc(ST.traffic.web)}</dd><dt>Mérés (UTM)</dt><dd><code>${esc(ST.traffic.utm)}</code></dd></dl>
-    </section>
-    <section class="card st-wide">
-      <header><h3>UGC és AI UGC formátumok</h3></header>
-      <div class="st-ugc">${ST.ugc.map((u) => `<div><b>${esc(u.type)}</b><p>${esc(u.what)}</p><small>${esc(u.len)}</small></div>`).join("")}</div>
-    </section>
-
-    ${all.map(([m, x]) => `<section class="card st-month" id="strat-${m.month}">
+function strategyMonthCard(m, x) {
+  const li = (arr) => `<ul>${(arr || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  return `<section class="card st-month" id="strat-${m.month}">
       <header><div><p class="eyebrow">${esc(m.label)}</p><h3>${esc(m.theme)}</h3></div>
         <a class="btn sm" href="#/naptar/${m.month}">${ICON.cal} Naptár</a></header>
       <div class="st-kpis">
-        <span><b>${x.stat}</b> statikus</span><span><b>${x.vid}</b> videó</span>
+        <span><b>${x.stat}</b> kép</span><span><b>${x.vid}</b> videó</span>
         ${x.aiugc ? `<span><b>${x.aiugc}</b> AI UGC</span>` : ""}${x.ugc ? `<span><b>${x.ugc}</b> valódi UGC</span>` : ""}
+        <span><b>${x.loyal}</b> hűségposzt</span><span><b>${x.hp}</b> hellopont.hu-link</span><span><b>${x.web}</b> recept-link</span>
         ${x.extra.length ? `<span class="ex"><b>${x.extra.length}</b> extra javaslat</span>` : ""}
-        <span><b>${x.loyal}</b> hűségposzt</span><span><b>${x.hp}</b> hellopont.hu</span><span><b>${x.web}</b> recept/web</span>
       </div>
       <blockquote class="st-cd">${esc(m.cd)}</blockquote>
       <div class="st-grid">
-        <div><h4>Fókusztermékek</h4>${li(m.focusProducts)}${Object.keys(x.products).length ? `<p class="muted small">Posztok termékenként: ${Object.entries(x.products).map(([k, n]) => `${esc(k.replace("HELLO! ", ""))} ${n}`).join(" · ")}</p>` : ""}</div>
-        <div><h4>Forgalomterelés</h4>${li(m.traffic)}</div>
-        <div><h4>UGC / AI UGC</h4>${li(m.ugcPlan)}</div>
+        <div><h4>Termékek</h4>${li(m.focusProducts)}</div>
+        <div><h4>Hová terelünk</h4>${li(m.traffic)}</div>
+        <div><h4>UGC</h4>${li(m.ugcPlan)}</div>
         <div><h4>Javaslatok</h4>${li(m.suggestions)}</div>
-        <div><h4>Mérőszámok</h4>${li(m.kpis)}</div>
-        <div><h4>A hónap posztjai</h4><div class="st-posts">${x.ps.map((p) => `<a href="#/poszt/${esc(p.id)}" title="${esc(p.title)}">${thumbImg(p)}<small>${esc(p.id)}${p.extra ? " · extra" : ""}</small></a>`).join("")}</div></div>
+        <div><h4>Mit mérünk</h4>${li(m.kpis)}</div>
+        <div><h4>Posztok</h4><div class="st-posts">${x.ps.map((p) => `<a href="#/poszt/${esc(p.id)}" title="${esc(p.title)}">${thumbImg(p)}<small>${esc(p.id)}</small></a>`).join("")}</div></div>
       </div>
-    </section>`).join("")}
+    </section>`;
+}
+function viewStrategy(v) {
+  const ST = S.strategy || { general: null, months: [] };
+  if (!S.user.superadmin) {
+    const m = ST.months[0];
+    v.innerHTML = m
+      ? `<div class="strat">${strategyMonthCard(m, monthStats(m.month))}</div>`
+      : `<p class="empty">A következő hónap terve még nincs fent.</p>`;
+    return;
+  }
+  const G = ST.general;
+  if (!G || !ST.months.length) { v.innerHTML = `<p class="empty">A stratégia még nincs feltöltve.</p>`; return; }
+  const all = ST.months.map((m) => [m, monthStats(m.month)]);
+  const tot = all.reduce((a, [, x]) => { ["stat", "vid", "ugc", "aiugc", "hp", "web"].forEach((k) => (a[k] = (a[k] || 0) + x[k])); a.extra = (a.extra || 0) + x.extra.length; return a; }, {});
+  const maxN = Math.max(...all.map(([, x]) => x.ps.length));
+  const li = (arr) => `<ul>${(arr || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  v.innerHTML = `
+  <div class="strat">
+    <p class="st-note">Ezt az oldalt csak a DOUPLA látja. Az ügyfél mindig csak a következő hónap tervét látja.</p>
+    <section class="card st-head">
+      <h2>${esc(G.title)}</h2>
+      <p>${esc(G.summary)}</p>
+      <p class="muted">${esc(G.rhythm || "")}</p>
+      <div class="st-totals">
+        <div><b>${tot.stat}</b><span>kép</span></div>
+        <div><b>${tot.vid}</b><span>videó</span></div>
+        <div><b>${tot.aiugc}</b><span>AI UGC</span></div>
+        <div><b>${tot.ugc}</b><span>valódi UGC</span></div>
+        <div><b>${tot.hp}</b><span>hellopont.hu-link</span></div>
+        <div><b>${tot.web}</b><span>recept-link</span></div>
+      </div>
+      <p class="muted small">Ebből ${tot.extra} poszt extra javaslat a kereten felül, a naptárban „extra” címkével.</p>
+    </section>
+
+    <section class="card st-chart">
+      <header><h3>Posztok havonta</h3></header>
+      <div class="bars">${all.map(([m, x]) => `<a class="bcol" href="#strat-${m.month}">
+        <span class="bstack" style="height:${Math.round((x.ps.length / maxN) * 100)}%">
+          <i class="b-st" style="flex:${x.stat}" title="Kép: ${x.stat}"></i><i class="b-vid" style="flex:${x.vid}" title="Videó: ${x.vid}"></i><i class="b-ex" style="flex:${x.ugc + x.aiugc}" title="UGC: ${x.ugc + x.aiugc}"></i>
+        </span><b>${x.ps.length}</b><small>${esc(m.label)}</small></a>`).join("")}</div>
+      <ul class="legend inline"><li><i class="b-st"></i>Kép</li><li><i class="b-vid"></i>Videó</li><li><i class="b-ex"></i>UGC</li></ul>
+    </section>
+
+    <section class="card">
+      <header><h3>Szabályok</h3></header>${li(G.principles)}
+    </section>
+    <section class="card">
+      <header><h3>Hová terelünk</h3></header>
+      <dl class="st-dl"><dt>hellopont.hu</dt><dd>${esc(G.traffic.hellopont)}</dd><dt>Termékoldal</dt><dd>${esc(G.traffic.web)}</dd><dt>UTM</dt><dd><code>${esc(G.traffic.utm)}</code></dd></dl>
+    </section>
+    <section class="card st-wide">
+      <header><h3>UGC-formátumok</h3></header>
+      <div class="st-ugc">${G.ugc.map((u) => `<div><b>${esc(u.type)}</b><p>${esc(u.what)}</p><small>${esc(u.len)}</small></div>`).join("")}</div>
+    </section>
+
+    ${all.map(([m, x]) => strategyMonthCard(m, x)).join("")}
   </div>`;
   $$(".bcol", v).forEach((a) => a.onclick = (e) => { e.preventDefault(); $(a.getAttribute("href"), v)?.scrollIntoView({ behavior: "smooth", block: "start" }); });
 }
