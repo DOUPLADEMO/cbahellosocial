@@ -396,7 +396,7 @@
     "product": "HELLO! figurák",
     "title": "Helló, ismerős! – bemutatkozás (CBA-verzió)",
     "headline": "Helló, ismerős!",
-    "sub": "Új év, új ismerősök a polcon.",
+    "sub": "Mi vagyunk a HELLO!",
     "caption": "Helló, ismerős! 👋\n\nEddig csak köszöntünk, most bemutatkozunk: mi vagyunk a HELLO! Valódi étel, rajzolt kéz és láb, napszemüveg. Ha meglátsz minket a CBA, a Príma vagy a Privát boltokban, integess vissza!\n\nÖrülünk, hogy megismertél. 😎",
     "hashtags": "#HELLO #helloismerős #CBA",
     "storyboard": [
@@ -423,10 +423,10 @@
     ],
     "videoPrompt": "15-second vertical commercial, photoreal kitchen counter on New Year's morning with paper streamers and gold confetti. One by one, HELLO! food mascots hop into frame (a strawberry, a chocolate chip cookie, a corn kernel, then three wooden bowls of flour and semolina), each with flat black sunglasses and thin black doodle arms, waving at camera. Snappy cuts on the beat, gentle handheld push-in, warm morning light, final wide shot of all six waving together, empty top third for titles. No people, no text, no logos generated.",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nA storyboardban a tál-figurák (liszt, rétesliszt, búzadara) feltűnnek, de a terméknevek még nem hangzanak el: a termékek a következő hetekben egyenként jönnek.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A storyboardban a tál-figurák (liszt, rétesliszt, búzadara) feltűnnek, de a terméknevek még nem hangzanak el: a termékek a következő hetekben egyenként jönnek.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J1K-C.jpg",
     "thumb": "img/thumbs/J1K-C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro (2. kör: közelebbi kép)",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
     "imagePrompt": "Close, low camera at counter height | six characters BIG in the frame, together filling the full width of the image, arranged in two tight rows: back row the strawberry, the chocolate chip cookie and the corn kernel exactly as in @pose , front row the three bowl characters exactly as in @liszt , @retes and @dara (real wooden bowls of flour or semolina with black sunglasses, drawn smiles and thin black doodle arms; the strudel-flour bowl keeps its golden wheat ear arching above like hair; ignore any outline lines in the references; add short doodle legs to the bowls) | all of them wave hello at the camera, small doodle motion lines near the waving hands | New Year's morning on a light stone kitchen counter: a few curly paper streamers and tiny gold confetti around them, soft winter morning window light, modern kitchen softly blurred behind, not rustic | the group occupies the lower 60% of the frame, the upper 35% is softly blurred kitchen left calm for text added later | thin uniform black single-stroke doodle limbs with small solid black ball hands, never gloves, never 3D limbs, exactly two arms per character | no cucumber, no people, no text, no letters, no logos | photorealistic commercial photography, punchy warm color grade, crisp textures | vertical 9:16",
     "openartRefs": [
       "pose",
@@ -434,7 +434,7 @@
       "retes",
       "dara"
     ],
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
     "id": "J1K-P",
@@ -453,7 +453,7 @@
     "product": "HELLO! figurák",
     "title": "Helló, ismerős! – bemutatkozás (Príma-verzió)",
     "headline": "Helló, ismerős!",
-    "sub": "Új év, új ismerősök a polcon.",
+    "sub": "Mi vagyunk a HELLO!",
     "caption": "Helló, ismerős! 👋\n\nEddig csak köszöntünk, most bemutatkozunk: mi vagyunk a HELLO! Valódi étel, rajzolt kéz és láb, napszemüveg. Ha meglátsz minket a CBA, a Príma vagy a Privát boltokban, integess vissza!\n\nÖrülünk, hogy megismertél. 😎",
     "hashtags": "#HELLO #helloismerős #Príma",
     "storyboard": [
@@ -480,10 +480,10 @@
     ],
     "videoPrompt": "15-second vertical commercial, photoreal kitchen counter on New Year's morning with paper streamers and gold confetti. One by one, HELLO! food mascots hop into frame (a strawberry, a chocolate chip cookie, a corn kernel, then three wooden bowls of flour and semolina), each with flat black sunglasses and thin black doodle arms, waving at camera. Snappy cuts on the beat, gentle handheld push-in, warm morning light, final wide shot of all six waving together, empty top third for titles. No people, no text, no logos generated.",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nA storyboardban a tál-figurák (liszt, rétesliszt, búzadara) feltűnnek, de a terméknevek még nem hangzanak el: a termékek a következő hetekben egyenként jönnek.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A storyboardban a tál-figurák (liszt, rétesliszt, búzadara) feltűnnek, de a terméknevek még nem hangzanak el: a termékek a következő hetekben egyenként jönnek.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J1K-P.jpg",
     "thumb": "img/thumbs/J1K-P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro (2. kör: közelebbi kép)",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
     "imagePrompt": "Close, low camera at counter height | six characters BIG in the frame, together filling the full width of the image, arranged in two tight rows: back row the strawberry, the chocolate chip cookie and the corn kernel exactly as in @pose , front row the three bowl characters exactly as in @liszt , @retes and @dara (real wooden bowls of flour or semolina with black sunglasses, drawn smiles and thin black doodle arms; the strudel-flour bowl keeps its golden wheat ear arching above like hair; ignore any outline lines in the references; add short doodle legs to the bowls) | all of them wave hello at the camera, small doodle motion lines near the waving hands | New Year's morning on a light stone kitchen counter: a few curly paper streamers and tiny gold confetti around them, soft winter morning window light, modern kitchen softly blurred behind, not rustic | the group occupies the lower 60% of the frame, the upper 35% is softly blurred kitchen left calm for text added later | thin uniform black single-stroke doodle limbs with small solid black ball hands, never gloves, never 3D limbs, exactly two arms per character | no cucumber, no people, no text, no letters, no logos | photorealistic commercial photography, punchy warm color grade, crisp textures | vertical 9:16",
     "openartRefs": [
       "pose",
@@ -491,7 +491,7 @@
       "retes",
       "dara"
     ],
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
     "id": "J1C",
@@ -617,12 +617,14 @@
       }
     ],
     "videoPrompt": "Image-to-video a meglévő keksz-figura kulcsképből, tiszta krémszínű háttér, egyetlen szereplő. Olcsó modell (Veo 3.1 Lite), előbb kulcskép-ellenőrzés.",
-    "imageNote": "Kulcskép a figura-referenciából januárban.",
-    "status": "Terv: szöveg kész, kulcskép januárban",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)",
     "date": "2027-02-18",
     "day": "csütörtök",
     "month": 2,
-    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/B05.jpg",
+    "thumb": "img/thumbs/B05.jpg"
   },
   {
     "id": "B06",
@@ -656,12 +658,14 @@
       }
     ],
     "videoPrompt": "Image-to-video a meglévő kukorica-figura kulcsképből, tiszta háttér. Olcsó modell, előbb kulcskép-ellenőrzés.",
-    "imageNote": "Kulcskép a figura-referenciából januárban.",
-    "status": "Terv: szöveg kész, kulcskép januárban",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)",
     "date": "2027-02-20",
     "day": "szombat",
     "month": 2,
-    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/B06.jpg",
+    "thumb": "img/thumbs/B06.jpg"
   },
   {
     "id": "P01",
@@ -732,15 +736,15 @@
     ],
     "videoPrompt": "15-second vertical clip, evening in a modern kitchen with warm under-cabinet light. Whisking crepe batter, pouring into a hot pan, then a slow-motion flip: the golden crepe spins up and lands perfectly. A wooden bowl of flour with black sunglasses and doodle arms cheers on the counter. Ends on a stack of rolled crepes with apricot jam. Playful timing, punchy color. No faces, no text, no logos.",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nLetisztult vizuál: egy serpenyő, egy palacsinta, sok levegő. A csomag csak a végén, egyedül látszik.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J3K-C.jpg",
     "thumb": "img/thumbs/J3K-C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
     "imagePrompt": "Character exactly as in @liszt : a light wooden bowl heaped with white flour, black sunglasses, open drawn smile, thin black single-stroke doodle arms with small solid black ball hands, ignore the outline lines in the reference | add short doodle legs, the character stands on a light stone counter next to an induction hob | a thin golden Hungarian palacsinta (crepe) flipping mid-air above a black pan, caught at the top of its arc, the character looks up and cheers with both doodle arms raised, small doodle motion lines around the flying crepe | an open jar of apricot jam and a stack of rolled crepes on a plate nearby | evening, warm under-cabinet kitchen light, modern kitchen, not rustic | upper 30% left calm for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade, slight motion blur only on the crepe | vertical 9:16",
     "openartRefs": [
       "liszt"
     ],
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
     "id": "J3P",
@@ -764,12 +768,12 @@
     "storyboard": [],
     "videoPrompt": "",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nA képet letisztultabban újrakomponáljuk: egy tál pogácsa, sok levegő, kis felirat, piros szövegdoboz nélkül.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J3P.jpg",
     "thumb": "img/thumbs/J3P.jpg",
-    "imageNote": "Jóváhagyott HELLO! lifestyle kép (Drive), nincs kreditköltség",
+    "imageNote": "Új, letisztult kép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból.",
     "imagePrompt": "",
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
   },
   {
     "id": "P04",
@@ -818,12 +822,12 @@
     "storyboard": [],
     "videoPrompt": "",
     "carousel": [],
-    "check": "Ez volt a „túlzsúfolt” példa. Újragyártjuk letisztultan: egy tányér, felülről vagy szemből, semleges háttér, a csomag nincs a képen, a felirat kicsi és nincs piros doboz.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J3C.jpg",
     "thumb": "img/thumbs/J3C.jpg",
-    "imageNote": "Újragyártandó, letisztult kép (OpenArt, 1 kép januárban).",
+    "imageNote": "Új, letisztult kép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból.",
     "imagePrompt": "",
-    "status": "Szöveg jóváhagyásra, kép újragyártás alatt"
+    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
   },
   {
     "id": "J2P",
@@ -869,15 +873,15 @@
     ],
     "videoPrompt": "15-second vertical clip: homemade Hungarian strudel. Close-ups of kneading, then a big paper-thin dough stretched over a red-and-white checked tablecloth by adult hands (no faces) until the pattern shows through. A wooden bowl of strudel flour with black sunglasses and a wheat-ear 'hair' cheers from the table corner. Ends on a sugared baked strudel. Bright weekend daylight, crisp textures, gentle slider moves. No text, no logos.",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J2P.jpg",
     "thumb": "img/thumbs/J2P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
     "imagePrompt": "Character exactly as in @retes : a dark round wooden bowl of strudel flour with a golden wheat ear arching above it like hair, black sunglasses, grin, thin black single-stroke doodle arms with small solid black ball hands, ignore any text or oval outline in the reference | scene: a large paper-thin Hungarian strudel dough stretched over a kitchen table covered with a red-and-white checked tablecloth, the dough so translucent that the checked pattern shows through it, two adult hands (only hands and forearms, no face) gently pulling the edge of the dough with the backs of the hands | the character sits at the table corner on the left with short doodle legs dangling, both doodle arms raised, cheering | weekend daylight from a window, modern bright home, not rustic | upper 30% of the frame calm and soft for text added later | no cucumber, no faces, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade, crisp dough texture | vertical 9:16",
     "openartRefs": [
       "retes"
     ],
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
     "id": "P07",
@@ -948,15 +952,15 @@
     ],
     "videoPrompt": "15-second vertical recipe clip, cozy modern kitchen on a winter weekday evening. Milk comes to a gentle boil in a cream saucepan, semolina rains in, a wooden spoon stirs until thick, then the pudding is spooned into a white bowl, dusted with cocoa and topped with a melting butter cube. Final shot: a wooden bowl of semolina with black sunglasses and thin doodle arms raises a teaspoon like a trophy. Warm lamp light, steam, macro food shots, smooth cuts. No people's faces, no text, no logos.",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J2C.jpg",
     "thumb": "img/thumbs/J2C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
     "imagePrompt": "Character exactly as in @dara : a striped dark wooden bowl of pale yellow semolina with black sunglasses, small drawn smile and thin black single-stroke doodle arms with small solid black ball hands, ignore the oval outline lines in the reference | add short doodle legs, the character sits on the kitchen table next to a white bowl of hot Hungarian tejbegríz (semolina milk pudding) topped with cocoa powder and a melting cube of butter, steam rising, the character holds a real silver teaspoon up like a trophy | weekday winter evening, warm pendant lamp light, dark window behind with city lights bokeh, modern home kitchen, not rustic | subject in the lower half, the upper 35% is calm dark blurred background left empty for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade | vertical 9:16",
     "openartRefs": [
       "dara"
     ],
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
     "id": "J4C",
@@ -1002,12 +1006,12 @@
     ],
     "videoPrompt": "12–15 second vertical recipe clip: butter melts in a pan, semolina toasts golden, cooked thin Hungarian ribbon egg noodles (metélt) are tossed in, served on a white plate with powdered sugar and apricot jam. Bright modern kitchen, overhead and 45° macro shots, quick rhythmic cuts. Use the real HELLO! packshot only in post. No text, no logos generated.",
     "carousel": [],
-    "check": "Vizuál: a mostani kép még a régi, zsúfoltabb rendszerben készült. Januárban letisztultan újrakomponáljuk (egy főszereplő, sok levegő, piros szövegdoboz nélkül), a szöveg ettől függetlenül jóváhagyható.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J4C.jpg",
     "thumb": "img/thumbs/J4C.jpg",
-    "imageNote": "Jóváhagyott lifestyle kép, a kockatészta metéltre cserélve (OpenArt), a csomag az eredeti fotóból",
+    "imageNote": "Új, letisztult kulcskép (OpenArt, 1 kép): egy főszereplő, sok levegő, a csomag nincs a képen. Felirat, logó és AI-jelölés kódból. A videót a kulcskép jóváhagyása után gyártjuk.",
     "imagePrompt": "",
-    "status": "Szöveg jóváhagyásra, vizuál újrakomponálás januárban"
+    "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
     "id": "M3K",
