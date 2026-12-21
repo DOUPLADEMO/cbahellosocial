@@ -43,7 +43,7 @@
     "extra": true
   },
   {
-    "id": "T1K",
+    "id": "T1K-B",
     "date": "2026-12-28",
     "day": "hétfő",
     "month": 12,
@@ -51,127 +51,13 @@
     "format": "videó",
     "platforms": [
       "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Teaser",
-    "product": "–",
-    "title": "Mi is a neve? (teaser 1.)",
-    "headline": "Jónapot? Szia? Üdvözlöm?",
-    "sub": "Mi is a neve? Hamarosan kiderül.",
-    "caption": "Jónapot? Szia? Üdvözlöm? 🤔\n\nIsmerős a helyzet? Ott van a polcon, tudod, hogy ismered, de a neve sehogy sem jut eszedbe.\n\nHamarosan kiderül. Addig is figyeld a polcokat!",
-    "hashtags": "#hamarosankiderül #CBA #Príma",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "A kamera a polcon áll, mintha egy termék nézne kifelé. Egy középkorú férfi kosárral megáll, közelebb hajol, hunyorog."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Bizonytalanul integet: „Jónapot?” Megrázza a fejét: „…Szia?” Felirat: „Jónapot? Szia?”"
-      },
-      {
-        "t": "6–9 mp",
-        "s": "Kihúzza magát, hivatalos hangon: „Üdvözlöm?” Felirat: „Üdvözlöm?”"
-      },
-      {
-        "t": "9–12 mp",
-        "s": "Vakarja a fejét, zavart mosoly: „…mi is a neve?” Felirat: „Mi is a neve?”"
-      },
-      {
-        "t": "12–15 mp",
-        "s": "Végkép: piros háttér, a HELLO! logó beugrik. Felirat: „Hamarosan kiderül.” + CBA és Príma logó."
-      }
-    ],
-    "videoPrompt": "15-second vertical commercial, photoreal. The camera sits at eye level inside a supermarket shelf, looking out into a bright, warm neighborhood grocery aisle from the point of view of a product; soft out-of-focus unbranded packages frame the left and right edges. A friendly man in his mid-50s with greying hair, reading glasses pushed onto his forehead, navy parka and grey scarf, red shopping basket on his arm, stops, leans toward the lens and squints. He gives an unsure little wave and mouths a greeting, shakes his head, tries again more formally, straightening his back, then scratches his head with an embarrassed half-smile, clearly unable to remember a name. Locked-off camera with a slow, clearly visible push-in toward his face across the shot, natural comedic timing, warm punchy color grade. Upper third kept calm for titles. No text, no logos, no brand names, no sunglasses on the man. Final 3 seconds are a separate red end card added in edit.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/T1K.jpg",
-    "thumb": "img/thumbs/T1K.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag",
-    "imagePrompt": "Camera sits at eye level inside a supermarket shelf, looking out into the aisle from the point of view of a product on the shelf | a few softly out-of-focus plain unbranded packages at the very left and right edges of the foreground frame the shot | a friendly Hungarian man in his mid-50s, short greying hair, light stubble, slightly round kind face, reading glasses pushed up onto his forehead, navy winter parka with a grey knitted scarf, a red plastic shopping basket on his arm | he leans in toward the camera with an awkward, hesitant half-smile, one hand half-raised in an unsure little wave, eyebrows raised, eyes slightly squinting as if he is trying hard to remember someone's name | bright, warm, friendly small neighborhood grocery store aisle behind him, softly blurred shelves with colorful unbranded goods | the upper 35% is a calm softly blurred area left empty for text added later | no sunglasses on the man | no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm commercial color grade, not documentary-flat, natural skin texture with visible pores, subtle film grain | vertical 9:16",
-    "openartRefs": [],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "T0K",
-    "date": "2026-12-29",
-    "day": "kedd",
-    "month": 12,
-    "chain": "Közös",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
       "Facebook Reels",
       "TikTok"
     ],
     "size": "1080×1920 (9:16)",
     "pillar": "Teaser",
     "product": "–",
-    "title": "JAA… HELLO! (filmes teaser-demó)",
-    "headline": "Mit is kellett venni…? Hogy is hívják…? JAA… HELLO!",
-    "sub": "HELLO! saját márkás termékek, hamarosan a CBA, a Príma és a Privát boltok polcain.",
-    "caption": "Mit is kellett venni…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon: a HELLO! saját márkás termékek hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!",
-    "hashtags": "#HELLO #hamarosan #CBA #Príma",
-    "storyboard": [
-      {
-        "t": "0–3,2 mp",
-        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
-      },
-      {
-        "t": "3,2–6,2 mp",
-        "s": "Fiatal nő üres kézzel, vállán vászontáska, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
-      },
-      {
-        "t": "6,2–9,3 mp",
-        "s": "Idős néni (idős, reszelős hang), a kamera daruval ereszkedik. „Jónapot…? Szervusz…? Csókolom…?”"
-      },
-      {
-        "t": "9,3–12,3 mp",
-        "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
-      },
-      {
-        "t": "11,3–13,7 mp",
-        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak (csattanás), zenei „aha!” ütés, négy hang: „JAA… HELLO!”"
-      },
-      {
-        "t": "13,7–15,2 mp",
-        "s": "A férfi felnevet. Narrátor: „Saját márkás termékek.”"
-      },
-      {
-        "t": "15,2–22,1 mp",
-        "s": "Piros végkártya: HELLO!, „Saját márkás termékek”, „HAMAROSAN.”, „a CBA, a Príma és a Privát boltok polcain”, „KERESD, ISMERD MEG ŐKET!”, három logó. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
-      }
-    ],
-    "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
-    "carousel": [],
-    "check": "Demó a koncepció bemutatására: a T1K helyére vagy mellé. Világos, modern bolti környezet, filmes kameramozgással.",
-    "image": "img/posts/T0K.jpg",
-    "thumb": "img/thumbs/T0K.jpg",
-    "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Demóvideó kész, jóváhagyásra",
-    "video": "video/T0K.mp4",
-    "extra": true
-  },
-  {
-    "id": "T0K-B",
-    "date": "2026-12-29",
-    "day": "kedd",
-    "month": 12,
-    "chain": "Közös",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "Facebook Reels",
-      "TikTok"
-    ],
-    "size": "1080×1920 (9:16)",
-    "pillar": "Teaser",
-    "product": "–",
-    "title": "JAA… HELLO! – napszemüveges változat",
+    "title": "JAA… HELLO! – napszemüveges vég (alternatíva a T1K-hoz)",
     "headline": "JAA… HELLO! És hirtelen mindenki cool lesz.",
     "sub": "HELLO! saját márkás termékek, hamarosan a CBA, a Príma és a Privát boltok polcain.",
     "caption": "Mit is kellett venni…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon: a HELLO! saját márkás termékek hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!",
@@ -212,20 +98,20 @@
     ],
     "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
     "carousel": [],
-    "check": "Alternatív befejezés: a felismerés után mind a négyen felvesznek egy fekete wayfarer napszemüveget, mint a mukik. Ez köti össze az embereket a muki-karakterekkel.",
-    "image": "img/posts/T0K-B.jpg",
-    "thumb": "img/thumbs/T0K-B.jpg",
+    "check": "Ugyanaz a teaser, más befejezéssel: a felismerés után mind a négyen felveszik a fekete napszemüveget, mint a mukik. Ha ez tetszik jobban, ez megy ki a T1K helyett.",
+    "image": "img/posts/T1K-B.jpg",
+    "thumb": "img/thumbs/T1K-B.jpg",
     "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
     "imagePrompt": "",
     "openartRefs": [],
     "status": "Demóvideó kész, jóváhagyásra",
-    "video": "video/T0K-B.mp4",
+    "video": "video/T1K-B.mp4",
     "extra": true
   },
   {
-    "id": "T0K-alt",
-    "date": "2026-12-29",
-    "day": "kedd",
+    "id": "T1K",
+    "date": "2026-12-28",
+    "day": "hétfő",
     "month": 12,
     "chain": "Közös",
     "format": "videó",
@@ -234,51 +120,54 @@
       "Facebook Reels",
       "TikTok"
     ],
-    "size": "1080×1920 (9:16)",
+    "size": "1080×1920 (9:16), 23 mp",
     "pillar": "Teaser",
     "product": "–",
-    "title": "Nem szia, nem jónapot… (első demó, tartalék)",
-    "headline": "Nem szia. Nem jónapot. Hanem… HELLO!",
-    "sub": "Hamarosan a CBA, a Príma és a Privát boltjaiban.",
-    "caption": "Nem szia. Nem jónapot. Nem is csókolom.\n\nAkkor mégis hogyan köszönj egy új ismerősnek a polcon? 🤔\n\nHamarosan kiderül, a CBA, a Príma és a Privát boltjaiban.",
+    "title": "JAA… HELLO! (teaser 1.)",
+    "headline": "Mit is kellett venni…? Hogy is hívják…? JAA… HELLO!",
+    "sub": "HELLO! saját márkás termékek, hamarosan a CBA, a Príma és a Privát boltok polcain.",
+    "caption": "Mit is kellett venni…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon: a HELLO! saját márkás termékek hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!",
     "hashtags": "#HELLO #hamarosan #CBA #Príma",
     "storyboard": [
       {
-        "t": "0–2 mp",
-        "s": "Polc felőli nézet: a vásárló megáll, hunyorít, ismerősnek tűnik valami. Háttérben bolti zsongás, kasszacsipogás."
+        "t": "0–3,2 mp",
+        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
       },
       {
-        "t": "2–4 mp",
-        "s": "Félénk integetés, majd fejrázás. Felirat és VO: „Nem szia.”"
+        "t": "3,2–6,2 mp",
+        "s": "Fiatal nő üres kézzel, vállán vászontáska, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
       },
       {
-        "t": "4–6 mp",
-        "s": "Merev, hivatalos biccentés. „Nem jónapot.”"
+        "t": "6,2–9,3 mp",
+        "s": "Idős néni (idős, reszelős hang), a kamera daruval ereszkedik. „Jónapot…? Szervusz…? Csókolom…?”"
       },
       {
-        "t": "6–8 mp",
-        "s": "Állát vakarja, gondolkodik. „Nem is csókolom.”"
+        "t": "9,3–12,3 mp",
+        "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
       },
       {
-        "t": "8–10 mp",
-        "s": "Felragyog, nagyot integet. „Hanem… HELLO!”"
+        "t": "11,3–13,7 mp",
+        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak (csattanás), zenei „aha!” ütés, négy hang: „JAA… HELLO!”"
       },
       {
-        "t": "10–14,5 mp",
-        "s": "Piros végkártya: HELLO! logó beugrik, „HAMAROSAN.”, CBA és Príma logó, szkenner-csippanás. VO: „Hamarosan a CBA és a Príma boltjaiban.”"
+        "t": "13,7–15,2 mp",
+        "s": "A férfi felnevet. Narrátor: „Saját márkás termékek.”"
+      },
+      {
+        "t": "15,2–22,1 mp",
+        "s": "Piros végkártya: HELLO!, „Saját márkás termékek”, „HAMAROSAN.”, „a CBA, a Príma és a Privát boltok polcain”, „KERESD, ISMERD MEG ŐKET!”, három logó. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
       }
     ],
-    "videoPrompt": "Kling 4.0 image2video, kezdő- és zárókép (Nano Banana 3), 10 mp, 1080p, 9:16. Magyar VO: ElevenLabs eleven_v4, Élő Balázs hang. Bolti zörej: ElevenLabs SFX. Végkártya és feliratok: kódból.",
+    "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
     "carousel": [],
-    "check": "Az első, egyszereplős változat. Tartaléknak hagytuk meg, ha a négyszereplős túl hosszú lenne.",
-    "image": "img/posts/T0K-alt.jpg",
-    "thumb": "img/thumbs/T0K-alt.jpg",
+    "check": "",
+    "image": "img/posts/T1K.jpg",
+    "thumb": "img/thumbs/T1K.jpg",
     "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
     "imagePrompt": "",
     "openartRefs": [],
-    "status": "Tartalék demó",
-    "video": "video/T0K-alt.mp4",
-    "extra": true
+    "status": "Videó kész, jóváhagyásra",
+    "video": "video/T1K.mp4"
   },
   {
     "id": "T1C",
