@@ -1,52 +1,256 @@
 [
   {
-    "id": "FBC",
-    "date": "2026-12-27",
-    "day": "vasárnap",
-    "month": 12,
+    "id": "T01",
     "chain": "Közös",
     "format": "statik",
     "platforms": [
-      "Facebook-borító"
+      "Facebook",
+      "Instagram"
     ],
-    "size": "1640×624 (asztali 820×312, mobilon a középső rész látszik)",
+    "size": "1080×1350 (4:5)",
     "pillar": "Teaser",
-    "product": "Mind a HELLO! mukik",
-    "title": "Facebook-borító (CBA, Príma, Privát)",
-    "headline": "Új ismerősök a polcon.",
-    "sub": "Pontgyűjtés: hellopont.hu",
-    "caption": "Borítókép-csere, poszt nélkül. Ha a Facebook automatikusan posztot csinál belőle, ez legyen a szöveg:\n\nÚj ismerősök költöztek a polcra. Hamarosan bemutatkoznak. 😎",
-    "hashtags": "#HELLO",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [
-      "1. CBA-oldal borítója",
-      "2. Príma-oldal borítója",
-      "3. Privát-oldal borítója"
+    "product": "–",
+    "title": "Napszemüveg (teaser 1.)",
+    "headline": "",
+    "sub": "",
+    "caption": "Január van, mínusz kettő, és valaki már napszemüvegben jár. 😎\n\nHamarosan megtudod, ki az.",
+    "hashtags": "#hamarosan",
+    "image": "img/posts/T01.jpg",
+    "thumb": "img/thumbs/T01.jpg",
+    "imageNote": "Kódból rajzolva (nincs kreditköltség): egy lapos, rajzolt napszemüveg krémszínű háttéren, semmi más.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "date": "2027-01-18",
+    "day": "hétfő",
+    "month": 1,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T02",
+    "chain": "CBA",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
     ],
-    "check": "Csere időpontja: december 27. A teaser idején a mukik már látszanak a borítón. Ha a márkanevet a teaser végéig titkolnánk, a borító január 4-én kerüljön ki.",
-    "image": "img/posts/FBC-cba.jpg",
-    "thumb": "img/thumbs/FBC-cba.jpg",
-    "imageNote": "Nano Banana 3 kulcskép (21:9), logó és szöveg utólag",
+    "size": "1080×1920 (9:16), 10 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Te hogy köszönsz? (teaser 2.)",
+    "headline": "Szia. Csá. Jó napot! … HELLO!",
+    "sub": "Te hogy köszönsz?",
+    "caption": "Szia, csá, jó napot, csókolom… Mindenkinek megvan a sajátja. 👋\n\nNálad melyik a befutó? Írd meg kommentben!",
+    "hashtags": "#hamarosan #CBA",
+    "storyboard": [
+      {
+        "t": "0–5,5 mp",
+        "s": "Krémszínű háttér, középen egymás után, a zene ütemére váltakozó köszönések: „Szia.” „Csá.” „Jó napot!” „Szervusz.” „Csókolom.” „Üdv!”"
+      },
+      {
+        "t": "5,5–6,5 mp",
+        "s": "Csend, üres háttér. Egy rajzolt napszemüveg becsúszik felülről."
+      },
+      {
+        "t": "6,5–10 mp",
+        "s": "A napszemüveg alatt megjelenik a HELLO! logó, alatta kicsiben: „Te hogy köszönsz?”"
+      }
+    ],
+    "videoPrompt": "Kódból animált tipográfia (Fira Sans), rajzolt napszemüveg, HELLO! logó. Nincs AI-kép, nincs kreditköltség. Zene: rövid, pattogó loop.",
+    "image": "img/posts/T02.jpg",
+    "thumb": "img/thumbs/T02.jpg",
+    "video": "video/T02.mp4",
+    "imageNote": "Kódból animálva, nincs kreditköltség. A hang ideiglenes, a végleges zenét januárban tesszük alá.",
+    "status": "Videó kész, jóváhagyásra",
+    "date": "2027-01-21",
+    "day": "csütörtök",
+    "month": 1,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T03",
+    "chain": "Príma",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 8 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Egy vonal, még egy (teaser 3.)",
+    "headline": "HELLO!",
+    "sub": "",
+    "caption": "Egy vonal, még egy, és kész a napszemüveg. 😎\n\nMár csak egy köszönés hiányzik.",
+    "hashtags": "#hamarosan #Príma",
+    "storyboard": [
+      {
+        "t": "0–4 mp",
+        "s": "Krémszínű papír. Egy fekete filc vonalról vonalra megrajzolja a napszemüveget (keret, lencsék, szárak). Halk filcsercegés."
+      },
+      {
+        "t": "4–6 mp",
+        "s": "A napszemüveg alá ugyanaz a filc kézírással odaírja: „HELLO!”"
+      },
+      {
+        "t": "6–8 mp",
+        "s": "A kézírás átvált a HELLO! logóra. Príma logó kicsiben."
+      }
+    ],
+    "videoPrompt": "Kódból animált vonalrajz (filc-hatás), a végén a HELLO! logó. Nincs kreditköltség.",
+    "imageNote": "Kódból animálva, nincs kreditköltség. A hang ideiglenes, a végleges zenét januárban tesszük alá.",
+    "status": "Videó kész (vázlat), jóváhagyásra",
+    "date": "2027-01-23",
+    "day": "szombat",
+    "month": 1,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/T03.jpg",
+    "thumb": "img/thumbs/T03.jpg",
+    "video": "video/T03.mp4"
+  },
+  {
+    "id": "T04",
+    "chain": "Közös",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "A tojás is napszemüveget kapott (teaser 4.)",
+    "headline": "",
+    "sub": "",
+    "caption": "Ma reggel a tojás is napszemüveget kapott. 😎🥚\n\nSzerintetek mi legyen a következő? Írjátok meg kommentben!",
+    "hashtags": "#hamarosan",
+    "image": "img/posts/T04.jpg",
+    "thumb": "img/thumbs/T04.jpg",
+    "imageNote": "OpenArt (1 kép, tiszta tárgyfotó napszemüveg nélkül), a napszemüveget kódból rajzoljuk rá, hogy mindig ugyanaz legyen.",
+    "imagePrompt": "One single fresh brown hen egg standing upright on a clean pale stone kitchen counter, seen straight on at egg height, soft morning window light from the left, gentle natural shadow | very minimal composition, the egg small in the lower middle of the frame, large calm empty warm cream background above | no other objects, no text, no logos, no faces, no drawings | premium minimalist food photography, soft warm color grade, crisp texture | vertical 4:5",
+    "status": "Kép kész (OpenArt), szöveg jóváhagyásra",
+    "date": "2027-01-25",
+    "day": "hétfő",
+    "month": 1,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T05",
+    "chain": "CBA",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Te hogy köszönsz? Szavazás (teaser 5.)",
+    "headline": "Te hogy köszönsz?",
+    "sub": "Szia · Csá · Jó napot! · Csókolom · Szervusz · HELLO!",
+    "caption": "Reggel a boltban, a lépcsőházban, a buszmegállóban: ki hogy köszön? 👋\n\nSzavazz kommentben! Mi már tudjuk, nálunk melyik nyer. 😎",
+    "hashtags": "#hamarosan #CBA",
+    "image": "img/posts/T05.jpg",
+    "thumb": "img/thumbs/T05.jpg",
+    "imageNote": "Kódból komponálva, nincs kreditköltség.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "date": "2027-01-28",
+    "day": "csütörtök",
+    "month": 1,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T06",
+    "chain": "Príma",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Szombat reggel, napszemüvegben (teaser 6.)",
+    "headline": "HELLO, hétvége!",
+    "sub": "",
+    "caption": "Szombat reggel, első kávé. A bögre már napszemüvegben van. ☕😎\n\nHELLO, hétvége!",
+    "hashtags": "#hamarosan #Príma",
+    "image": "img/posts/T06.jpg",
+    "thumb": "img/thumbs/T06.jpg",
+    "imageNote": "OpenArt (1 kép, tiszta tárgyfotó), a napszemüveg kódból rajzolva.",
+    "imagePrompt": "A plain matte white ceramic coffee mug full of black coffee with a little steam rising, standing on a light oak wooden table, seen straight on at mug height, the smooth blank front of the mug faces the camera | soft warm Saturday morning window light, gentle shadow | very minimal composition, the mug in the lower middle of the frame, large calm empty warm cream wall behind | no other objects, no text, no logos, no print on the mug, no drawings | premium minimalist lifestyle photography, warm color grade | vertical 4:5",
+    "status": "Kép kész (OpenArt), szöveg jóváhagyásra",
+    "date": "2027-01-30",
+    "day": "szombat",
+    "month": 1,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T1K",
+    "date": "2027-02-01",
+    "day": "hétfő",
+    "month": 2,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 23 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "JAA… HELLO! (teaser 7.)",
+    "headline": "Mit is kellett venni…? Hogy is hívják…? JAA… HELLO!",
+    "sub": "Hamarosan.",
+    "caption": "Mit is kellett venni…? Hogy is hívják…? Jó napot? Szia? Csá? 🤯\n\nOtt van a nyelvünk hegyén. Hamarosan a CBA, a Príma és a Privát boltokban. 😎",
+    "hashtags": "#HELLO #hamarosan #CBA #Príma #Privát",
+    "storyboard": [
+      {
+        "t": "0–3,2 mp",
+        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
+      },
+      {
+        "t": "3,2–6,2 mp",
+        "s": "Fiatal nő üres kézzel, vállán vászontáska, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
+      },
+      {
+        "t": "6,2–9,3 mp",
+        "s": "Idős néni (idős, reszelős hang), a kamera daruval ereszkedik. „Jónapot…? Szervusz…? Csókolom…?”"
+      },
+      {
+        "t": "9,3–12,3 mp",
+        "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
+      },
+      {
+        "t": "11,3–13,7 mp",
+        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak (csattanás), zenei „aha!” ütés, négy hang: „JAA… HELLO!”"
+      },
+      {
+        "t": "13,7–15,2 mp",
+        "s": "A férfi felnevet. Narrátor: „Saját márkás termékek.”"
+      },
+      {
+        "t": "15,2–22,1 mp",
+        "s": "Piros végkártya: HELLO!, „Saját márkás termékek”, „HAMAROSAN.”, „a CBA, a Príma és a Privát boltok polcain”, „KERESD, ISMERD MEG ŐKET!”, három logó. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
+      }
+    ],
+    "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
+    "carousel": [],
+    "check": "Átvágva: a „Saját márkás termékek” jelenet és felirat kikerült (a teaserben még nem kötjük a saját márkához). Új kreditköltség nem volt.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/T1K.jpg",
+    "thumb": "img/thumbs/T1K.jpg",
+    "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
     "imagePrompt": "",
     "openartRefs": [],
-    "status": "Kép kész, jóváhagyásra",
-    "slides": [
-      "img/posts/FBC-cba.jpg",
-      "img/posts/FBC-prima.jpg",
-      "img/posts/FBC-privat.jpg"
-    ],
-    "compare": [
-      "img/posts/FBC-cba.jpg",
-      "img/posts/FBC-prima.jpg"
-    ],
-    "extra": true
+    "status": "Videó kész, jóváhagyásra",
+    "video": "video/T1K.mp4"
   },
   {
     "id": "T1K-B",
-    "date": "2026-12-28",
+    "date": "2027-02-01",
     "day": "hétfő",
-    "month": 12,
+    "month": 2,
     "chain": "Közös",
     "format": "videó",
     "platforms": [
@@ -57,11 +261,11 @@
     "size": "1080×1920 (9:16)",
     "pillar": "Teaser",
     "product": "–",
-    "title": "JAA… HELLO! – napszemüveges vég (alternatíva a T1K-hoz)",
+    "title": "JAA… HELLO! – napszemüveges vég (teaser 7., alternatíva)",
     "headline": "JAA… HELLO! És hirtelen mindenki cool lesz.",
     "sub": "HELLO! saját márkás termékek, hamarosan a CBA, a Príma és a Privát boltok polcain.",
-    "caption": "Mit is kellett venni…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon: a HELLO! saját márkás termékek hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!",
-    "hashtags": "#HELLO #hamarosan #CBA #Príma",
+    "caption": "Mit is kellett venni…? Hogy is hívják…? Jó napot? Szia? Csá? 🤯\n\nOtt van a nyelvünk hegyén. Hamarosan a CBA, a Príma és a Privát boltokban. 😎",
+    "hashtags": "#HELLO #hamarosan #CBA #Príma #Privát",
     "storyboard": [
       {
         "t": "0–3,2 mp",
@@ -98,7 +302,7 @@
     ],
     "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
     "carousel": [],
-    "check": "Ugyanaz a teaser, más befejezéssel: a felismerés után mind a négyen felveszik a fekete napszemüveget, mint a mukik. Ha ez tetszik jobban, ez megy ki a T1K helyett.",
+    "check": "Javasoljuk ezt a változatot: a napszemüveg itt már összeköti a teasert a figurákkal. Ez is átvágva, a saját márkás sor nélkül.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/T1K-B.jpg",
     "thumb": "img/thumbs/T1K-B.jpg",
     "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
@@ -109,71 +313,7 @@
     "extra": true
   },
   {
-    "id": "T1K",
-    "date": "2026-12-28",
-    "day": "hétfő",
-    "month": 12,
-    "chain": "Közös",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "Facebook Reels",
-      "TikTok"
-    ],
-    "size": "1080×1920 (9:16), 23 mp",
-    "pillar": "Teaser",
-    "product": "–",
-    "title": "JAA… HELLO! (teaser 1.)",
-    "headline": "Mit is kellett venni…? Hogy is hívják…? JAA… HELLO!",
-    "sub": "HELLO! saját márkás termékek, hamarosan a CBA, a Príma és a Privát boltok polcain.",
-    "caption": "Mit is kellett venni…? Hogy is hívják…? Jónapot? Szia? Üdv? 🤯\n\nVan egy új ismerős a polcon: a HELLO! saját márkás termékek hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!",
-    "hashtags": "#HELLO #hamarosan #CBA #Príma",
-    "storyboard": [
-      {
-        "t": "0–3,2 mp",
-        "s": "Ötvenes férfi világos, modern boltban, cetlivel, a fejét vakarja; a kamera lassan körbeíveli. Belső hang: „Mit is kellett venni…? Hogy is hívják…?”"
-      },
-      {
-        "t": "3,2–6,2 mp",
-        "s": "Fiatal nő üres kézzel, vállán vászontáska, ujjával a száját ütögeti, lassú kocsizás. „Ott van a nyelvem hegyén…”"
-      },
-      {
-        "t": "6,2–9,3 mp",
-        "s": "Idős néni (idős, reszelős hang), a kamera daruval ereszkedik. „Jónapot…? Szervusz…? Csókolom…?”"
-      },
-      {
-        "t": "9,3–12,3 mp",
-        "s": "Harmincas srác a halántékát dörzsöli, vakarja a fejét. „Szia…? Üdv…? Csá…?”"
-      },
-      {
-        "t": "11,3–13,7 mp",
-        "s": "Katarzis: osztott kép, mind a négyen egyszerre a homlokukra csapnak (csattanás), zenei „aha!” ütés, négy hang: „JAA… HELLO!”"
-      },
-      {
-        "t": "13,7–15,2 mp",
-        "s": "A férfi felnevet. Narrátor: „Saját márkás termékek.”"
-      },
-      {
-        "t": "15,2–22,1 mp",
-        "s": "Piros végkártya: HELLO!, „Saját márkás termékek”, „HAMAROSAN.”, „a CBA, a Príma és a Privát boltok polcain”, „KERESD, ISMERD MEG ŐKET!”, három logó. Narrátor: „Hamarosan a CBA, a Príma és a Privát boltok polcain. Keresd és ismerd meg őket!”"
-      }
-    ],
-    "videoPrompt": "Kulcsképek: Nano Banana 3. Mozgás: Kling 4.0 (3 szereplő) és Veo 3.1 Lite (a nő, valamint a napszemüveges snittek, töredék áron). Hangok: ElevenLabs (4 szereplő + narrátor, csattanás, suhanás), zene: ElevenLabs Music. Vágás, színkorrekció, feliratok, végkártya: kódból.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/T1K.jpg",
-    "thumb": "img/thumbs/T1K.jpg",
-    "imageNote": "Nano Banana 3 kulcsképek → Kling 4.0 videó (OpenArt), ElevenLabs VO és zörej",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Videó kész, jóváhagyásra",
-    "video": "video/T1K.mp4"
-  },
-  {
-    "id": "T1C",
-    "date": "2026-12-31",
-    "day": "csütörtök",
-    "month": 12,
+    "id": "T08",
     "chain": "CBA",
     "format": "statik",
     "platforms": [
@@ -183,77 +323,67 @@
     "size": "1080×1350 (4:5)",
     "pillar": "Teaser",
     "product": "–",
-    "title": "Boldog újévet? (teaser 2.)",
-    "headline": "Csókolom? Szervusz? Boldog újévet?",
-    "sub": "Jövőre bemutatkozik.",
-    "caption": "Csókolom? Szervusz? Boldog újévet? 🥂\n\nAz év utolsó bevásárlása, és a polcon ott egy új ismerős. Az arca megvan, a neve valahogy nincs.\n\nNem baj, jövőre bemutatkozik. Addig is szép szilvesztert, és jusson virsli mindenkinek!",
-    "hashtags": "#hamarosankiderül #szilveszter #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/T1C.jpg",
-    "thumb": "img/thumbs/T1C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag",
-    "imagePrompt": "A friendly Hungarian woman in her mid-50s, short wavy auburn bob, small gold earrings, warm camel winter coat over a cream knitted sweater, a canvas tote bag on her shoulder | she stands in a bright small neighborhood grocery store aisle, turned three-quarters toward a shelf at the right edge of the frame, hesitantly pointing at something on the shelf just outside the frame, other hand touching her chin, a puzzled, amused 'what was its name again?' expression | plain unbranded packages on the shelf, a thin festive tinsel garland along the top of the shelf for New Year's Eve | soft warm shop light | the upper 40% of the frame left empty for text added later | no sunglasses | no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm commercial color grade, natural skin texture, subtle film grain | vertical 4:5",
-    "openartRefs": [],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+    "title": "Hétfőn bemutatkozunk (teaser 8.)",
+    "headline": "Hétfőn bemutatkozunk.",
+    "sub": "",
+    "caption": "Eddig csak köszöntünk. Hétfőn be is mutatkozunk. 😎\n\nAddig tippelj: ki lehet a napszemüveg mögött?",
+    "hashtags": "#HELLO #hamarosan #CBA",
+    "image": "img/posts/T08.jpg",
+    "thumb": "img/thumbs/T08.jpg",
+    "imageNote": "Kódból komponálva, nincs kreditköltség.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "date": "2027-02-04",
+    "day": "csütörtök",
+    "month": 2,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
   },
   {
-    "id": "T1P",
-    "date": "2027-01-02",
-    "day": "szombat",
-    "month": 1,
+    "id": "T09",
     "chain": "Príma",
     "format": "videó",
     "platforms": [
       "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
+      "Facebook Reels",
+      "TikTok"
     ],
-    "size": "1080×1920 (9:16), 10 mp",
+    "size": "1080×1920 (9:16), 7 mp",
     "pillar": "Teaser",
     "product": "–",
-    "title": "Hétfőn kiderül (teaser 3.)",
-    "headline": "Szervusz? Csá? Jó napot kívánok?",
-    "sub": "Hétfőn kiderül.",
-    "caption": "Szervusz? Csá? Jó napot kívánok? 🤷\n\nHárom nap, három próbálkozás, és még mindig nem jut eszünkbe a neve. Pedig ott mosolyog a polcon.\n\nHétfőn bemutatkozik. Ígérjük, könnyű megjegyezni.",
-    "hashtags": "#hamarosankiderül #Príma",
+    "title": "Napszemüvegek a sötétben (teaser 9.)",
+    "headline": "Hétfőn.",
+    "sub": "",
+    "caption": "Hárman vannak, napszemüvegben, és hétfőn előjönnek. 😎\n\nTippek?",
+    "hashtags": "#HELLO #hamarosan #Príma",
     "storyboard": [
       {
-        "t": "0–2 mp",
-        "s": "Felirat: „Szombat.” Ugyanaz a férfi újra a polcnál, most elszántan, ujjain számolva."
+        "t": "0–3 mp",
+        "s": "Sötét háttér. Három különböző magasságban, egymás után felvillan egy-egy rajzolt napszemüveg."
       },
       {
-        "t": "2–5 mp",
-        "s": "„Szervusz? Csá? Jó napot kívánok?” Minden köszönésnél egy ujj, a feliratok egymás után ugranak be."
+        "t": "3–5 mp",
+        "s": "Mindhárom egyszerre „pislog” (eltűnik, visszajön)."
       },
       {
-        "t": "5–8 mp",
-        "s": "Legyint, nevet magán: „Na jó. Hétfőn úgyis bemutatkozik.”"
-      },
-      {
-        "t": "8–10 mp",
-        "s": "Végkép: piros háttér, HELLO! logó. Felirat: „Hétfőn kiderül.” + Príma logó."
+        "t": "5–7 mp",
+        "s": "Felirat: „Hétfőn.” + HELLO! logó, Príma logó."
       }
     ],
-    "videoPrompt": "10-second vertical commercial, photoreal, same man and same shelf point of view as the first teaser: a friendly man in his mid-50s with greying hair, reading glasses on his forehead, navy parka and grey scarf, red shopping basket. Saturday morning in a bright, warm neighborhood grocery aisle, a few more shoppers softly blurred in the background. He faces the lens with a determined look and counts greetings on his fingers, one finger per attempt, each time hesitating, then waves the whole thing off with a hearty laugh and a shrug. Static shelf-level camera with a gentle handheld drift, warm punchy color grade, upper third calm for titles. No text, no logos, no brand names, no sunglasses on the man. Final 2 seconds are a separate red end card added in edit.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/T1P.jpg",
-    "thumb": "img/thumbs/T1P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag; a férfi az 1. teaser képéről referenciaként",
-    "imagePrompt": "The man exactly as in @ferfi (the T1K key image) | same shelf point of view: camera at eye level inside the supermarket shelf looking out, unbranded packages framing the edges | Saturday morning: he faces the camera with a determined, playful look, counting on his fingers, three fingers extended, a loaf of bread and a few unbranded groceries in his basket | two other shoppers softly blurred behind | the upper 35% left empty for text added later | no sunglasses | no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm commercial color grade, subtle film grain | vertical 9:16",
-    "openartRefs": [
-      "T1K kulcskép"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+    "videoPrompt": "Kódból animálva, nincs kreditköltség.",
+    "imageNote": "Kódból animálva, nincs kreditköltség. A hang ideiglenes, a végleges zenét januárban tesszük alá.",
+    "status": "Videó kész (vázlat), jóváhagyásra",
+    "date": "2027-02-06",
+    "day": "szombat",
+    "month": 2,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/T09.jpg",
+    "thumb": "img/thumbs/T09.jpg",
+    "video": "video/T09.mp4"
   },
   {
     "id": "J1K-C",
-    "date": "2027-01-04",
+    "date": "2027-02-08",
     "day": "hétfő",
-    "month": 1,
+    "month": 2,
     "chain": "CBA",
     "format": "videó",
     "platforms": [
@@ -262,17 +392,17 @@
       "Facebook Reels"
     ],
     "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Helló, ismerős",
-    "product": "Mind a HELLO! mukik",
+    "pillar": "Bemutatkozás",
+    "product": "HELLO! figurák",
     "title": "Helló, ismerős! – bemutatkozás (CBA-verzió)",
     "headline": "Helló, ismerős!",
     "sub": "Új év, új ismerősök a polcon.",
-    "caption": "Helló, ismerős! 👋\n\nÚj évben új arcok: napszemüveges mukik költöztek a polcokra. Ők a HELLO!, a saját márkánk, országszerte a CBA, Príma és Privát boltokban. Minden karakter egy valódi étel, rajzolt kezekkel és lábakkal és minden karakternek van egy saját mondata.\n\nAz első hármat már keresheted: búzafinomliszt, búzarétesliszt, étkezési búzadara. Ha meglátod őket, integess vissza!\n\nÖrülök, hogy láttalak!",
+    "caption": "Helló, ismerős! 👋\n\nEddig csak köszöntünk, most bemutatkozunk: mi vagyunk a HELLO! Valódi étel, rajzolt kéz és láb, napszemüveg. Ha meglátsz minket a CBA, a Príma vagy a Privát boltokban, integess vissza!\n\nÖrülünk, hogy megismertél. 😎",
     "hashtags": "#HELLO #helloismerős #CBA",
     "storyboard": [
       {
         "t": "0–2 mp",
-        "s": "Üres konyhapult újévi szerpentinnel. Felirat: „Új év.”"
+        "s": "Üres konyhapult újévi szerpentinnel. Felirat: „Helló!”"
       },
       {
         "t": "2–5 mp",
@@ -280,7 +410,7 @@
       },
       {
         "t": "5–9 mp",
-        "s": "Bebillegnek a tálak: liszt, rétesliszt, búzadara muki. Felirat: „Az első három.”"
+        "s": "Bebillegnek a tálak: liszt, rétesliszt, búzadara figura. "
       },
       {
         "t": "9–12 mp",
@@ -293,7 +423,7 @@
     ],
     "videoPrompt": "15-second vertical commercial, photoreal kitchen counter on New Year's morning with paper streamers and gold confetti. One by one, HELLO! food mascots hop into frame (a strawberry, a chocolate chip cookie, a corn kernel, then three wooden bowls of flour and semolina), each with flat black sunglasses and thin black doodle arms, waving at camera. Snappy cuts on the beat, gentle handheld push-in, warm morning light, final wide shot of all six waving together, empty top third for titles. No people, no text, no logos generated.",
     "carousel": [],
-    "check": "",
+    "check": "A storyboardban a tál-figurák (liszt, rétesliszt, búzadara) feltűnnek, de a terméknevek még nem hangzanak el: a termékek a következő hetekben egyenként jönnek.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J1K-C.jpg",
     "thumb": "img/thumbs/J1K-C.jpg",
     "imageNote": "OpenArt, Nano Banana Pro (2. kör: közelebbi kép)",
@@ -308,9 +438,9 @@
   },
   {
     "id": "J1K-P",
-    "date": "2027-01-04",
+    "date": "2027-02-08",
     "day": "hétfő",
-    "month": 1,
+    "month": 2,
     "chain": "Príma",
     "format": "videó",
     "platforms": [
@@ -319,17 +449,17 @@
       "Facebook Reels"
     ],
     "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Helló, ismerős",
-    "product": "Mind a HELLO! mukik",
+    "pillar": "Bemutatkozás",
+    "product": "HELLO! figurák",
     "title": "Helló, ismerős! – bemutatkozás (Príma-verzió)",
     "headline": "Helló, ismerős!",
     "sub": "Új év, új ismerősök a polcon.",
-    "caption": "Helló, ismerős! 👋\n\nÚj évben új arcok: napszemüveges mukik költöztek a polcokra. Ők a HELLO!, a saját márkánk, országszerte a CBA, Príma és Privát boltokban. Minden karakter egy valódi étel, rajzolt kezekkel és lábakkal és minden karakternek van egy saját mondata.\n\nAz első hármat már keresheted: búzafinomliszt, búzarétesliszt, étkezési búzadara. Ha meglátod őket, integess vissza!\n\nÖrülök, hogy láttalak!",
+    "caption": "Helló, ismerős! 👋\n\nEddig csak köszöntünk, most bemutatkozunk: mi vagyunk a HELLO! Valódi étel, rajzolt kéz és láb, napszemüveg. Ha meglátsz minket a CBA, a Príma vagy a Privát boltokban, integess vissza!\n\nÖrülünk, hogy megismertél. 😎",
     "hashtags": "#HELLO #helloismerős #Príma",
     "storyboard": [
       {
         "t": "0–2 mp",
-        "s": "Üres konyhapult újévi szerpentinnel. Felirat: „Új év.”"
+        "s": "Üres konyhapult újévi szerpentinnel. Felirat: „Helló!”"
       },
       {
         "t": "2–5 mp",
@@ -337,7 +467,7 @@
       },
       {
         "t": "5–9 mp",
-        "s": "Bebillegnek a tálak: liszt, rétesliszt, búzadara muki. Felirat: „Az első három.”"
+        "s": "Bebillegnek a tálak: liszt, rétesliszt, búzadara figura. "
       },
       {
         "t": "9–12 mp",
@@ -350,7 +480,7 @@
     ],
     "videoPrompt": "15-second vertical commercial, photoreal kitchen counter on New Year's morning with paper streamers and gold confetti. One by one, HELLO! food mascots hop into frame (a strawberry, a chocolate chip cookie, a corn kernel, then three wooden bowls of flour and semolina), each with flat black sunglasses and thin black doodle arms, waving at camera. Snappy cuts on the beat, gentle handheld push-in, warm morning light, final wide shot of all six waving together, empty top third for titles. No people, no text, no logos generated.",
     "carousel": [],
-    "check": "",
+    "check": "A storyboardban a tál-figurák (liszt, rétesliszt, búzadara) feltűnnek, de a terméknevek még nem hangzanak el: a termékek a következő hetekben egyenként jönnek.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J1K-P.jpg",
     "thumb": "img/thumbs/J1K-P.jpg",
     "imageNote": "OpenArt, Nano Banana Pro (2. kör: közelebbi kép)",
@@ -364,41 +494,10 @@
     "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
   },
   {
-    "id": "HL1",
-    "date": "2027-01-05",
-    "day": "kedd",
-    "month": 1,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Január 1-jétől gyűlnek a pontok",
-    "headline": "Január 1-jétől gyűlnek a pontok.",
-    "sub": "Csatlakozz: hellopont.hu",
-    "caption": "Elindult a HELLO! Hűségprogram! 🎉\n\nTöltsd le a HELLO! appot, vagy regisztrálj a hellopont.hu-n, és vásárlás közben gyűjtsd a pontokat a programban részt vevő boltokban.\n\nRészletek és a résztvevő boltok listája: hellopont.hu",
-    "hashtags": "#HELLO #hellopont #hűségprogram #CBA #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "A szórólap szerint a program január 1-jén indul. A februári F1K („Indul a HELLO! Hűségprogram”) címét ehhez igazítani kell. A program a hellopont.hu-n listázott boltokban működik: ha a Privát boltok is benne vannak, a képre is felírhatjuk.",
-    "image": "img/posts/HL1.jpg",
-    "thumb": "img/thumbs/HL1.jpg",
-    "imageNote": "Grafika a szórólap stílusában, meglévő muki-kivágásokkal",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Kép kész, szöveg jóváhagyásra",
-    "extra": true
-  },
-  {
     "id": "J1C",
-    "date": "2027-01-07",
+    "date": "2027-02-11",
     "day": "csütörtök",
-    "month": 1,
+    "month": 2,
     "chain": "CBA",
     "format": "statik",
     "platforms": [
@@ -406,35 +505,35 @@
       "Instagram"
     ],
     "size": "1080×1350 (4:5)",
-    "pillar": "Helló, ismerős",
+    "pillar": "Bemutatkozás",
     "product": "–",
-    "title": "Mi az a saját márka? (edukáció 1.)",
+    "title": "Mi az a saját márka? (edukáció)",
     "headline": "Mi az a saját márka?",
-    "sub": "Röviden: a boltod saját termékcsaládja.",
-    "caption": "Mi az a saját márka? A bolt saját termékcsaládja, amire a bolt a saját nevét teszi. A HELLO! a CBA saját márkája, a mukik pedig a csomagon laknak.\n\nKi gyártja? Fordítsd meg a zacskót: a hátoldalon ott a gyártó neve és címe.\n\nHa valami nem világos, kérdezz kommentben, válaszolunk!",
+    "sub": "Röviden: a bolt saját termékcsaládja.",
+    "caption": "Mi az a saját márka? 🤔\n\nRöviden: a bolt saját termékcsaládja. A HELLO! a CBA, a Príma és a Privát boltok saját márkája, a csomagokon a napszemüveges figurákkal.\n\nKérdésed van? Írd meg kommentben, válaszolunk!",
     "hashtags": "#HELLO #sajátmárka #CBA",
     "storyboard": [],
     "videoPrompt": "",
     "carousel": [
       "1. Mi az a saját márka?",
-      "2. Ki gyártja? Nézd meg a hátoldalt!",
-      "3. Hol találod? A polcon, napszemüvegben."
+      "2. A bolt saját termékcsaládja.",
+      "3. A HELLO! a CBA, a Príma és a Privát boltoké."
     ],
-    "check": "",
     "image": "img/posts/J1C.jpg",
     "thumb": "img/thumbs/J1C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character: ONLY the yellow corn kernel exactly as in @pose (real photographic corn kernel, flat black wayfarer sunglasses, drawn smile, thin black single-stroke doodle arms and legs with small solid black ball hands, never gloves) | he stands on a wooden shelf in a small, friendly neighborhood grocery store and holds a real small magnifying glass with one doodle hand, curiously inspecting the back of a plain white paper flour bag standing next to him, the bag has no print, no text | other shelf items are plain unbranded white and kraft packages, softly blurred aisle behind, warm welcoming shop light | the character in the lower right part of the frame, the upper 40% of the frame is a calm softly blurred area left empty for text added later | no cucumber, no people, no text, no letters, no logos, no brand names anywhere | photorealistic commercial photography, punchy warm color grade, crisp textures | vertical 4:5",
+    "imageNote": "Új, letisztult kép: a kukorica figura krémszínű háttéren (OpenArt, 1 kép), felirat kódból. A korábbi nagyítós, „nézd meg a hátoldalt” kép kikerült.",
+    "imagePrompt": "Character: ONLY the yellow corn kernel exactly as in @pose (real photographic corn kernel, flat black wayfarer sunglasses with short temples, drawn smile, thin black single-stroke doodle arms and legs with small solid black ball hands, never gloves) | full body, standing relaxed and waving hello with one doodle hand | small, in the lower middle of the frame, about 30% of the frame height | background: one flat uniform warm cream colour #F6F1E9 seamless studio backdrop, soft contact shadow under the feet | large calm empty space above for text added later | no other characters, no objects, no text, no letters, no logos | crisp high-key studio photography | vertical 4:5",
     "openartRefs": [
       "pose"
     ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+    "status": "Kép kész (OpenArt), szöveg jóváhagyásra",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
   },
   {
     "id": "J1P",
-    "date": "2027-01-09",
+    "date": "2027-02-13",
     "day": "szombat",
-    "month": 1,
+    "month": 2,
     "chain": "Príma",
     "format": "statik",
     "platforms": [
@@ -442,31 +541,130 @@
       "Instagram"
     ],
     "size": "1080×1350 (4:5)",
-    "pillar": "Helló, ismerős",
-    "product": "Eper muki",
-    "title": "Muki-anatómia (edukáció 2.)",
-    "headline": "Muki-anatómia",
-    "sub": "1. lecke",
-    "caption": "Muki-anatómia, 1. lecke.\n\nValódi étel, filccel rajzolt kéz és láb, napszemüveg. A napszemüveget nem veszik le. Soha. Minden HELLO! termék csomagján ott a saját mukija, és mindegyiknek van egy mondata.\n\nMelyikkel találkoztál már a Príma polcán?",
-    "hashtags": "#HELLO #mukik #Príma",
+    "pillar": "Bemutatkozás",
+    "product": "Eper figura",
+    "title": "Ő az eper. (bemutatkozás)",
+    "headline": "Ő az eper.",
+    "sub": "",
+    "caption": "Ő az eper. 🍓\n\nValódi eper, rajzolt kéz és láb, és egy napszemüveg, amit sosem vesz le. A HELLO! figurák mind így készülnek.\n\nSzerinted ki jön utána?",
+    "hashtags": "#HELLO #Príma",
     "storyboard": [],
     "videoPrompt": "",
     "carousel": [],
-    "check": "",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J1P.jpg",
     "thumb": "img/thumbs/J1P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro; címkék utólag",
+    "imageNote": "A meglévő kép, a „Muki-anatómia” és az „1. lecke” felirat nélkül, letisztult címmel.",
     "imagePrompt": "Character: ONLY the strawberry exactly as in @pose , the version jumping with both arms up (real photographic red strawberry with green leaves, flat black wayfarer sunglasses, drawn open smile with red tongue, thin black single-stroke doodle arms and legs with small solid black ball hands and loop feet, never gloves) | FULL BODY, standing confidently in a relaxed model pose, one hand on the hip, the other arm waving | perfectly centered, occupying only the middle 40% of the frame width, with large empty space on the left and right sides for annotation labels added later | background: one flat, uniform warm cream colour #F6F1E9 seamless studio backdrop, soft contact shadow under the feet | no cucumber, no other characters, no text, no letters, no logos | crisp studio product photography, high-key soft light | vertical 4:5",
     "openartRefs": [
       "pose"
     ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
+    "status": "Kép kész, szöveg jóváhagyásra"
   },
   {
-    "id": "J2K",
-    "date": "2027-01-11",
+    "id": "B04",
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16)",
+    "pillar": "Hűségprogram",
+    "product": "HELLO! Hűségprogram",
+    "title": "HELLO! Hűségprogram (a kész videó)",
+    "headline": "HELLO! Hűségprogram",
+    "sub": "hellopont.hu",
+    "caption": "Megérkezett a HELLO! Hűségprogram. 🎉\n\nA részleteket és a résztvevő boltokat a hellopont.hu-n találod.",
+    "hashtags": "#HELLO #hellopont #hűségprogram",
+    "check": "A hűségprogramhoz már elkészült videó megy ki, nem gyártunk újat. A pontos időpontot és a szöveget a CBA-val egyeztetjük. A többi hűségposzt egyelőre parkolópályán.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "imageNote": "A CBA-val egyeztetett, kész hűségprogram-videó.",
+    "status": "Egyeztetendő",
+    "date": "2027-02-15",
     "day": "hétfő",
-    "month": 1,
+    "month": 2
+  },
+  {
+    "id": "B05",
+    "chain": "CBA",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 8 mp",
+    "pillar": "Bemutatkozás",
+    "product": "Keksz figura",
+    "title": "Ő a keksz. (bemutatkozás)",
+    "headline": "Ő a keksz.",
+    "sub": "Szelfi nélkül el sem indul.",
+    "caption": "Ő a keksz. 🍪\n\nSzelfi nélkül el sem indul, a napszemüveg pedig rajta marad a képen is.\n\nTe kit fotóznál le vele?",
+    "hashtags": "#HELLO #CBA",
+    "storyboard": [
+      {
+        "t": "0–3 mp",
+        "s": "Krémszínű háttér, a keksz figura besétál, megáll középen, előkapja a rajzolt telefont."
+      },
+      {
+        "t": "3–6 mp",
+        "s": "Szelfit lő, villanás. Felirat: „Ő a keksz.”"
+      },
+      {
+        "t": "6–8 mp",
+        "s": "Integet a kamerának, HELLO! logó kicsiben."
+      }
+    ],
+    "videoPrompt": "Image-to-video a meglévő keksz-figura kulcsképből, tiszta krémszínű háttér, egyetlen szereplő. Olcsó modell (Veo 3.1 Lite), előbb kulcskép-ellenőrzés.",
+    "imageNote": "Kulcskép a figura-referenciából januárban.",
+    "status": "Terv: szöveg kész, kulcskép januárban",
+    "date": "2027-02-18",
+    "day": "csütörtök",
+    "month": 2,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "B06",
+    "chain": "Príma",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 8 mp",
+    "pillar": "Bemutatkozás",
+    "product": "Kukorica figura",
+    "title": "Ő a kukorica. (bemutatkozás)",
+    "headline": "Ő a kukorica.",
+    "sub": "Gördeszkán érkezik.",
+    "caption": "Ő a kukorica. 🌽\n\nGördeszkán érkezik, és szombaton sem veszi le a napszemüveget.\n\nVele már találkoztál?",
+    "hashtags": "#HELLO #Príma",
+    "storyboard": [
+      {
+        "t": "0–3 mp",
+        "s": "Krémszínű háttér, a kukorica figura rajzolt gördeszkán begurul balról."
+      },
+      {
+        "t": "3–6 mp",
+        "s": "Fékez, a deszka felpattan a kezébe. Felirat: „Ő a kukorica.”"
+      },
+      {
+        "t": "6–8 mp",
+        "s": "Integet, HELLO! logó kicsiben."
+      }
+    ],
+    "videoPrompt": "Image-to-video a meglévő kukorica-figura kulcsképből, tiszta háttér. Olcsó modell, előbb kulcskép-ellenőrzés.",
+    "imageNote": "Kulcskép a figura-referenciából januárban.",
+    "status": "Terv: szöveg kész, kulcskép januárban",
+    "date": "2027-02-20",
+    "day": "szombat",
+    "month": 2,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "P01",
     "chain": "Közös",
     "format": "statik",
     "platforms": [
@@ -475,63 +673,26 @@
     ],
     "size": "1080×1350 (4:5)",
     "pillar": "Termék",
-    "product": "Mind a három",
-    "title": "Itt az első három (termékbevezetés)",
-    "headline": "Itt az első három.",
-    "sub": "Búzafinomliszt • Búzarétesliszt • Étkezési búzadara",
-    "caption": "Itt az első három HELLO! termék, mind 1 kg-os papírzacskóban:\n\n🥣 Búzafinomliszt BL-55: palacsinta, pogácsa, linzer\n🥣 Búzarétesliszt BFF-55: rétes, nokedli, galuska, házi metélt\n🥣 Étkezési búzadara BD: tejbegríz, grízgaluska, grízes tészta\n\nKeresd őket a CBA, a Príma és a Privát boltok polcán! Melyikkel kezdesz?",
-    "hashtags": "#HELLO #liszt #búzadara #rétesliszt",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J2K.jpg",
-    "thumb": "img/thumbs/J2K.jpg",
-    "imageNote": "OpenArt + valódi csoportos packshot alul",
-    "imagePrompt": "Three characters, each kept exactly as in its reference: @liszt (light wooden bowl heaped with white flour, black sunglasses, open smile, thin black doodle arms), @retes (dark round wooden bowl of strudel flour, a golden wheat ear arching above it like hair, black sunglasses, grin, doodle arms) and @dara (striped dark wooden bowl of pale yellow semolina, black sunglasses, small smile, doodle arms) | ignore any thin oval outline or speech bubble lines in the references, use only the bowl characters | add short thin black single-stroke doodle legs with small loop feet to each bowl so they stand | the three stand side by side on a light stone kitchen counter, the strudel-flour bowl in the middle, all three waving hello, a soft puff of flour dust in the air around them, a few wheat ears on the counter | modern bright Hungarian kitchen softly blurred behind, morning window light, not rustic | characters fill the lower 55% of the frame, upper 40% is calm blurred wall left empty for text added later | thin uniform black doodle lines, small solid black ball hands, never gloves, never 3D limbs | no cucumber, no people, no text, no letters, no logos, no flour bags | photorealistic commercial food photography, punchy warm color grade, crisp textures | vertical 4:5",
-    "openartRefs": [
-      "liszt",
-      "retes",
-      "dara"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "HL2",
-    "date": "2027-01-12",
-    "day": "kedd",
-    "month": 1,
-    "chain": "CBA",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "PontMaster vagy Privát kártyád van?",
-    "headline": "PontMaster vagy Privát kártyád van?",
-    "sub": "Kösd össze: hellopont.hu",
-    "caption": "Van PontMaster vagy Privát kártyád? Ne dobd el! 💳\n\nKösd össze a HELLO! fiókoddal a hellopont.hu-n vagy az ügyfélszolgálaton keresztül, és az átvihető pontjaid megjelennek a HELLO! egyenlegeden.\n\nA régi kártyád továbbra is használható, a pontok beváltásához viszont HELLO! regisztráció kell.",
-    "hashtags": "#HELLO #hellopont #PontMaster #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "Egyeztetendő: a szórólap szerint a régi tag is „új kártyával” regisztrál, a weboldal GYIK szerint meglévő tagnak nem kell új kártya. A posztban az összekötést írtuk, a jóváhagyás előtt erősítsétek meg.",
-    "image": "img/posts/HL2.jpg",
-    "thumb": "img/thumbs/HL2.jpg",
-    "imageNote": "Grafika a szórólap stílusában, meglévő muki-kivágásokkal",
-    "imagePrompt": "",
-    "openartRefs": [],
+    "product": "HELLO! Búzafinomliszt BL-55",
+    "title": "Az első: Búzafinomliszt BL-55",
+    "headline": "Az első: Búzafinomliszt.",
+    "sub": "1 kg",
+    "caption": "Az első: HELLO! Búzafinomliszt BL-55, 1 kg. 😎\n\nJó társ palacsintához, pogácsához, linzerhez. Keresd a CBA, a Príma és a Privát boltok polcán!",
+    "hashtags": "#HELLO #CBA #Príma #Privát",
+    "image": "img/posts/P01.jpg",
+    "thumb": "img/thumbs/P01.jpg",
+    "imageNote": "Az eredeti kivágott packshot (Drive, CBA_Hello_Termekek), krémszínű háttéren, egyedül. A csomagot nem generáljuk, nincs kreditköltség.",
     "status": "Kép kész, szöveg jóváhagyásra",
-    "extra": true
+    "date": "2027-02-22",
+    "day": "hétfő",
+    "month": 2,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
   },
   {
-    "id": "J2C",
-    "date": "2027-01-14",
+    "id": "J3K-C",
+    "date": "2027-02-25",
     "day": "csütörtök",
-    "month": 1,
+    "month": 2,
     "chain": "CBA",
     "format": "videó",
     "platforms": [
@@ -541,51 +702,134 @@
     ],
     "size": "1080×1920 (9:16), 15 mp",
     "pillar": "Termék",
-    "product": "HELLO! Étkezési búzadara BD",
-    "title": "Tejbegríz hétköznap este",
-    "headline": "Hétköznap este? Tejbegríz.",
-    "sub": "HELLO! Étkezési búzadara BD",
-    "caption": "Hétköznap este, kevés energia, nagy étvágy: tejbegríz.\n\nFél liter tej egy csipet sóval, amikor forr, mehet bele kb. 5 dkg (4 púpozott evőkanál) HELLO! búzadara. Kevergesd, amíg besűrűsödik, a tetejére kakaó, a közepére egy kocka vaj.\n\nTe mivel szórod meg?",
-    "hashtags": "#HELLO #tejbegríz #búzadara #CBA",
+    "product": "HELLO! Búzafinomliszt BL-55",
+    "title": "Palacsintaest",
+    "headline": "Palacsintaest.",
+    "sub": "HELLO! Búzafinomliszt BL-55",
+    "caption": "Csütörtök este a hűtő félig üres, de a hangulat félig tele: palacsintaest. 🥞\n\nLiszt, tej, tojás, egy csipet só, és már pöröghet a serpenyő. A dobásnál ne nézz senkire, csak a palacsintára!\n\nLekvár vagy kakaó?",
+    "hashtags": "#HELLO #hellopillanat #palacsinta #CBA",
     "storyboard": [
       {
         "t": "0–3 mp",
-        "s": "Lábasban felforr a tej, gőz. Felirat: „Hétköznap este.”"
+        "s": "Habverő a tálban, sima palacsintatészta."
       },
       {
-        "t": "3–7 mp",
-        "s": "Búzadara pereg a tejbe, fakanál kevergeti."
+        "t": "3–6 mp",
+        "s": "Serpenyőbe öntés, körbeforgatás."
       },
       {
-        "t": "7–10 mp",
-        "s": "Besűrűsödik, a kanál megáll benne. Hang: „Tejbegríz.”"
+        "t": "6–10 mp",
+        "s": "A dobás lassítva, a liszt figura felnéz. Hang: „Hoppá…”"
       },
       {
-        "t": "10–13 mp",
-        "s": "Tálba kerül, kakaó szóródik rá, a vaj olvad."
+        "t": "10–12 mp",
+        "s": "Landol. A liszt figura ujjong."
       },
       {
-        "t": "13–15 mp",
-        "s": "A dara muki magasba emeli a kanalat. Packshot + „Tejbegríztől a grízgaluskáig.”"
+        "t": "12–15 mp",
+        "s": "Lekváros palacsintatorony + „Palacsintaest.” + logó."
       }
     ],
-    "videoPrompt": "15-second vertical recipe clip, cozy modern kitchen on a winter weekday evening. Milk comes to a gentle boil in a cream saucepan, semolina rains in, a wooden spoon stirs until thick, then the pudding is spooned into a white bowl, dusted with cocoa and topped with a melting butter cube. Final shot: a wooden bowl of semolina with black sunglasses and thin doodle arms raises a teaspoon like a trophy. Warm lamp light, steam, macro food shots, smooth cuts. No people's faces, no text, no logos.",
+    "videoPrompt": "15-second vertical clip, evening in a modern kitchen with warm under-cabinet light. Whisking crepe batter, pouring into a hot pan, then a slow-motion flip: the golden crepe spins up and lands perfectly. A wooden bowl of flour with black sunglasses and doodle arms cheers on the counter. Ends on a stack of rolled crepes with apricot jam. Playful timing, punchy color. No faces, no text, no logos.",
     "carousel": [],
-    "check": "",
-    "image": "img/posts/J2C.jpg",
-    "thumb": "img/thumbs/J2C.jpg",
+    "check": "Letisztult vizuál: egy serpenyő, egy palacsinta, sok levegő. A csomag csak a végén, egyedül látszik.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/J3K-C.jpg",
+    "thumb": "img/thumbs/J3K-C.jpg",
     "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character exactly as in @dara : a striped dark wooden bowl of pale yellow semolina with black sunglasses, small drawn smile and thin black single-stroke doodle arms with small solid black ball hands, ignore the oval outline lines in the reference | add short doodle legs, the character sits on the kitchen table next to a white bowl of hot Hungarian tejbegríz (semolina milk pudding) topped with cocoa powder and a melting cube of butter, steam rising, the character holds a real silver teaspoon up like a trophy | weekday winter evening, warm pendant lamp light, dark window behind with city lights bokeh, modern home kitchen, not rustic | subject in the lower half, the upper 35% is calm dark blurred background left empty for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade | vertical 9:16",
+    "imagePrompt": "Character exactly as in @liszt : a light wooden bowl heaped with white flour, black sunglasses, open drawn smile, thin black single-stroke doodle arms with small solid black ball hands, ignore the outline lines in the reference | add short doodle legs, the character stands on a light stone counter next to an induction hob | a thin golden Hungarian palacsinta (crepe) flipping mid-air above a black pan, caught at the top of its arc, the character looks up and cheers with both doodle arms raised, small doodle motion lines around the flying crepe | an open jar of apricot jam and a stack of rolled crepes on a plate nearby | evening, warm under-cabinet kitchen light, modern kitchen, not rustic | upper 30% left calm for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade, slight motion blur only on the crepe | vertical 9:16",
     "openartRefs": [
-      "dara"
+      "liszt"
     ],
     "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
   },
   {
-    "id": "J2P",
-    "date": "2027-01-16",
+    "id": "J3P",
+    "date": "2027-02-27",
     "day": "szombat",
-    "month": 1,
+    "month": 2,
+    "chain": "Príma",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Termék",
+    "product": "HELLO! Búzafinomliszt BL-55",
+    "title": "Sajtos pogácsa szombatra",
+    "headline": "Vendég jön? Pogácsa megy.",
+    "sub": "HELLO! Búzafinomliszt BL-55",
+    "caption": "Szombat, vendégjárás: jó ok egy tepsi sajtos pogácsára. 🧀\n\nHajtogasd legalább háromszor, és ne spórold a sajtot a tetejéről!\n\nNálatok ki veszi ki az elsőt a sütőből?",
+    "hashtags": "#HELLO #pogácsa #Príma",
+    "storyboard": [],
+    "videoPrompt": "",
+    "carousel": [],
+    "check": "A képet letisztultabban újrakomponáljuk: egy tál pogácsa, sok levegő, kis felirat, piros szövegdoboz nélkül.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/J3P.jpg",
+    "thumb": "img/thumbs/J3P.jpg",
+    "imageNote": "Jóváhagyott HELLO! lifestyle kép (Drive), nincs kreditköltség",
+    "imagePrompt": "",
+    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
+  },
+  {
+    "id": "P04",
+    "chain": "Közös",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Termék",
+    "product": "HELLO! Búzarétesliszt BFF-55",
+    "title": "A második: Búzarétesliszt BFF-55",
+    "headline": "A második: Búzarétesliszt.",
+    "sub": "1 kg",
+    "caption": "A második: HELLO! Búzarétesliszt BFF-55, 1 kg. 😎\n\nJó társ réteshez, nokedlihez, házi metélthez. Keresd a CBA, a Príma és a Privát boltok polcán!",
+    "hashtags": "#HELLO #CBA #Príma #Privát",
+    "image": "img/posts/P04.jpg",
+    "thumb": "img/thumbs/P04.jpg",
+    "imageNote": "Az eredeti kivágott packshot (Drive, CBA_Hello_Termekek), krémszínű háttéren, egyedül. A csomagot nem generáljuk, nincs kreditköltség.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "date": "2027-03-01",
+    "day": "hétfő",
+    "month": 3,
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "J3C",
+    "date": "2027-03-04",
+    "day": "csütörtök",
+    "month": 3,
+    "chain": "CBA",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Termék",
+    "product": "HELLO! Búzarétesliszt BFF-55",
+    "title": "Paprikás csirke nokedlivel",
+    "headline": "Paprikás csirke? Nokedlivel.",
+    "sub": "HELLO! Búzarétesliszt BFF-55",
+    "caption": "Csütörtöki paprikás csirke, mellé nokedli.\n\nA rétesliszt nemcsak réteshez jó: a szaggatott nokedli, a galuska és a házi metélt is ebből lesz. Tojás, víz, só, rétesliszt, és mehet a szaggató a lobogó víz fölé.\n\nSzaggató vagy kanál: nálatok mivel készül?",
+    "hashtags": "#HELLO #nokedli #paprikáscsirke #CBA",
+    "storyboard": [],
+    "videoPrompt": "",
+    "carousel": [],
+    "check": "Ez volt a „túlzsúfolt” példa. Újragyártjuk letisztultan: egy tányér, felülről vagy szemből, semleges háttér, a csomag nincs a képen, a felirat kicsi és nincs piros doboz.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/J3C.jpg",
+    "thumb": "img/thumbs/J3C.jpg",
+    "imageNote": "Újragyártandó, letisztult kép (OpenArt, 1 kép januárban).",
+    "imagePrompt": "",
+    "status": "Szöveg jóváhagyásra, kép újragyártás alatt"
+  },
+  {
+    "id": "J2P",
+    "date": "2027-03-06",
+    "day": "szombat",
+    "month": 3,
     "chain": "Príma",
     "format": "videó",
     "platforms": [
@@ -616,7 +860,7 @@
       },
       {
         "t": "10–12 mp",
-        "s": "A rétes muki az asztal sarkán ujjong."
+        "s": "A rétesliszt figura az asztal sarkán ujjong."
       },
       {
         "t": "12–15 mp",
@@ -625,7 +869,7 @@
     ],
     "videoPrompt": "15-second vertical clip: homemade Hungarian strudel. Close-ups of kneading, then a big paper-thin dough stretched over a red-and-white checked tablecloth by adult hands (no faces) until the pattern shows through. A wooden bowl of strudel flour with black sunglasses and a wheat-ear 'hair' cheers from the table corner. Ends on a sugared baked strudel. Bright weekend daylight, crisp textures, gentle slider moves. No text, no logos.",
     "carousel": [],
-    "check": "",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J2P.jpg",
     "thumb": "img/thumbs/J2P.jpg",
     "imageNote": "OpenArt, Nano Banana Pro",
@@ -636,318 +880,90 @@
     "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
   },
   {
-    "id": "J3K-C",
-    "date": "2027-01-18",
-    "day": "hétfő",
-    "month": 1,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "HELLO! Palacsintaest (CBA-verzió)",
-    "headline": "HELLO! Palacsintaest.",
-    "sub": "Hétfő estére is jár valami jó.",
-    "caption": "Hétfő este a hűtő félig üres, de a hangulat félig tele: palacsintaest.\n\nLiszt, tej, tojás, egy csipet só, és már pöröghet a serpenyő. A dobásnál ne nézz senkire, csak a palacsintára!\n\nLekvár vagy kakaó?",
-    "hashtags": "#HELLO #hellopillanat #palacsinta #CBA",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Habverő a tálban, sima palacsintatészta."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Serpenyőbe öntés, körbeforgatás."
-      },
-      {
-        "t": "6–10 mp",
-        "s": "A dobás lassítva, a liszt muki felnéz. Hang: „Hoppá…”"
-      },
-      {
-        "t": "10–12 mp",
-        "s": "Landol. A liszt muki ujjong."
-      },
-      {
-        "t": "12–15 mp",
-        "s": "Lekváros palacsintatorony + „HELLO! Palacsintaest.” + logó."
-      }
-    ],
-    "videoPrompt": "15-second vertical clip, evening in a modern kitchen with warm under-cabinet light. Whisking crepe batter, pouring into a hot pan, then a slow-motion flip: the golden crepe spins up and lands perfectly. A wooden bowl of flour with black sunglasses and doodle arms cheers on the counter. Ends on a stack of rolled crepes with apricot jam. Playful timing, punchy color. No faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J3K-C.jpg",
-    "thumb": "img/thumbs/J3K-C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character exactly as in @liszt : a light wooden bowl heaped with white flour, black sunglasses, open drawn smile, thin black single-stroke doodle arms with small solid black ball hands, ignore the outline lines in the reference | add short doodle legs, the character stands on a light stone counter next to an induction hob | a thin golden Hungarian palacsinta (crepe) flipping mid-air above a black pan, caught at the top of its arc, the character looks up and cheers with both doodle arms raised, small doodle motion lines around the flying crepe | an open jar of apricot jam and a stack of rolled crepes on a plate nearby | evening, warm under-cabinet kitchen light, modern kitchen, not rustic | upper 30% left calm for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade, slight motion blur only on the crepe | vertical 9:16",
-    "openartRefs": [
-      "liszt"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "J3K-P",
-    "date": "2027-01-18",
-    "day": "hétfő",
-    "month": 1,
-    "chain": "Príma",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "HELLO! Palacsintaest (Príma-verzió)",
-    "headline": "HELLO! Palacsintaest.",
-    "sub": "Hétfő estére is jár valami jó.",
-    "caption": "Hétfő este a hűtő félig üres, de a hangulat félig tele: palacsintaest.\n\nLiszt, tej, tojás, egy csipet só, és már pöröghet a serpenyő. A dobásnál ne nézz senkire, csak a palacsintára!\n\nLekvár vagy kakaó?",
-    "hashtags": "#HELLO #hellopillanat #palacsinta #Príma",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Habverő a tálban, sima palacsintatészta."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Serpenyőbe öntés, körbeforgatás."
-      },
-      {
-        "t": "6–10 mp",
-        "s": "A dobás lassítva, a liszt muki felnéz. Hang: „Hoppá…”"
-      },
-      {
-        "t": "10–12 mp",
-        "s": "Landol. A liszt muki ujjong."
-      },
-      {
-        "t": "12–15 mp",
-        "s": "Lekváros palacsintatorony + „HELLO! Palacsintaest.” + logó."
-      }
-    ],
-    "videoPrompt": "15-second vertical clip, evening in a modern kitchen with warm under-cabinet light. Whisking crepe batter, pouring into a hot pan, then a slow-motion flip: the golden crepe spins up and lands perfectly. A wooden bowl of flour with black sunglasses and doodle arms cheers on the counter. Ends on a stack of rolled crepes with apricot jam. Playful timing, punchy color. No faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J3K-P.jpg",
-    "thumb": "img/thumbs/J3K-P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character exactly as in @liszt : a light wooden bowl heaped with white flour, black sunglasses, open drawn smile, thin black single-stroke doodle arms with small solid black ball hands, ignore the outline lines in the reference | add short doodle legs, the character stands on a light stone counter next to an induction hob | a thin golden Hungarian palacsinta (crepe) flipping mid-air above a black pan, caught at the top of its arc, the character looks up and cheers with both doodle arms raised, small doodle motion lines around the flying crepe | an open jar of apricot jam and a stack of rolled crepes on a plate nearby | evening, warm under-cabinet kitchen light, modern kitchen, not rustic | upper 30% left calm for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade, slight motion blur only on the crepe | vertical 9:16",
-    "openartRefs": [
-      "liszt"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "HL3",
-    "date": "2027-01-19",
-    "day": "kedd",
-    "month": 1,
-    "chain": "Príma",
+    "id": "P07",
+    "chain": "Közös",
     "format": "statik",
     "platforms": [
       "Facebook",
       "Instagram"
     ],
     "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "3 lépés, és gyűlnek a pontok",
-    "headline": "3 lépés, és gyűlnek a pontok.",
-    "sub": "hellopont.hu",
-    "caption": "Így csatlakozhatsz a HELLO! Hűségprogramhoz:\n\n1. Töltsd le a HELLO! appot, lépj be a hellopont.hu-n, vagy hívd az ügyfélszolgálatot.\n2. Regisztrálj az új kártyáddal! HELLO! kártyát a pénztárnál is kérhetsz.\n3. Gyűjtsd a pontokat, és váltsd be a kedvezményeket!\n\nA Príma boltjaiban is gyűlnek. 😎",
-    "hashtags": "#HELLO #hellopont #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "A lépések szó szerint a szórólapról. A februári F3P ugyanezt mondja el, egyiket elhagyhatjuk vagy F3P-t emlékeztetővé alakíthatjuk.",
-    "image": "img/posts/HL3.jpg",
-    "thumb": "img/thumbs/HL3.jpg",
-    "imageNote": "Grafika a szórólap stílusában, meglévő muki-kivágásokkal",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Kép kész, szöveg jóváhagyásra",
-    "extra": true
-  },
-  {
-    "id": "U1",
-    "date": "2027-01-20",
-    "day": "szerda",
-    "month": 1,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "Facebook Reels",
-      "TikTok"
-    ],
-    "size": "1080×1920 (9:16)",
     "pillar": "Termék",
     "product": "HELLO! Étkezési búzadara BD",
-    "title": "Tejbegríz 30 másodperc alatt (AI UGC)",
-    "headline": "Tejbegríz, 30 mp.",
-    "sub": "Fej nélküli receptvideó",
-    "caption": "Gyorsabb, mint ahogy kihűl a tea. ☕\n\nTej, HELLO! búzadara, egy csipet só, kevergetés, és kész a gyerekkori kedvenc. Kakaóval vagy fahéjjal? Írd meg! 👇\n\nA recept a linken: HELLO! termékoldal",
-    "hashtags": "#HELLO #tejbegríz #CBA #gyorsvacsora",
+    "title": "A harmadik: Étkezési búzadara BD",
+    "headline": "A harmadik: Étkezési.",
+    "sub": "1 kg",
+    "caption": "A harmadik: HELLO! Étkezési búzadara BD, 1 kg. 😎\n\nJó társ tejbegrízhez, grízgaluskához, grízes tésztához. Keresd a CBA, a Príma és a Privát boltok polcán!",
+    "hashtags": "#HELLO #CBA #Príma #Privát",
+    "image": "img/posts/P07.jpg",
+    "thumb": "img/thumbs/P07.jpg",
+    "imageNote": "Az eredeti kivágott packshot (Drive, CBA_Hello_Termekek), krémszínű háttéren, egyedül. A csomagot nem generáljuk, nincs kreditköltség.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "date": "2027-03-08",
+    "day": "hétfő",
+    "month": 3,
+    "check": "Nőnap ugyanerre a napra esik: javasoljuk storyban köszönteni, a feed-poszt a termékbemutató marad.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "J2C",
+    "date": "2027-03-11",
+    "day": "csütörtök",
+    "month": 3,
+    "chain": "CBA",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "TikTok",
+      "Facebook Reels"
+    ],
+    "size": "1080×1920 (9:16), 15 mp",
+    "pillar": "Termék",
+    "product": "HELLO! Étkezési búzadara BD",
+    "title": "Tejbegríz csütörtök este",
+    "headline": "Csütörtök este? Tejbegríz.",
+    "sub": "HELLO! Étkezési búzadara BD",
+    "caption": "Csütörtök este, kevés energia, nagy étvágy: tejbegríz. 🥣\n\nFél liter tej egy csipet sóval, amikor forr, mehet bele kb. 5 dkg (4 púpozott evőkanál) HELLO! búzadara. Kevergesd, amíg besűrűsödik, a tetejére kakaó, a közepére egy kocka vaj.\n\nTe mivel szórod meg?",
+    "hashtags": "#HELLO #tejbegríz #búzadara #CBA",
     "storyboard": [
       {
         "t": "0–3 mp",
-        "s": "Felülnézet: tej ömlik a lábasba. VO: „Este fél tíz, és valami melegre vágysz?”"
+        "s": "Lábasban felforr a tej, gőz. Felirat: „Csütörtök este.”"
       },
       {
-        "t": "3–12 mp",
-        "s": "Kéz beleszórja a HELLO! búzadarát, habverő kavar."
+        "t": "3–7 mp",
+        "s": "Búzadara pereg a tejbe, fakanál kevergeti."
       },
       {
-        "t": "12–22 mp",
-        "s": "Tányérba kanalazás, kakaó a tetejére."
+        "t": "7–10 mp",
+        "s": "Besűrűsödik, a kanál megáll benne. Hang: „Tejbegríz.”"
       },
       {
-        "t": "22–28 mp",
-        "s": "Kanál belemerül, a csomag 1 mp-re beúszik. Felirat: „Recept a linken.”"
+        "t": "10–13 mp",
+        "s": "Tálba kerül, kakaó szóródik rá, a vaj olvad."
+      },
+      {
+        "t": "13–15 mp",
+        "s": "A búzadara figura magasba emeli a kanalat. Packshot + „Tejbegríztől a grízgaluskáig.”"
       }
     ],
-    "videoPrompt": "AI UGC, fej nélkül: felülnézet/POV kéz, természetes konyhai fény, magyar narráció (ElevenLabs), felirat végig.",
+    "videoPrompt": "15-second vertical recipe clip, cozy modern kitchen on a winter weekday evening. Milk comes to a gentle boil in a cream saucepan, semolina rains in, a wooden spoon stirs until thick, then the pudding is spooned into a white bowl, dusted with cocoa and topped with a melting butter cube. Final shot: a wooden bowl of semolina with black sunglasses and thin doodle arms raises a teaspoon like a trophy. Warm lamp light, steam, macro food shots, smooth cuts. No people's faces, no text, no logos.",
     "carousel": [],
-    "check": "Extra javaslat a havi kereten felül. Jóváhagyás után gyártjuk és ütemezzük.",
-    "image": "",
-    "thumb": "",
-    "imageNote": "AI UGC, fej nélkül (Seedance vagy Kling + ElevenLabs VO)",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Javaslat (extra), szöveg jóváhagyásra",
-    "extra": true
-  },
-  {
-    "id": "J3C",
-    "date": "2027-01-21",
-    "day": "csütörtök",
-    "month": 1,
-    "chain": "CBA",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "image": "img/posts/J2C.jpg",
+    "thumb": "img/thumbs/J2C.jpg",
+    "imageNote": "OpenArt, Nano Banana Pro",
+    "imagePrompt": "Character exactly as in @dara : a striped dark wooden bowl of pale yellow semolina with black sunglasses, small drawn smile and thin black single-stroke doodle arms with small solid black ball hands, ignore the oval outline lines in the reference | add short doodle legs, the character sits on the kitchen table next to a white bowl of hot Hungarian tejbegríz (semolina milk pudding) topped with cocoa powder and a melting cube of butter, steam rising, the character holds a real silver teaspoon up like a trophy | weekday winter evening, warm pendant lamp light, dark window behind with city lights bokeh, modern home kitchen, not rustic | subject in the lower half, the upper 35% is calm dark blurred background left empty for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade | vertical 9:16",
+    "openartRefs": [
+      "dara"
     ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Termék",
-    "product": "HELLO! Búzarétesliszt BFF-55",
-    "title": "Paprikás csirke nokedlivel",
-    "headline": "Paprikás csirke? A nokedli is innen van.",
-    "sub": "HELLO! Búzarétesliszt BFF-55",
-    "caption": "Csütörtöki paprikás csirke, mellé nokedli.\n\nA rétesliszt nemcsak réteshez jó: a szaggatott nokedli, a galuska és a házi metélt is ebből lesz. Tojás, víz, só, rétesliszt, és mehet a szaggató a lobogó víz fölé.\n\nSzaggató vagy kanál: nálatok mivel készül?",
-    "hashtags": "#HELLO #nokedli #paprikáscsirke #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J3C.jpg",
-    "thumb": "img/thumbs/J3C.jpg",
-    "imageNote": "Jóváhagyott HELLO! lifestyle kép (Drive), nincs kreditköltség",
-    "imagePrompt": "",
-    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "J3P",
-    "date": "2027-01-23",
-    "day": "szombat",
-    "month": 1,
-    "chain": "Príma",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Termék",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Sajtos pogácsa szombatra",
-    "headline": "Vendég jön? Pogácsa megy.",
-    "sub": "HELLO! Búzafinomliszt BL-55",
-    "caption": "Tegnap volt a magyar kultúra napja, ma szombat van: jó ok egy tepsi sajtos pogácsára.\n\nHajtogasd legalább háromszor, és ne spórold a sajtot a tetejéről!\n\nNálatok ki veszi ki az elsőt a sütőből?",
-    "hashtags": "#HELLO #pogácsa #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J3P.jpg",
-    "thumb": "img/thumbs/J3P.jpg",
-    "imageNote": "Jóváhagyott HELLO! lifestyle kép (Drive), nincs kreditköltség",
-    "imagePrompt": "",
-    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "J4K",
-    "date": "2027-01-25",
-    "day": "hétfő",
-    "month": 1,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Helló, ismerős",
-    "product": "Mind a három",
-    "title": "Liszt-ABC (edukáció 3.)",
-    "headline": "Liszt-ABC",
-    "sub": "Az 55 a liszt hamutartalmára utal. Kisebb szám, fehérebb liszt.",
-    "caption": "Liszt-ABC, mert a betűk a zacskón nem véletlenek.\n\nBL-55: búzafinomliszt, a sima, finom szemű.\nBFF-55: búzarétesliszt, kicsit szemcsésebb, ezért a tészta jól nyújtható.\nBD: étkezési búzadara, a búza durvábbra őrölt része.\n\nA szám a liszt hamutartalmára utal: kisebb szám, fehérebb liszt.\n\nMentsd el, és legközelebb nem a polc előtt kell kitalálni!",
-    "hashtags": "#HELLO #lisztABC #konyhatipp",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J4K.jpg",
-    "thumb": "img/thumbs/J4K.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro; feliratok utólag",
-    "imagePrompt": "Top-down flat lay food photography | three identical small round white ceramic bowls in one straight horizontal row across the middle of the frame, evenly spaced, on a warm cream #F6F1E9 matte surface | left bowl: very fine soft pure white wheat flour, smooth powdery surface | middle bowl: white strudel flour, slightly granular, a touch coarser texture visible | right bowl: pale golden-yellow wheat semolina, clearly coarse grains | a small spoonful of each spilled neatly in front of its bowl so the texture difference is visible | two golden wheat ears lying diagonally in a corner | generous empty space above and below the row for labels added later | no text, no letters, no logos, no packaging, no people | soft even daylight, crisp macro textures, clean commercial look | vertical 4:5",
-    "openartRefs": [],
     "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "HL4",
-    "date": "2027-01-26",
-    "day": "kedd",
-    "month": 1,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Kérdésed van a pontokról?",
-    "headline": "Kérdésed van a pontokról?",
-    "sub": "hellopont.hu · +36 1 99 88 040",
-    "caption": "Elakadtál a regisztrációval, vagy nem látod a pontjaidat? Segítünk! 🙌\n\n🌐 hellopont.hu (itt a résztvevő boltok listája is)\n📞 +36 1 99 88 040\n✉️ ugyfelszolgalat@hellopont.hu\n\nA programhoz csatlakozni önkéntes. Szervező: CBA Kft.",
-    "hashtags": "#HELLO #hellopont #CBA #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/HL4.jpg",
-    "thumb": "img/thumbs/HL4.jpg",
-    "imageNote": "Grafika a szórólap stílusában, meglévő muki-kivágásokkal",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Kép kész, szöveg jóváhagyásra",
-    "extra": true
   },
   {
     "id": "J4C",
-    "date": "2027-01-28",
-    "day": "csütörtök",
-    "month": 1,
-    "chain": "CBA",
+    "date": "2027-03-13",
+    "day": "szombat",
+    "month": 3,
+    "chain": "Príma",
     "format": "videó",
     "platforms": [
       "Instagram Reels",
@@ -957,11 +973,11 @@
     "size": "1080×1920 (9:16), 15 mp",
     "pillar": "Termék",
     "product": "HELLO! Étkezési búzadara BD",
-    "title": "Grízes tészta, gyors vacsora",
-    "headline": "Csütörtök? Grízes tészta.",
+    "title": "Grízes tészta, gyors szombati ebéd",
+    "headline": "Szombat? Grízes tészta.",
     "sub": "HELLO! Étkezési búzadara BD",
-    "caption": "Csütörtöki gyors vacsora: grízes tészta.\n\nA metélt kifőzve, a búzadara egy kis vajon aranybarnára pirítva, a kettő összeforgatva. Porcukor és baracklekvár a tetejére és rögtön fogyaszthatod.\n\nLekvárral vagy csak porcukorral?",
-    "hashtags": "#HELLO #grízestészta #búzadara #CBA",
+    "caption": "Szombati gyors ebéd: grízes tészta. 🍝\n\nA metélt kifőzve, a búzadara egy kis vajon aranybarnára pirítva, a kettő összeforgatva. Porcukor és baracklekvár a tetejére, és már ehetitek is.\n\nLekvárral vagy csak porcukorral?",
+    "hashtags": "#HELLO #grízestészta #Príma",
     "storyboard": [
       {
         "t": "0–3 mp",
@@ -981,870 +997,17 @@
       },
       {
         "t": "13–15 mp",
-        "s": "Packshot + „Csütörtök? Grízes tészta.”"
+        "s": "Packshot + „Szombat? Grízes tészta.”"
       }
     ],
     "videoPrompt": "12–15 second vertical recipe clip: butter melts in a pan, semolina toasts golden, cooked thin Hungarian ribbon egg noodles (metélt) are tossed in, served on a white plate with powdered sugar and apricot jam. Bright modern kitchen, overhead and 45° macro shots, quick rhythmic cuts. Use the real HELLO! packshot only in post. No text, no logos generated.",
     "carousel": [],
-    "check": "",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/J4C.jpg",
     "thumb": "img/thumbs/J4C.jpg",
     "imageNote": "Jóváhagyott lifestyle kép, a kockatészta metéltre cserélve (OpenArt), a csomag az eredeti fotóból",
     "imagePrompt": "",
     "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "J4P",
-    "date": "2027-01-30",
-    "day": "szombat",
-    "month": 1,
-    "chain": "Príma",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Termék",
-    "product": "HELLO! Étkezési búzadara BD",
-    "title": "Grízgaluska a vasárnapi levesbe",
-    "headline": "Vasárnap húsleves. Szombaton galuska.",
-    "sub": "HELLO! Étkezési búzadara BD",
-    "caption": "A vasárnapi húsleveshez a grízgaluskát már előző nap előkészítheted.\n\nEgy tojás, egy evőkanál olvasztott zsiradék, csipet só, és annyi búzadara, hogy jól formázható legyen. A formázás könnyebb, ha állt egy kicsit a hűtőben. Két kanállal formázd, lassú forrásban főzd!\n\nPuha vagy kemény galuska a nyerő nálatok?",
-    "hashtags": "#HELLO #grízgaluska #húsleves #Príma",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Tojás, zsiradék, só egy tálban."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Búzadara bele, kikeverés, hűtőbe."
-      },
-      {
-        "t": "6–10 mp",
-        "s": "Két kanállal formázott galuskák a gyöngyöző levesbe."
-      },
-      {
-        "t": "10–13 mp",
-        "s": "Felpuffadnak, merőkanál, mély tányér."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "Packshot + „Vasárnap húsleves. Szombaton galuska.”"
-      }
-    ],
-    "videoPrompt": "15-second vertical recipe clip: mixing egg, fat and semolina, shaping dumplings with two spoons, dropping them into a gently simmering clear chicken soup with carrots, dumplings puffing up, ladled into a white soup plate. Soft daylight, linen tablecloth, calm pace. No faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/J4P.jpg",
-    "thumb": "img/thumbs/J4P.jpg",
-    "imageNote": "Jóváhagyott lifestyle kép, 9:16-ra vágva kulcsképnek",
-    "imagePrompt": "",
-    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F1K",
-    "date": "2027-02-01",
-    "day": "hétfő",
-    "month": 2,
-    "chain": "Közös",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Indul a HELLO! Hűségprogram",
-    "headline": "Gyűlnek a pontok.",
-    "sub": "HELLO! Hűségprogram • hellopont.hu",
-    "caption": "Megérkezett a HELLO! Hűségprogram.\n\nVásárlás közben gyűlnek a pontok, a részleteket a hellopont.hu-n találod. Pontmaster- vagy Privát-kártyád van? Új kártya nem kell, a pontjaidat át is hozhatod.\n\nA kukorica már a második befőttesüveget tölti. Te hányadiknál tartasz?",
-    "hashtags": "#HELLO #hellopont #hűségprogram",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "A kukorica egy P érmét görget a konyhaasztalon."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Csilingelve pottyan a befőttesüvegbe."
-      },
-      {
-        "t": "6–10 mp",
-        "s": "Az eper és a keksz pacsizik, érmék repülnek. Felirat: „Gyűlnek a pontok.”"
-      },
-      {
-        "t": "10–13 mp",
-        "s": "Telefon kijelzője (utómunkában): hellopont.hu."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "HELLO! logó + „HELLO! Hűségprogram”."
-      }
-    ],
-    "videoPrompt": "15-second vertical clip in a cozy kitchen. A yellow corn kernel mascot with black sunglasses and doodle limbs rolls a red-and-white P coin across the table and drops it into a big mason jar full of P coins with a satisfying clink. Behind him a strawberry and a cookie mascot high-five as more coins burst into the air. Warm afternoon light, bouncy rhythm, empty top third for titles. Only the letter P on the coins, no other text, no logos.",
-    "carousel": [],
-    "check": "A mechanikát (pontátvitel, beváltás) kiposztolás előtt a CBA-val egyeztetni kell.",
-    "image": "img/posts/F1K.jpg",
-    "thumb": "img/thumbs/F1K.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Characters exactly as in @mukik : the yellow corn kernel, the strawberry and the chocolate chip cookie (real photographic food, flat black wayfarer sunglasses, drawn open smiles with red tongues, thin black single-stroke doodle arms and legs with small solid black ball hands, never gloves); do NOT include the pasta character | the corn kernel, as in @mukik , pours a stream of red-and-white round P point coins from his doodle hands into a big clear glass mason jar on a kitchen table, the jar already half full of red and white P coins | the strawberry and the cookie behind him do a high five, small doodle motion lines | warm cozy kitchen, late afternoon light, modern home, not rustic | characters in the lower 60%, upper 35% calm and soft for text | the only lettering allowed is the single letter P on the coins | no cucumber, no people, no other text, no logos | photorealistic commercial photography, punchy warm color grade | vertical 9:16",
-    "openartRefs": [
-      "mukik"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F1C",
-    "date": "2027-02-04",
-    "day": "csütörtök",
-    "month": 2,
-    "chain": "CBA",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "HELLO! Farsang – szalagos fánk",
-    "headline": "HELLO! Farsang.",
-    "sub": "A szalag a lényeg.",
-    "caption": "Farsangi fánk: akkor jó, ha körbefut rajta a világos szalag.\n\nA titok a jól megkelt tészta HELLO! búzafinomlisztből, és a nem túl forró olaj: így a fánk szépen felpuffad, és a közepe is átsül.\n\nBaracklekvár vagy porcukor? Lehet mindkettő!",
-    "hashtags": "#HELLO #farsang #fánk #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F1C.jpg",
-    "thumb": "img/thumbs/F1C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character exactly as in @liszt : a light wooden bowl heaped with white flour, black sunglasses, open drawn smile, thin black single-stroke doodle arms with small solid black ball hands, ignore the outline lines in the reference | a small doodle-drawn black line party hat on top of the flour mound and a few doodle confetti squiggles around it, drawn in the same thin black line style | the character stands with short doodle legs next to a white plate piled with fluffy Hungarian farsangi fánk (carnival doughnuts) each with the characteristic pale ring around the middle, dusted with powdered sugar, a small bowl of apricot jam, colourful paper streamers on the light stone counter | modern bright kitchen, soft daylight, not rustic | subject in the lower 60%, upper 35% calm for text | no cucumber, no people, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade | vertical 4:5",
-    "openartRefs": [
-      "liszt"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F1P",
-    "date": "2027-02-06",
-    "day": "szombat",
-    "month": 2,
-    "chain": "Príma",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Farsangfarka: csöröge",
-    "headline": "Farsangfarka: csöröge!",
-    "sub": "HELLO! Búzafinomliszt BL-55",
-    "caption": "Farsangfarka hétvége, kedden húshagyó. Ilyenkor jön a csörögefánk: vékonyra nyújtott tészta, a közepén bevágás, az egyik vége átfordítva, pár másodperc forró olajban, és porcukorhó a tetejére.\n\nNálatok csöröge, herőce vagy forgácsfánk a neve?",
-    "hashtags": "#HELLO #farsang #csöröge #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F1P.jpg",
-    "thumb": "img/thumbs/F1P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character: ONLY the chocolate chip cookie exactly as in @pose (real photographic cookie, flat black wayfarer sunglasses, drawn smile, thin black single-stroke doodle arms and legs with small solid black ball hands, never gloves) | he holds a doodle-drawn black line carnival eye mask on a stick in front of his sunglasses | scene: a white platter of Hungarian csöröge (herőce, thin twisted fried pastry ribbons) on a light stone counter, an adult hand (hand only, no face) tapping a fine sieve so powdered sugar snows down onto the pastries, the cookie stands beside the platter looking up delighted | modern kitchen, soft daylight, not rustic | upper 30% calm for text | no cucumber, no faces, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade, visible falling sugar | vertical 9:16",
-    "openartRefs": [
-      "pose"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F2K",
-    "date": "2027-02-08",
-    "day": "hétfő",
-    "month": 2,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Muki-világ",
-    "product": "Mukik",
-    "title": "Mukik jelmezben",
-    "headline": "Ki minek öltözik?",
-    "sub": "Holnap húshagyó kedd.",
-    "caption": "Holnap húshagyó kedd, a mukik már beöltöztek. Az eper királynő, a keksz cowboy, a kukorica szuperhős, a liszt varázsló. A napszemüveget persze senki nem vette le.\n\nTe minek öltöznél, ha muki lennél? Írd meg kommentben!",
-    "hashtags": "#HELLO #farsang #mukik",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F2K.jpg",
-    "thumb": "img/thumbs/F2K.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Characters: the strawberry, the chocolate chip cookie and the corn kernel exactly as in @pose , plus the flour bowl character exactly as in @liszt (ignore outline lines in that reference) | each wears a carnival costume drawn ONLY as thin black doodle line drawings in the same style as their limbs, never real costumes: the strawberry wears a doodle crown, the cookie a doodle cowboy hat with a doodle lasso, the corn kernel a doodle cape with motion lines, the flour bowl a pointed doodle wizard hat with stars | all sunglasses stay on | the four stand in a playful row, posing, on a warm cream #F6F1E9 seamless backdrop with real colourful paper confetti and curly streamers on the floor and in the air | characters in the lower 60%, upper 35% clean cream background left empty for text | thin uniform black doodle lines, small solid black ball hands, never gloves, never 3D limbs | no cucumber, no people, no text, no letters, no logos | crisp studio photography, punchy cheerful color | vertical 4:5",
-    "openartRefs": [
-      "pose",
-      "liszt"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "U2",
-    "date": "2027-02-09",
-    "day": "kedd",
-    "month": 2,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Mutasd a farsangi fánkod! (UGC-felhívás)",
-    "headline": "Mutasd a farsangi fánkod!",
-    "sub": "HELLO! pontokat sorsolunk",
-    "caption": "Szalagos, lekváros, kicsit lapos, de a tiéd? 🍩\n\nTöltsd fel a farsangi fánkodról készült fotót kommentben február 21-ig! A legjobbakat megosztjuk, és HELLO! pontokat sorsolunk a beküldők között.\n\nA játékszabályzat: hellopont.hu",
-    "hashtags": "#HELLO #farsang #fánk #CBA #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "Extra javaslat a havi kereten felül. Jóváhagyás után gyártjuk és ütemezzük.",
-    "image": "",
-    "thumb": "",
-    "imageNote": "Valódi UGC-felhívás, statik grafika",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Javaslat (extra), szöveg jóváhagyásra",
-    "extra": true
-  },
-  {
-    "id": "F2C",
-    "date": "2027-02-11",
-    "day": "csütörtök",
-    "month": 2,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Termék",
-    "product": "HELLO! Étkezési búzadara BD",
-    "title": "Böjt eleje, tejbegríz",
-    "headline": "Böjt eleje, tejbegríz-idő.",
-    "sub": "HELLO! Étkezési búzadara BD",
-    "caption": "Szerdán elkezdődött a nagyböjt, sokan ilyenkor könnyebb, hús nélküli vacsorákra váltanak.\n\nA tejbegríz pont ilyen: tej, búzadara, egy kis cukor, a tetejére fahéj vagy kakaó.\n\nMelyik a tiéd?",
-    "hashtags": "#HELLO #tejbegríz #CBA",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Naptár: hamvazószerda bekarikázva (utómunka)."
-      },
-      {
-        "t": "3–7 mp",
-        "s": "Tej forr, búzadara pereg bele."
-      },
-      {
-        "t": "7–11 mp",
-        "s": "Tálba kerül, fahéj és kakaó két külön kanálon."
-      },
-      {
-        "t": "11–15 mp",
-        "s": "Packshot + „Böjt eleje, tejbegríz-idő.”"
-      }
-    ],
-    "videoPrompt": "12–15 second vertical clip: milk simmering, semolina poured in and stirred, the thick pudding spooned into a bowl, cinnamon on one half and cocoa on the other. Calm morning light, linen and ceramics. Real HELLO! packshot only in post. No faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F2C.jpg",
-    "thumb": "img/thumbs/F2C.jpg",
-    "imageNote": "Jóváhagyott lifestyle kép, 9:16-os kulcsképben",
-    "imagePrompt": "",
-    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F2P",
-    "date": "2027-02-13",
-    "day": "szombat",
-    "month": 2,
-    "chain": "Príma",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Étkezési búzadara BD",
-    "title": "Valentin-nap: szív alakú ravioli",
-    "headline": "Holnap Valentin-nap. Gyúrjunk!",
-    "sub": "Friss tészta búzadarával",
-    "caption": "Holnap Valentin-nap, ma még ráérsz gyúrni.\n\nA friss tésztába búzadara is kerülhet: liszt és búzadara fele-fele, tojás, csipet só. Szív alakú szaggatóval vágd ki, ricotta és spenót a közepébe, és pár perc forró vízben.\n\nKinek főzöl holnap?",
-    "hashtags": "#HELLO #valentinnap #frisstészta #Príma",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Liszt és búzadara kupac, középen tojás."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Gyúrás, nyújtás vékonyra."
-      },
-      {
-        "t": "6–10 mp",
-        "s": "Szív alakú szaggató, töltelék, összenyomás villával."
-      },
-      {
-        "t": "10–13 mp",
-        "s": "A dara muki doodle-szívet emel a feje fölé."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "Gyertyafényes asztal, két tányér + felirat."
-      }
-    ],
-    "videoPrompt": "15-second vertical clip, warm evening kitchen. Flour and semolina well with eggs, kneading, rolling thin, cutting heart-shaped ravioli, filling with ricotta and spinach. A wooden bowl of semolina mascot with sunglasses lifts a doodle heart overhead. Ends on a candlelit table for two with sparkling water. No alcohol, no faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F2P.jpg",
-    "thumb": "img/thumbs/F2P.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character exactly as in @dara : a striped dark wooden bowl of pale yellow semolina, black sunglasses, small drawn smile, thin black single-stroke doodle arms with small solid black ball hands, ignore the oval outline in the reference | with short doodle legs, the character stands on a floured light wooden board and holds a doodle-drawn black outline heart above its head with both doodle arms | in front of it: freshly made heart-shaped homemade ravioli in two neat rows, a little semolina scattered on the board, a rolling pin | on the kitchen table behind: two glasses of sparkling water with lemon slices, a small lit candle, evening, warm intimate light, modern home, not rustic | upper 30% calm and dark for text | no alcohol, no wine, no people, no cucumber, no text, no letters, no logos, no packaging | photorealistic commercial food photography, punchy warm color grade | vertical 9:16",
-    "openartRefs": [
-      "dara"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F3K",
-    "date": "2027-02-15",
-    "day": "hétfő",
-    "month": 2,
-    "chain": "Közös",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Muki-világ",
-    "product": "Mukik",
-    "title": "Így születik egy muki",
-    "headline": "Így születik egy muki.",
-    "sub": "Egy valódi eper, egy filctoll, és kész.",
-    "caption": "Így születik egy muki: kell hozzá egy valódi étel, egy fekete filc és egy jó mondat.\n\nElőször a napszemüveg, aztán a mosoly, végül a kéz és a láb. Utána már magától integet.\n\nMelyik ételt rajzolnád le következőnek?",
-    "hashtags": "#HELLO #mukik #rajz",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Felülnézet: egy eper a papíron, kéz filccel. Felirat: „Kell egy eper.”"
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Rákerül a napszemüveg (gyorsított rajzolás)."
-      },
-      {
-        "t": "6–9 mp",
-        "s": "Mosoly, kéz, láb, stop-motion vonalakkal."
-      },
-      {
-        "t": "9–12 mp",
-        "s": "Az eper megmozdul, integet, leugrik a papírról."
-      },
-      {
-        "t": "12–15 mp",
-        "s": "A keksz és a kukorica sorban áll a filc előtt. Felirat: „Ki a következő?”"
-      }
-    ],
-    "videoPrompt": "15-second vertical stop-motion style clip, top-down on white drawing paper. An adult hand with a black marker draws sunglasses, a smile and thin doodle arms and legs onto a real strawberry; the strawberry comes alive, waves and hops off the paper while a cookie and a corn kernel wait in line. Soft daylight, playful timing. No faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F3K.jpg",
-    "thumb": "img/thumbs/F3K.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Overhead close-up, almost top-down | a real fresh strawberry lying on a sheet of white drawing paper on a light wooden desk, an adult hand (hand only, no face) holding a black felt-tip marker is drawing black wayfarer sunglasses directly onto the strawberry, one lens already filled in solid black, the other half drawn | on the paper next to the strawberry, freshly drawn thin black single-stroke doodle arms and legs with small solid black ball hands, ending exactly where the strawberry sits, as if the drawing is bringing it to life, exactly in the style of the limbs in @pose | a chocolate chip cookie and a yellow corn kernel waiting at the paper's edge, still plain without drawings | soft daylight, crisp textures, playful | upper 30% calm paper space for text | no cucumber, no text, no letters, no logos | photorealistic commercial photography | vertical 9:16",
-    "openartRefs": [
-      "pose"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "U3",
-    "date": "2027-02-16",
-    "day": "kedd",
-    "month": 2,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "Facebook Reels",
-      "TikTok"
-    ],
-    "size": "1080×1920 (9:16)",
-    "pillar": "Termék",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Csöröge, három mozdulat (AI UGC)",
-    "headline": "Csöröge, három mozdulat.",
-    "sub": "Fej nélküli receptvideó",
-    "caption": "Farsangfarkára még belefér egy tál csöröge. ❄️\n\nGyúrd, nyújtsd, vágd, és mehet a forró olajba. Porcukor nélkül nem ér!\n\nRecept: HELLO! termékoldal",
-    "hashtags": "#HELLO #csöröge #farsang #CBA",
-    "storyboard": [
-      {
-        "t": "0–4 mp",
-        "s": "Kéz tésztát gyúr a lisztes deszkán."
-      },
-      {
-        "t": "4–12 mp",
-        "s": "Nyújtófa, derelyevágó, a csíkok közepe bevágva, átbújtatva."
-      },
-      {
-        "t": "12–20 mp",
-        "s": "Sercegő olaj, aranybarna csöröge."
-      },
-      {
-        "t": "20–26 mp",
-        "s": "Porcukor-eső, csomag a háttérben."
-      }
-    ],
-    "videoPrompt": "AI UGC, fej nélkül: felülnézet/POV kéz, természetes konyhai fény, magyar narráció (ElevenLabs), felirat végig.",
-    "carousel": [],
-    "check": "Extra javaslat a havi kereten felül. Jóváhagyás után gyártjuk és ütemezzük.",
-    "image": "",
-    "thumb": "",
-    "imageNote": "AI UGC, fej nélkül",
-    "imagePrompt": "",
-    "openartRefs": [],
-    "status": "Javaslat (extra), szöveg jóváhagyásra",
-    "extra": true
-  },
-  {
-    "id": "F3C",
-    "date": "2027-02-18",
-    "day": "csütörtök",
-    "month": 2,
-    "chain": "CBA",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Termék",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Csütörtök esti palacsinta",
-    "headline": "Csütörtök este palacsinta.",
-    "sub": "HELLO! Búzafinomliszt BL-55",
-    "caption": "Alapnyelv a konyhában: palacsinta.\n\n20 dkg finomliszt, 2 tojás, kb. 3 dl tej, 1 dl szódavíz, csipet só, egy kevés olaj. Pihentesd fél órát, és mehet a forró serpenyőbe!\n\nHányadiknál kóstolod meg az elsőt?",
-    "hashtags": "#HELLO #palacsinta #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F3C.jpg",
-    "thumb": "img/thumbs/F3C.jpg",
-    "imageNote": "Jóváhagyott HELLO! lifestyle kép (Drive), nincs kreditköltség",
-    "imagePrompt": "",
-    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F3P",
-    "date": "2027-02-20",
-    "day": "szombat",
-    "month": 2,
-    "chain": "Príma",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "3 lépés a hűségprogramhoz",
-    "headline": "3 lépés, és gyűlik.",
-    "sub": "hellopont.hu",
-    "caption": "Három lépés a HELLO! Hűségprogramhoz:\n\n1. Nyisd meg a hellopont.hu-t!\n2. Regisztrálj, vagy lépj be a meglévő Pontmaster- vagy Privát-kártyáddal!\n3. Vásárolj a Príma boltokban, és figyeld, ahogy gyűlnek a pontok!\n\nA beváltás részleteit is ott találod. Kérdésed van? Írj kommentben!",
-    "hashtags": "#HELLO #hellopont #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "A lépéseket a hellopont.hu végleges folyamatához kell igazítani.",
-    "image": "img/posts/F3P.jpg",
-    "thumb": "img/thumbs/F3P.jpg",
-    "slides": [
-      "img/posts/F3P.jpg",
-      "img/posts/F3P_2.jpg"
-    ],
-    "imageNote": "OpenArt, Nano Banana Pro; lépések utólag",
-    "imagePrompt": "Character: ONLY the yellow corn kernel exactly as in @mukik , the version sitting at a small white desk with a laptop and holding up a white card (real photographic corn kernel, flat black wayfarer sunglasses, drawn open smile with red tongue, thin black single-stroke doodle arms and legs with small solid black ball hands, never gloves) | he sits at a small white desk with an open silver laptop, proudly holding up a plain white loyalty card with one red rounded corner shape and no text, a few red-and-white P coins on the desk | bright cozy living room corner, plant, soft daylight, modern home | character in the lower right 55%, upper 40% calm soft wall left empty for text | the only lettering allowed is the letter P on the coins | no cucumber, no people, no screen content, no other text, no logos | photorealistic commercial photography, punchy warm color grade | vertical 4:5",
-    "openartRefs": [
-      "mukik"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F4K",
-    "date": "2027-02-22",
-    "day": "hétfő",
-    "month": 2,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzarétesliszt BFF-55",
-    "title": "HELLO! Hétfő – maradék rétes",
-    "headline": "HELLO! Hétfő.",
-    "sub": "Maradt a hétvégi rétesből?",
-    "caption": "Hétfő reggel, első e-mail, és maradt egy szelet a hétvégi rétesből. Ennél jobb kezdést nehéz kitalálni.\n\nHa nem maradt: hétvégén újra, rétesliszttel!\n\nNálatok kibírja a rétes hétfőig?",
-    "hashtags": "#HELLO #hellopillanat #rétes",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F4K.jpg",
-    "thumb": "img/thumbs/F4K.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character exactly as in @retes : a dark round wooden bowl of strudel flour with a golden wheat ear arching above it like hair, black sunglasses, grin, thin black single-stroke doodle arms with small solid black ball hands, ignore any text or outline in the reference | Monday morning home office desk: an open laptop, a mug of coffee, a small white plate with a generous slice of Hungarian apple strudel dusted with powdered sugar and a fork | the character peeks out from behind the laptop screen on the right, one doodle hand waving, the other reaching toward the strudel | bright fresh morning daylight, modern apartment, plant | subject in the lower 60%, upper 35% calm bright wall left empty for text | no cucumber, no people, no screen content, no text, no letters, no logos, no packaging | photorealistic commercial photography, punchy warm color grade | vertical 4:5",
-    "openartRefs": [
-      "retes"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F4C",
-    "date": "2027-02-25",
-    "day": "csütörtök",
-    "month": 2,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Pontok a kasszánál",
-    "headline": "Pont a kasszánál.",
-    "sub": "HELLO! Hűségprogram",
-    "caption": "A pontok a kasszánál kezdenek gyűlni, a kukorica pedig persellyel érkezik.\n\nSzólj a pénztárnál a kártyádról, a többit a hellopont.hu-n éred el.\n\nMire gyűjtenél először?",
-    "hashtags": "#HELLO #hellopont #CBA",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Kasszaszalag, a kukorica malacperselyt ölelve sétál rajta."
-      },
-      {
-        "t": "3–6 mp",
-        "s": "Csipogás, a perselyből kiugrik egy P érme."
-      },
-      {
-        "t": "6–10 mp",
-        "s": "Érmék potyognak, a kukorica táncol. Felirat: „Pont a kasszánál.”"
-      },
-      {
-        "t": "10–15 mp",
-        "s": "hellopont.hu + HELLO! Hűségprogram végkép."
-      }
-    ],
-    "videoPrompt": "12–15 second vertical clip in a friendly small grocery store. A yellow corn kernel mascot with sunglasses and doodle legs walks along the checkout belt hugging a red piggy bank; at the scanner beep, P coins pop out and bounce. Warm shop light, playful, no people's faces, only the letter P on coins, no other text, no store logos.",
-    "carousel": [],
-    "check": "A pénztári folyamatot (kártya bemutatása, app) a CBA-val egyeztetni kell.",
-    "image": "img/posts/F4C.jpg",
-    "thumb": "img/thumbs/F4C.jpg",
-    "imageNote": "OpenArt, Nano Banana Pro",
-    "imagePrompt": "Character: ONLY the yellow corn kernel exactly as in @mukik , the version hugging a red piggy bank (real photographic corn kernel, flat black wayfarer sunglasses, drawn open smile with red tongue, thin black single-stroke doodle arms and legs with small solid black ball hands, never gloves) | he walks happily along a supermarket checkout belt in a small friendly neighborhood grocery store, hugging a glossy red ceramic piggy bank, a few red-and-white round P point coins bouncing out of the piggy bank's slot, small doodle motion lines at his feet | blurred checkout counter and warm shop lights behind, plain unbranded products on the belt | character in the lower 55%, upper 40% calm softly blurred shop for text | the only lettering allowed is the letter P on the coins | no cucumber, no people, no faces, no other text, no logos, no brand names | photorealistic commercial photography, punchy warm color grade | vertical 9:16",
-    "openartRefs": [
-      "mukik"
-    ],
-    "status": "Kép kész (OpenArt), szöveg jóváhagyásra"
-  },
-  {
-    "id": "F4P",
-    "date": "2027-02-27",
-    "day": "szombat",
-    "month": 2,
-    "chain": "Príma",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Termék",
-    "product": "HELLO! Búzarétesliszt BFF-55",
-    "title": "Szombati almás rétes",
-    "headline": "Szombati rétes.",
-    "sub": "HELLO! Búzarétesliszt BFF-55",
-    "caption": "Szombat délelőtt: alma, fahéj, dió, mazsola, és a terítőn egy hártyavékony tészta.\n\nA rétes nem siet, de megéri.\n\nHány centi lett a tiéd?",
-    "hashtags": "#HELLO #almásrétes #Príma",
-    "storyboard": [
-      {
-        "t": "0–3 mp",
-        "s": "Almareszelés, fahéj, dió."
-      },
-      {
-        "t": "3–7 mp",
-        "s": "Töltelék a kinyújtott tésztán, a terítővel feltekerés."
-      },
-      {
-        "t": "7–11 mp",
-        "s": "Sütőben aranybarnára sül (timelapse)."
-      },
-      {
-        "t": "11–15 mp",
-        "s": "Porcukor, szeletelés, packshot + „Szombati rétes.”"
-      }
-    ],
-    "videoPrompt": "15-second vertical clip: grating apples, cinnamon and walnuts, filling spread over paper-thin dough, the strudel rolled using the tablecloth, golden bake timelapse, powdered sugar and slicing. Bright Saturday daylight. Use the real HELLO! packshot only in post. No faces, no text, no logos.",
-    "carousel": [],
-    "check": "",
-    "image": "img/posts/F4P.jpg",
-    "thumb": "img/thumbs/F4P.jpg",
-    "imageNote": "Jóváhagyott lifestyle kép, 9:16-ra vágva kulcsképnek",
-    "imagePrompt": "",
-    "status": "Kép kész (jóváhagyott lifestyle), szöveg jóváhagyásra"
-  },
-  {
-    "id": "M1K",
-    "date": "2027-03-01",
-    "day": "hétfő",
-    "month": 3,
-    "chain": "Közös",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "HELLO! pillanat",
-    "product": "Mukik",
-    "title": "HELLO! Tavasz – ablakpucolás",
-    "headline": "HELLO! Tavasz.",
-    "sub": "Ablakot nyitunk.",
-    "caption": "Március első hétfője: ablakot nyitunk, és beengedjük a tavaszt. A mukik már pucolnak, az eper a létrán, a keksz a szivaccsal, a kukorica csak koordinál.\n\nNálatok mikor van tavaszi nagytakarítás?",
-    "hashtags": "#HELLO #hellopillanat #tavasz",
-    "storyboard": [
-      {
-        "t": "0–4 mp",
-        "s": "Párás ablak, kívülről napfény."
-      },
-      {
-        "t": "4–9 mp",
-        "s": "A mukik pucolják: létra, szivacs, ablakbehúzó."
-      },
-      {
-        "t": "9–13 mp",
-        "s": "Kinyílik az ablak, tavaszi fény árad be."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "„HELLO! Tavasz.” + logó."
-      }
-    ],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": null,
-    "imagePrompt": "Characters exactly as in @pose : strawberry on a small stepladder wiping a big window with a squeegee, cookie with a soapy sponge, corn kernel pointing like a foreman | bright early spring sunlight bursting through the half-cleaned glass, modern apartment, potted tulips on the sill | upper 35% calm for text | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 9:16",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "M1C",
-    "date": "2027-03-04",
-    "day": "csütörtök",
-    "month": 3,
-    "chain": "CBA",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Termék",
-    "product": "HELLO! Étkezési búzadara BD",
-    "title": "Böjti péntek előtt: grízes tészta",
-    "headline": "Hús nélkül is jóllakunk.",
-    "sub": "HELLO! Étkezési búzadara BD",
-    "caption": "Nagyböjt, péntek közeleg, és sokan ilyenkor hús nélküli fogásokat keresnek. A grízes tészta tíz perc alatt kész, és a lekvárt sem kell messze keresni.\n\nMilyen lekvárral szereted?",
-    "hashtags": "#HELLO #grízestészta #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": null,
-    "imagePrompt": "Top-down close shot of a plate of Hungarian grízes tészta (pasta squares tossed in golden toasted semolina) with apricot jam, the semolina bowl mascot exactly as in @dara peeking from the plate's edge holding a fork | light stone table, morning light | upper 35% calm for text | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 4:5",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "M1P",
-    "date": "2027-03-06",
-    "day": "szombat",
-    "month": 3,
-    "chain": "Príma",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "HELLO! pillanat",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Nőnap előtt: palacsintatorta",
-    "headline": "Hétfőn nőnap. Palacsintatorta?",
-    "sub": "HELLO! Búzafinomliszt BL-55",
-    "caption": "Hétfőn nőnap, és a hétvégén még bőven belefér egy palacsintatorta. Palacsinták, közéjük túró és lekvár váltakozva, a tetejére tejföl vagy hab.\n\nKinek sütnéd meg?",
-    "hashtags": "#HELLO #nőnap #palacsintatorta #Príma",
-    "storyboard": [
-      {
-        "t": "0–4 mp",
-        "s": "Palacsintatorony építése, rétegenként."
-      },
-      {
-        "t": "4–9 mp",
-        "s": "Túró, lekvár, túró, lekvár."
-      },
-      {
-        "t": "9–13 mp",
-        "s": "Hab a tetejére, egy szál tulipán mellé."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "A liszt muki tapsol + felirat."
-      }
-    ],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": null,
-    "imagePrompt": "A tall layered Hungarian palacsinta cake on a cake stand, layers of sweet curd and apricot jam visible, whipped cream top, a single tulip beside it, the flour bowl mascot exactly as in @liszt clapping next to it | bright spring kitchen | upper 30% calm for text | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 9:16",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "M2K",
-    "date": "2027-03-08",
-    "day": "hétfő",
-    "month": 3,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "HELLO! pillanat",
-    "product": "Mukik",
-    "title": "Boldog nőnapot!",
-    "headline": "Boldog nőnapot!",
-    "sub": "Egy szál virág a mukiktól.",
-    "caption": "Boldog nőnapot minden vásárlónknak, kollégánknak és a pénztár mögött álló hősöknek!\n\nAz eper ma virágot hozott. A napszemüveget most sem vette le.",
-    "hashtags": "#HELLO #nőnap",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": null,
-    "imagePrompt": "Only the strawberry exactly as in @pose holding out a single real tulip toward the camera with one doodle hand, other hand waving | warm cream #F6F1E9 seamless backdrop with a few loose petals | upper 35% calm for text | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 4:5",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "M2C",
-    "date": "2027-03-11",
-    "day": "csütörtök",
-    "month": 3,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Termék",
-    "product": "HELLO! Búzafinomliszt BL-55",
-    "title": "Hosszú hétvége: pogácsa útravalónak",
-    "headline": "Hosszú hétvége? Pogácsa a táskába.",
-    "sub": "HELLO! Búzafinomliszt BL-55",
-    "caption": "Hosszú hétvége jön, sokan útra kelnek. A sajtos pogácsa jól bírja a kirándulást, és az autóban is jó társ.\n\nHová mentek a hétvégén?",
-    "hashtags": "#HELLO #pogácsa #kirándulás #CBA",
-    "storyboard": [
-      {
-        "t": "0–4 mp",
-        "s": "Pogácsák a tepsiben, gőz."
-      },
-      {
-        "t": "4–9 mp",
-        "s": "Papírzacskóba kerülnek, a keksz muki segít."
-      },
-      {
-        "t": "9–13 mp",
-        "s": "Hátizsák, termosz, cipő a küszöbön."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "Felirat + packshot."
-      }
-    ],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "",
-    "image": null,
-    "imagePrompt": "A paper bag of fresh cheese pogácsa next to a hiking backpack and a thermos on a wooden hallway bench, morning light, the cookie mascot exactly as in @pose sitting on the backpack giving a thumbs up | upper 30% calm for text | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 9:16",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "M2P",
-    "date": "2027-03-13",
-    "day": "szombat",
-    "month": 3,
-    "chain": "Príma",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Pontos kosár a hosszú hétvégére",
-    "headline": "Hosszú hétvége, hosszú lista.",
-    "sub": "HELLO! Hűségprogram",
-    "caption": "Nagy bevásárlás a hosszú hétvégére? A HELLO! termékek után a pontok is gyűlnek. Nézd meg a hellopont.hu-n, hol tartasz!\n\nMi kerül biztosan a kosárba?",
-    "hashtags": "#HELLO #hellopont #Príma",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "Pontszabály megerősítése szükséges.",
-    "image": null,
-    "imagePrompt": "The corn kernel mascot exactly as in @mukik pushing a small shopping basket with flour bags (no readable print) and vegetables, P coins trailing behind like breadcrumbs, friendly grocery aisle softly blurred | upper 35% calm for text | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 4:5",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
   },
   {
     "id": "M3K",
@@ -1877,7 +1040,7 @@
       },
       {
         "t": "9–13 mp",
-        "s": "A dara muki az asztal szélén ül, kanalat tart."
+        "s": "A dara figura az asztal szélén ül, kanalat tart."
       },
       {
         "t": "13–15 mp",
@@ -2028,11 +1191,11 @@
     ],
     "size": "1080×1350 (4:5)",
     "pillar": "HELLO! pillanat",
-    "product": "Mukik",
+    "product": "A figurák",
     "title": "HELLO! Húsvét",
     "headline": "HELLO! Húsvét.",
     "sub": "Kellemes ünnepeket!",
-    "caption": "Húsvét hete: sonka, kalács, festett tojás, és a mukik már nyuszifülben készülnek.\n\nKellemes ünnepeket kívánunk!",
+    "caption": "Húsvét hete: sonka, kalács, festett tojás, és a figurák már nyuszifülben készülnek.\n\nKellemes ünnepeket kívánunk!",
     "hashtags": "#HELLO #húsvét",
     "storyboard": [],
     "videoPrompt": "",
@@ -2280,12 +1443,12 @@
       "Instagram"
     ],
     "size": "1080×1350 (4:5)",
-    "pillar": "Muki-világ",
-    "product": "Mukik",
-    "title": "Szavazás: kedvenc muki",
+    "pillar": "HELLO! figurák",
+    "product": "A figurák",
+    "title": "Szavazás: kedvenc figura",
     "headline": "Melyik a kedvenced?",
     "sub": "Szavazz kommentben!",
-    "caption": "Három hónapja ismerkedünk. Ideje kimondani: melyik muki a kedvenced?\n\n🍓 eper\n🍪 keksz\n🌽 kukorica\n🥣 liszt\n\nSzavazz emojival kommentben!",
+    "caption": "Három hónapja ismerkedünk. Ideje kimondani: melyik HELLO! figura a kedvenced?\n\n🍓 eper\n🍪 keksz\n🌽 kukorica\n🥣 liszt\n\nSzavazz emojival kommentben!",
     "hashtags": "#HELLO #mukik",
     "storyboard": [],
     "videoPrompt": "",
@@ -2293,52 +1456,6 @@
     "check": "",
     "image": null,
     "imagePrompt": "Four mascots in a row like contestants, each standing on a small numbered podium block without numbers: strawberry, cookie, corn kernel exactly as in @pose and the flour bowl exactly as in @liszt , confetti, warm cream backdrop | upper 35% calm | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 4:5",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "A2C",
-    "date": "2027-04-15",
-    "day": "csütörtök",
-    "month": 4,
-    "chain": "CBA",
-    "format": "videó",
-    "platforms": [
-      "Instagram Reels",
-      "TikTok",
-      "Facebook Reels"
-    ],
-    "size": "1080×1920 (9:16), 15 mp",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Hello Start → Hello Star",
-    "headline": "Startból Star.",
-    "sub": "HELLO! Hűségprogram",
-    "caption": "A HELLO! Hűségprogramban szintek is vannak: Hello Starttal indulsz, és ha gyűlnek a pontok, jön a Hello Star.\n\nTe melyik szinten tartasz?",
-    "hashtags": "#HELLO #hellopont #CBA",
-    "storyboard": [
-      {
-        "t": "0–4 mp",
-        "s": "A kukorica egy kis dobogón: „Start”."
-      },
-      {
-        "t": "4–9 mp",
-        "s": "Érmék gyűlnek, egyre magasabb dobogó."
-      },
-      {
-        "t": "9–13 mp",
-        "s": "Csillag-doodle a feje fölött: „Star”."
-      },
-      {
-        "t": "13–15 mp",
-        "s": "hellopont.hu végkép."
-      }
-    ],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "A szintrendszer (Hello Start / Hello Star) élesítésének időpontját egyeztetni kell.",
-    "image": null,
-    "imagePrompt": "The corn kernel mascot exactly as in @mukik climbing a staircase made of stacked P coins, a doodle star drawn above the top step, bright studio set with soft red glow | upper 30% calm | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 9:16",
     "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
     "status": "Terv: szöveg kész, kép generálásra vár"
   },
@@ -2359,7 +1476,7 @@
     "title": "Új szomszéd a polcon (helyfoglaló)",
     "headline": "Új szomszéd a polcon.",
     "sub": "Ismerd meg!",
-    "caption": "Új HELLO! termék érkezett a Príma polcára, és hozta a saját mukiját is. [Termék neve, 1 mondat a használatról.]\n\nKipróbálod a hétvégén?",
+    "caption": "Új HELLO! termék érkezett a Príma polcára, és hozta a saját figuráját is. [Termék neve, 1 mondat a használatról.]\n\nKipróbálod a hétvégén?",
     "hashtags": "#HELLO #újtermék #Príma",
     "storyboard": [],
     "videoPrompt": "",
@@ -2405,7 +1522,7 @@
       },
       {
         "t": "12–15 mp",
-        "s": "Mukik a napernyő alatt + felirat."
+        "s": "A figurák a napernyő alatt + felirat."
       }
     ],
     "videoPrompt": "",
@@ -2704,7 +1821,7 @@
       },
       {
         "t": "9–13 mp",
-        "s": "A keksz muki pogácsát cipel."
+        "s": "A keksz figura pogácsát cipel."
       },
       {
         "t": "13–15 mp",
@@ -2765,12 +1882,12 @@
     "title": "Eperszezon: epres palacsinta",
     "headline": "Eperszezon!",
     "sub": "Az eper hazaért.",
-    "caption": "Itt az eperszezon, és az eper muki ezt nagyon komolyan veszi. Friss eper, palacsinta, egy kis tejszínhab.\n\nTe hány epret teszel egy palacsintába?",
+    "caption": "Itt az eperszezon, és az eper ezt nagyon komolyan veszi. Friss eper, palacsinta, egy kis tejszínhab.\n\nTe hány epret teszel egy palacsintába?",
     "hashtags": "#HELLO #eper #palacsinta #Príma",
     "storyboard": [
       {
         "t": "0–4 mp",
-        "s": "Friss eper a tálban, az eper muki közöttük."
+        "s": "Friss eper a tálban, az eper közöttük."
       },
       {
         "t": "4–9 mp",
@@ -2782,7 +1899,7 @@
       },
       {
         "t": "13–15 mp",
-        "s": "Az eper muki kacsint + felirat."
+        "s": "Az eper kacsint + felirat."
       }
     ],
     "videoPrompt": "",
@@ -2790,34 +1907,6 @@
     "check": "",
     "image": null,
     "imagePrompt": "A bowl of fresh strawberries with the strawberry mascot exactly as in @pose sitting proudly among them, a plate of folded crêpes with strawberries and whipped cream | sunny spring kitchen | upper 30% calm | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 9:16",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "Ma2K",
-    "date": "2027-05-10",
-    "day": "hétfő",
-    "month": 5,
-    "chain": "Közös",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Ismerős-ajánló (hűségprogram javaslat)",
-    "headline": "Hozd az ismerősödet!",
-    "sub": "HELLO! Hűségprogram",
-    "caption": "Helló, ismerős! Ha te már gyűjtöd a pontokat, mutasd meg egy ismerősödnek is. [Ajánlói mechanika, ha a CBA jóváhagyja.]\n\nKit hívnál meg elsőként?",
-    "hashtags": "#HELLO #hellopont",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "Csak akkor megy, ha az ismerős-ajánló mechanika elindul (lásd Hűségprogram fül).",
-    "image": null,
-    "imagePrompt": "The corn kernel mascot exactly as in @mukik introducing the cookie mascot to the strawberry mascot like friends meeting, a few P coins between them, warm cream backdrop | upper 35% calm | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 4:5",
     "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
     "status": "Terv: szöveg kész, kép generálásra vár"
   },
@@ -2940,11 +2029,11 @@
     ],
     "size": "1080×1920 (9:16), 15 mp",
     "pillar": "HELLO! pillanat",
-    "product": "Mukik",
+    "product": "A figurák",
     "title": "HELLO! Pünkösdhétfő – kerti délután",
     "headline": "HELLO! Pünkösdhétfő.",
     "sub": "Plusz egy nap a kertben.",
-    "caption": "Pünkösdhétfő: plusz egy nap a kertben, plusz egy szelet rétes. A mukik már kint napoznak.\n\nHol töltöd a hosszú hétvége utolsó napját?",
+    "caption": "Pünkösdhétfő: plusz egy nap a kertben, plusz egy szelet rétes. A figurák már kint napoznak.\n\nHol töltöd a hosszú hétvége utolsó napját?",
     "hashtags": "#HELLO #hellopillanat #pünkösd",
     "storyboard": [
       {
@@ -2953,7 +2042,7 @@
       },
       {
         "t": "4–9 mp",
-        "s": "A mukik napoznak, a kukorica naptejet ken."
+        "s": "A figurák napoznak, a kukorica naptejet ken."
       },
       {
         "t": "9–13 mp",
@@ -2969,34 +2058,6 @@
     "check": "",
     "image": null,
     "imagePrompt": "Strawberry, cookie and corn kernel mascots exactly as in @pose lounging on tiny deck chairs on a garden table in sunshine, a plate of strudel nearby, lemonade glass | upper 30% calm | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 9:16",
-    "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
-    "status": "Terv: szöveg kész, kép generálásra vár"
-  },
-  {
-    "id": "Ma3C",
-    "date": "2027-05-20",
-    "day": "csütörtök",
-    "month": 5,
-    "chain": "CBA",
-    "format": "statik",
-    "platforms": [
-      "Facebook",
-      "Instagram"
-    ],
-    "size": "1080×1350 (4:5)",
-    "pillar": "Hűségprogram",
-    "product": "HELLO! Hűségprogram",
-    "title": "Pontok, nyár előtt",
-    "headline": "Nyár előtt nézz rá a pontjaidra!",
-    "sub": "hellopont.hu",
-    "caption": "Közeleg a nyár, érdemes ránézni, hány pont gyűlt össze tavasszal. A hellopont.hu-n egy kattintás.\n\nMire váltanád be?",
-    "hashtags": "#HELLO #hellopont #CBA",
-    "storyboard": [],
-    "videoPrompt": "",
-    "carousel": [],
-    "check": "Beváltási lehetőségek egyeztetendők.",
-    "image": null,
-    "imagePrompt": "The corn kernel mascot exactly as in @mukik in a doodle-drawn sun hat counting P coins out of a mason jar on a sunny kitchen table | upper 35% calm | HELLO! mascot style: real photographic food as the body, flat solid black wayfarer sunglasses, drawn black smile, thin uniform black single-stroke doodle arms and legs with small solid black ball hands, never white gloves, never 3D limbs | no cucumber, no children, no text, no letters, no logos | photorealistic commercial photography, modern bright kitchen, not rustic, punchy warm color grade | vertical 4:5",
     "imageNote": "Generálásra vár: OpenArt, Nano Banana Pro, 2K, referenciák: @pose / @mukik / @liszt / @retes / @dara",
     "status": "Terv: szöveg kész, kép generálásra vár"
   },
@@ -3059,7 +2120,7 @@
     ],
     "size": "1080×1350 (4:5)",
     "pillar": "Helló, ismerős",
-    "product": "Mukik",
+    "product": "A figurák",
     "title": "Öt hónapja ismerősök",
     "headline": "Öt hónapja ismerősök.",
     "sub": "Köszönjük, hogy itt vagy!",
