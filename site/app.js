@@ -297,7 +297,7 @@ function filtered() {
 
 /* ---------- UI elemek ---------- */
 const chainTag = (c) => c === "Közös"
-  ? `<span class="chain chain-kozos" title="Közös poszt: CBA és Príma">${chainLogo("CBA")}${chainLogo("Príma")}</span>`
+  ? `<span class="chain chain-kozos" title="Közös poszt: CBA, Príma és Privát">${chainLogo("CBA")}${chainLogo("Príma")}${chainLogo("Privát")}</span>`
   : `<span class="chain" title="${esc(c)}">${chainLogo(c)}</span>`;
 const statusPill = (s, big) => `<span class="pill ${STATUS[s].cls}${big ? " big" : ""}"><i></i>${esc(STATUS[s].label)}</span>`;
 const fmtIcon = (f) => f === "videó" ? `<svg class="ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>` : `<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9.5" cy="9.5" r="1.8"/><path d="M5 18l5-5 3 3 2-2 4 4z"/></svg>`;
@@ -454,13 +454,13 @@ async function startApp() {
 
 /* ---------- Váz ---------- */
 const NAV = [
-  ["attekintes", "Áttekintés", "home"],
+  ["attekintes", "Áttekintés", "home", false, "Főoldal"],
   ["naptar", "Naptár", "cal"],
   ["lista", "Lista", "list"],
-  ["feed", "Feed-előnézet", "grid"],
-  ["tabla", "Munkafolyamat", "board"],
+  ["feed", "Feed-előnézet", "grid", false, "Feed"],
+  ["tabla", "Munkafolyamat", "board", false, "Tábla"],
   ["strategia", "Stratégia", "target"],
-  ["felhasznalok", "Felhasználók", "users", true],
+  ["felhasznalok", "Felhasználók", "users", true, "Fiókok"],
 ];
 function renderShell() {
   const m = S.data.meta;
@@ -469,7 +469,7 @@ function renderShell() {
   <div class="shell">
     <aside class="side">
       <a class="brand" href="#/attekintes">${bubbleLogo(true)}<span><b>social</b><small>${esc(m.subtitle)}</small></span></a>
-      <nav class="nav">${nav.map(([k, l, i]) => `<a href="#/${k}" data-nav="${k}">${ICON[i]}<span>${l}</span></a>`).join("")}</nav>
+      <nav class="nav">${nav.map(([k, l, i, , sh]) => `<a href="#/${k}" data-nav="${k}" title="${l}">${ICON[i]}<span class="nl">${l}</span><span class="ns">${sh || l}</span></a>`).join("")}</nav>
       <div class="side-foot">
         <div class="side-chains">${chainsLockup()}</div>
         <div class="sync" id="sync-badge"></div>
@@ -943,7 +943,7 @@ function viewFeed(v, arg) {
     </div>
     <aside class="feed-side card">
       <h3>Így áll össze a ${chain} rács</h3>
-      <p class="muted">A legfrissebb poszt van elöl, ahogy az Instagramon is. A hétfői közös HELLO! posztok mindkét lánc rácsában szerepelnek.</p>
+      <p class="muted">A legfrissebb poszt van elöl, ahogy az Instagramon is. A hétfői közös HELLO! posztok minden lánc rácsában szerepelnek, a Privát oldalán is.</p>
       <ul class="legend col">${["client", "changes", "approved", "draft"].map((s) => `<li><i class="${STATUS[s].cls}"></i>${STATUS[s].label}</li>`).join("")}</ul>
       <p class="muted small">A szürke csempéknél a kép még készül, a szöveg már véleményezhető.</p>
     </aside>
@@ -1087,7 +1087,7 @@ function inviteDialog() {
 function showLink(u, link, first) {
   const subject = first ? "Meghívó: HELLO! social jóváhagyó felület" : "Új belépési link: HELLO! social";
   const body = first
-    ? `Szia!\n\nElkészült a HELLO! social tartalmak jóváhagyó felülete, itt látjátok és hagyjátok jóvá a CBA és a Príma posztjait.\n\nEzzel a linkkel tudod beállítani a jelszavad (egyszer használható, és pár órán belül lejár):\n${link}\n\nUtána ezen a címen lépsz be az e-mail címeddel és a jelszavaddal:\nhttps://cbahellosocial.douplademo.com\n\nÜdv,\n${S.user.name}\nDOUPLA`
+    ? `Szia!\n\nElkészült a HELLO! social tartalmak jóváhagyó felülete, itt látjátok és hagyjátok jóvá a CBA, a Príma és a Privát posztjait.\n\nEzzel a linkkel tudod beállítani a jelszavad (egyszer használható, és pár órán belül lejár):\n${link}\n\nUtána ezen a címen lépsz be az e-mail címeddel és a jelszavaddal:\nhttps://cbahellosocial.douplademo.com\n\nÜdv,\n${S.user.name}\nDOUPLA`
     : `Szia!\n\nEzzel a linkkel tudsz új jelszót beállítani a HELLO! social felülethez (egyszer használható, és pár órán belül lejár):\n${link}\n\nÜdv,\n${S.user.name}\nDOUPLA`;
   const mailto = `mailto:${encodeURIComponent(u.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   openSheet(`<h2>${first ? "Meghívólink" : "Új belépési link"}: ${esc(u.name || u.email)}</h2>
@@ -1154,7 +1154,7 @@ function renderPreview() {
   const showVideo = p.video && !S.pinMode && S.pvMedia !== "key";
   const mode = modes.find((x) => x[0] === S.preview) ? S.preview : modes[0][0];
   const vertical = ["reels", "tiktok", "fbr"].includes(mode);
-  const chainName = p.chain === "Közös" ? "CBA · Príma" : p.chain;
+  const chainName = p.chain === "Közös" ? "CBA · Príma · Privát" : p.chain;
   const pins = d.pins.filter((x) => (x.data?.slide || 0) === s);
   const media = slides.length
     ? showVideo ? `<div class="stage vstage" id="stage"><video data-src="${esc(p.video)}" controls playsinline preload="auto"></video><span class="vbadge">${fmtIcon("videó")} Videó</span></div>`
@@ -1314,7 +1314,7 @@ function sideDetails(p) {
   return `<div class="details">
     ${row("Megjelenés", `${fmtDate(pd(p.date), true)}`)}
     ${row("Jóváhagyási határidő", fmtDate(dueOf(p), true))}
-    ${row("Lánc", chainTag(p.chain) + (p.chain === "Közös" ? " <small class='muted'>ugyanaz a poszt mindkét láncon</small>" : ""))}
+    ${row("Lánc", chainTag(p.chain) + (p.chain === "Közös" ? " <small class='muted'>ugyanaz a poszt mindhárom lánc oldalán</small>" : ""))}
     ${row("Platformok", (p.platforms || []).map((x) => `<span class="chip">${esc(x)}</span>`).join(" "))}
     ${row("Formátum, méret", `${esc(p.format)} · ${esc(p.size || "")}`)}
     ${row("Tartalompillér", esc(p.pillar))}
