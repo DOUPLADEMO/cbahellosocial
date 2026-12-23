@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HELLO! boltpolc</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;800&family=Fira+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="img/hello.png" alt="HELLO!">
+  <h1>boltpolc</h1>
+  <input id="q" type="search" aria-label="Keresés a polcokon" placeholder="Mit keresel? liszt, tészta, kukorica…">
+  <button id="open" class="red">Kosár</button>
+</header>
+<main>
+  <div class="hero">
+    <div><p class="hi">Szia! Vegyél le a polcról.</p><p>Húzd oldalra a sorokat, koppints a termékre, dobd a kosárba.</p></div>
+    <img src="img/muki_paradicsom.webp" alt="">
+  </div>
+  <div id="aisles"></div>
+  <section class="soon">
+    <div><h2>Hamarosan a polcon</h2><p id="soon"></p></div>
+    <img src="img/muki_keksz.webp" alt="">
+  </section>
+</main>
+<footer>AI-generált tartalom: a csomagolások látványtervek, nem véglegesek. Bemutató polc, rendelni nem lehet.</footer>
+<dialog id="product" aria-label="Termék"></dialog>
+<dialog id="cart" aria-label="Kosár">
+  <div class="head" style="padding:0;align-items:center"><h2>Kosár</h2><button class="line" data-close>Bezár</button></div>
+  <div id="lines"></div>
+  <p id="sum" style="font-size:20px;font-weight:800"></p>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
