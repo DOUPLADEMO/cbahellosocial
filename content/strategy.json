@@ -1,7 +1,7 @@
 {
   "title": "HELLO! social, január–május",
   "summary": "Lassan építünk. Három szakasz jön egymás után: teaser (kb. 3 hét), bemutatkozás (2 hét), aztán a termékek egyenként (3 hét), és csak ezután a receptes always-on. A teaserben csak a HELLO! szóval, a köszönéssel és a rajzolt napszemüveggel játszunk: nincs termék, nincs saját márka, nincs név. A bemutatkozásban derül ki, kik vannak a napszemüveg mögött, és mi az a saját márka. A három termék (Búzafinomliszt BL-55, Búzarétesliszt BFF-55, Étkezési búzadara BD) hetente egy, külön posztban érkezik. A dátumok tervezettek: a kezdést a CBA-val januárban rögzítjük, és az egész ív egyben tolódik.",
-  "rhythm": "Hétfőn közös poszt mindhárom lánc oldalán, csütörtökön CBA, szombaton Príma. A Privát oldal a közös posztokat kapja.",
+  "rhythm": "Hétfőn közös poszt mindhárom lánc oldalán, csütörtökön CBA, szombaton Príma. A Privát oldal a közös posztokat kapja. A teaser alatt a hétköznapokra és hétvégére is jut egy-egy közös napszemüveges anyag.",
   "principles": [
     "Egy kép, egy főszereplő, sok levegő. Krémszínű vagy semleges háttér, nincs piros szövegdoboz, nincs zsúfolt asztal.",
     "Felirat legfeljebb egy rövid sor, sötét betűvel. A HELLO! logó kicsi, a jobb felső sarokban, a lánc logója kicsi, a jobb alsóban.",
@@ -44,7 +44,7 @@
       "month": "2027-01",
       "label": "Január",
       "theme": "Teaser: HELLO!, köszönés, napszemüveg",
-      "cd": "Január második felében indulunk (tervezett kezdés: jan. 18.). Nincs termék, nincs saját márka, nincs figura. A teaser három elemmel játszik: a rajzolt napszemüveg feltűnik tárgyakon (tojás, bögre), a köszönés-játék („Te hogy köszönsz?”), és a végén mindig a HELLO! szó. A posztok szándékosan csendesek és letisztultak.",
+      "cd": "Január második felében indulunk (tervezett kezdés: jan. 18.). Nincs termék, nincs saját márka, nincs figura. A teaser három elemmel játszik: a rajzolt napszemüveg feltűnik tárgyakon (tojás, bögre), a köszönés-játék („Te hogy köszönsz?”), és a végén mindig a HELLO! szó. A posztok szándékosan csendesek és letisztultak. Négy közös anyag viszi tovább a napszemüveget: „Ki az?”, „Nap + szemüveg”, „Szemüvegtánc” és „Köszönünk.” Így láncenként 8 poszt van januárban, fele kép, fele videó.",
       "focusProducts": [
         "Nincs termék."
       ],
@@ -81,7 +81,9 @@
       ],
       "suggestions": [
         "A Facebook-borítót akkor cseréljük, amikor már több termék kint van (Adri kérése).",
-        "A „Mi az a saját márka?” posztra érdemes kérdéseket gyűjteni, és a válaszokból később egy rövid GYIK-karusszelt csinálni."
+        "A „Mi az a saját márka?” posztra érdemes kérdéseket gyűjteni, és a válaszokból később egy rövid GYIK-karusszelt csinálni.",
+        "Választható, kereten felüli anyagok: Vándor szemüveg, Épül a logó, három visszaszámláló story, „Ki kicsoda?”, „Így készül az eper”.",
+        "A bemutatkozó videónak, a keksznek és a kukoricának van kész, rajzolós változata (J1K-B, B05-B, B06-B)."
       ],
       "kpis": [
         "Bemutatkozó videó: 6 mp feletti átlagos nézés",
