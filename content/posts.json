@@ -25,6 +25,47 @@
     "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
   },
   {
+    "id": "T10",
+    "date": "2027-01-19",
+    "day": "kedd",
+    "month": 1,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 6 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Ki az? Kukucskáló napszemüveg",
+    "headline": "Ki az?",
+    "sub": "",
+    "caption": "Valaki kukucskál. 👀\n\nTippek?",
+    "hashtags": "#hamarosan",
+    "storyboard": [
+      {
+        "t": "0–2 mp",
+        "s": "Krémszínű háttér, alul piros mező „Ki az?” felirattal. A bal oldalon félig felbukkan egy napszemüveg, aztán visszabújik."
+      },
+      {
+        "t": "2–5 mp",
+        "s": "Jobb oldalon egészen feljön, jobbra-balra dönti a fejét."
+      },
+      {
+        "t": "5–6 mp",
+        "s": "Lebukik. A videó vége visszaér az elejére, így megállás nélkül pörög."
+      }
+    ],
+    "video": "video/T10.mp4",
+    "image": "img/posts/T10.jpg",
+    "thumb": "img/thumbs/T10.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "Ezzel januárra is kijön láncenként a 8 poszt, fele kép, fele videó. A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra"
+  },
+  {
     "id": "T02",
     "chain": "CBA",
     "format": "videó",
@@ -65,6 +106,51 @@
     "day": "csütörtök",
     "month": 1,
     "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T11",
+    "date": "2027-01-22",
+    "day": "péntek",
+    "month": 1,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 9 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Nap + szemüveg",
+    "headline": "Nap. Szemüveg. Napszemüveg.",
+    "sub": "",
+    "caption": "Nap. ☀️ Szemüveg. 🕶️\nA kettő együtt már majdnem mi vagyunk.\n\nHamarosan. 😎",
+    "hashtags": "#hamarosan",
+    "storyboard": [
+      {
+        "t": "0–2 mp",
+        "s": "Felkel egy sárga korong. Felirat: „Nap.”"
+      },
+      {
+        "t": "2–3,4 mp",
+        "s": "Eltűnik, a helyére napszemüveg esik. Felirat: „Szemüveg.”"
+      },
+      {
+        "t": "3,4–6,7 mp",
+        "s": "A nap visszajön, a szemüveg ráugrik, a nap elmosolyodik. Felirat: „Napszemüveg.”"
+      },
+      {
+        "t": "6,7–9 mp",
+        "s": "Végkép: HELLO! logó, „Hamarosan.”, a három lánc logója."
+      }
+    ],
+    "video": "video/T11.mp4",
+    "image": "img/posts/T11.jpg",
+    "thumb": "img/thumbs/T11.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "Ezzel januárra is kijön láncenként a 8 poszt, fele kép, fele videó. A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra"
   },
   {
     "id": "T03",
@@ -135,6 +221,51 @@
     "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
   },
   {
+    "id": "T12",
+    "date": "2027-01-27",
+    "day": "szerda",
+    "month": 1,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 11 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Szemüvegtánc",
+    "headline": "Hamarosan.",
+    "sub": "",
+    "caption": "Próbálunk. Nagyon komolyan vesszük. 🕺😎\n\nHamarosan.",
+    "hashtags": "#hamarosan",
+    "storyboard": [
+      {
+        "t": "0–2 mp",
+        "s": "Egy napszemüveg ütemre billeg."
+      },
+      {
+        "t": "2–4 mp",
+        "s": "Három lesz belőle."
+      },
+      {
+        "t": "4–8,5 mp",
+        "s": "Egész falnyi napszemüveg táncol együtt, soronként eltolva."
+      },
+      {
+        "t": "8,5–11 mp",
+        "s": "Összeugranak középre. Végkép: HELLO! logó, „Hamarosan.”, a három lánc logója."
+      }
+    ],
+    "video": "video/T12.mp4",
+    "image": "img/posts/T12.jpg",
+    "thumb": "img/thumbs/T12.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "Ezzel januárra is kijön láncenként a 8 poszt, fele kép, fele videó. A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra"
+  },
+  {
     "id": "T05",
     "chain": "CBA",
     "format": "statik",
@@ -158,6 +289,31 @@
     "day": "csütörtök",
     "month": 1,
     "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T13",
+    "date": "2027-01-29",
+    "day": "péntek",
+    "month": 1,
+    "chain": "Közös",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Köszönünk.",
+    "headline": "Köszönünk.",
+    "sub": "",
+    "caption": "Köszönünk.\nMármint nektek. Mármint úgy, hogy helló. 👋😎",
+    "hashtags": "#hamarosan",
+    "image": "img/posts/T13.jpg",
+    "thumb": "img/thumbs/T13.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "Ezzel januárra is kijön láncenként a 8 poszt, fele kép, fele videó.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Kép kész, szöveg jóváhagyásra"
   },
   {
     "id": "T06",
@@ -305,6 +461,90 @@
     "extra": true
   },
   {
+    "id": "T14",
+    "date": "2027-02-02",
+    "day": "kedd",
+    "month": 2,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 9 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Vándor szemüveg",
+    "headline": "Hamarosan.",
+    "sub": "",
+    "caption": "Citrom, pirítós, krumpli, hagyma, körte. Kinek áll a legjobban? 😎\n\nÍrd meg kommentben!",
+    "hashtags": "#HELLO #hamarosan",
+    "storyboard": [
+      {
+        "t": "0–6,5 mp",
+        "s": "A napszemüveg középen marad, alatta ütemre cserélődnek a tárgyak: citrom, pirítós, krumpli, hagyma, körte."
+      },
+      {
+        "t": "6,5–9 mp",
+        "s": "Végkép: HELLO! logó, „Hamarosan.”, a három lánc logója."
+      }
+    ],
+    "video": "video/T14.mp4",
+    "image": "img/posts/T14.jpg",
+    "thumb": "img/thumbs/T14.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). A tárgyfotók OpenArt-képek, AI-jelöléssel.",
+    "check": "A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra",
+    "extra": true
+  },
+  {
+    "id": "T15",
+    "date": "2027-02-03",
+    "day": "szerda",
+    "month": 2,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 8 mp",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Épül a logó",
+    "headline": "HELLO!",
+    "sub": "",
+    "caption": "Két pötty, egy buborék, egy mosoly… 🤔\n\nMár csak a köszönés hiányzik. Megvan! 👋",
+    "hashtags": "#HELLO #hamarosan",
+    "storyboard": [
+      {
+        "t": "0–2 mp",
+        "s": "Két piros pötty, buborék, mosoly, egymás után."
+      },
+      {
+        "t": "2–4 mp",
+        "s": "Napszemüveg kerül rá, a kész arc jobbra-balra billen."
+      },
+      {
+        "t": "4–5,5 mp",
+        "s": "A szemüveg elrepül, a helyére betűnként beesik a HELLO!"
+      },
+      {
+        "t": "5,5–8 mp",
+        "s": "„Hamarosan.”, a három lánc logója."
+      }
+    ],
+    "video": "video/T15.mp4",
+    "image": "img/posts/T15.jpg",
+    "thumb": "img/thumbs/T15.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra",
+    "extra": true
+  },
+  {
     "id": "T08",
     "chain": "CBA",
     "format": "statik",
@@ -328,6 +568,37 @@
     "day": "csütörtök",
     "month": 2,
     "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik."
+  },
+  {
+    "id": "T16",
+    "date": "2027-02-05",
+    "day": "péntek",
+    "month": 2,
+    "chain": "Közös",
+    "format": "statik",
+    "platforms": [
+      "Instagram story",
+      "Facebook story"
+    ],
+    "size": "1080×1920 (9:16)",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Három nap, három story (febr. 5., 6., 7.)",
+    "headline": "3 · 2 · 1",
+    "sub": "Már csak ennyit alszunk. / Holnap találkozunk.",
+    "caption": "Storyba, naponta egy:\nfebr. 5., péntek: 3\nfebr. 6., szombat: 2\nfebr. 7., vasárnap: 1\n\nA szöveg a képen van, külön poszt nem kell hozzá.",
+    "hashtags": "",
+    "slides": [
+      "img/posts/T16.jpg",
+      "img/posts/T16_2.jpg",
+      "img/posts/T16_3.jpg"
+    ],
+    "image": "img/posts/T16.jpg",
+    "thumb": "img/thumbs/T16.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "extra": true
   },
   {
     "id": "T09",
@@ -370,6 +641,32 @@
     "image": "img/posts/T09.jpg",
     "thumb": "img/thumbs/T09.jpg",
     "video": "video/T09.mp4"
+  },
+  {
+    "id": "T17",
+    "date": "2027-02-07",
+    "day": "vasárnap",
+    "month": 2,
+    "chain": "Közös",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Teaser",
+    "product": "–",
+    "title": "Ki kicsoda?",
+    "headline": "Ki kicsoda?",
+    "sub": "",
+    "caption": "Hárman vannak. Felismered őket? 🤔\n\nHolnap kiderül.",
+    "hashtags": "#HELLO #hamarosan",
+    "image": "img/posts/T17.jpg",
+    "thumb": "img/thumbs/T17.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). Nincs AI-kép.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "extra": true
   },
   {
     "id": "J1K-C",
@@ -486,6 +783,48 @@
     "status": "Kulcskép kész, szöveg jóváhagyásra (videó a 2. körben)"
   },
   {
+    "id": "J1K-B",
+    "date": "2027-02-08",
+    "day": "hétfő",
+    "month": 2,
+    "chain": "Közös",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 8 mp",
+    "pillar": "Bemutatkozás",
+    "product": "HELLO! figurák",
+    "title": "Helló, ismerős! – rajzolós változat (alternatíva)",
+    "headline": "Helló, ismerős!",
+    "sub": "",
+    "caption": "Helló, ismerős! 👋\n\nEddig csak köszöntünk, most már arcunk is van. Eper, keksz, kukorica: örülünk, hogy megismertél. 😎",
+    "hashtags": "#HELLO #helloismerős #CBA #Príma #Privát",
+    "storyboard": [
+      {
+        "t": "0–1 mp",
+        "s": "Lepottyan egy eper, egy keksz és egy szem kukorica."
+      },
+      {
+        "t": "1–4,5 mp",
+        "s": "Mindháromra rajzolódik napszemüveg, mosoly, kéz és láb."
+      },
+      {
+        "t": "4,5–8 mp",
+        "s": "Együtt integetnek és ugrálnak. Felirat: „Helló, ismerős!”, HELLO! logó, a három lánc logója."
+      }
+    ],
+    "video": "video/J1K-B.mp4",
+    "image": "img/posts/J1K-B.jpg",
+    "thumb": "img/thumbs/J1K-B.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). A tárgyfotók OpenArt-képek, AI-jelöléssel.",
+    "check": "Ugyanaz a bemutatkozás kész videóval: a J1K-C és a J1K-P helyett is mehet. A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra",
+    "extra": true
+  },
+  {
     "id": "J1C",
     "date": "2027-02-11",
     "day": "csütörtök",
@@ -578,6 +917,38 @@
     "month": 2
   },
   {
+    "id": "B07",
+    "date": "2027-02-16",
+    "day": "kedd",
+    "month": 2,
+    "chain": "Közös",
+    "format": "statik",
+    "platforms": [
+      "Facebook",
+      "Instagram"
+    ],
+    "size": "1080×1350 (4:5)",
+    "pillar": "Bemutatkozás",
+    "product": "HELLO! figurák",
+    "title": "Így készül az eper (lapozós)",
+    "headline": "Végy egy epret. / Szemüveget rá! / Kezet, lábat is. / Helló, eper!",
+    "sub": "",
+    "caption": "Egy eper, egy szemüveg, két kéz, két láb. Ennyi. 🍓😎\n\nLapozz végig! 👉",
+    "hashtags": "#HELLO #CBA #Príma #Privát",
+    "slides": [
+      "img/posts/B07.jpg",
+      "img/posts/B07_2.jpg",
+      "img/posts/B07_3.jpg",
+      "img/posts/B07_4.jpg"
+    ],
+    "image": "img/posts/B07.jpg",
+    "thumb": "img/thumbs/B07.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). A tárgyfotók OpenArt-képek, AI-jelöléssel.",
+    "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Kép kész, szöveg jóváhagyásra",
+    "extra": true
+  },
+  {
     "id": "B05",
     "chain": "CBA",
     "format": "videó",
@@ -619,6 +990,48 @@
     "thumb": "img/thumbs/B05.jpg"
   },
   {
+    "id": "B05-B",
+    "date": "2027-02-18",
+    "day": "csütörtök",
+    "month": 2,
+    "chain": "CBA",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 7 mp",
+    "pillar": "Bemutatkozás",
+    "product": "HELLO! figurák",
+    "title": "Ő a keksz. – rajzolós változat (alternatíva)",
+    "headline": "Ő a keksz.",
+    "sub": "",
+    "caption": "Ő a keksz. 🍪\n\nCsokidarabos, laza, és már integet is. 👋\n\nIntegess vissza kommentben!",
+    "hashtags": "#HELLO #CBA",
+    "storyboard": [
+      {
+        "t": "0–1 mp",
+        "s": "Lepottyan egy keksz."
+      },
+      {
+        "t": "1–4 mp",
+        "s": "Rajzolódik rá a napszemüveg, a mosoly, a kéz és a láb."
+      },
+      {
+        "t": "4–7 mp",
+        "s": "Ugrál és integet. Felirat: „Ő a keksz.”, HELLO! logó."
+      }
+    ],
+    "video": "video/B05-B.mp4",
+    "image": "img/posts/B05-B.jpg",
+    "thumb": "img/thumbs/B05-B.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). A tárgyfotók OpenArt-képek, AI-jelöléssel.",
+    "check": "Kész videó, a B05 helyett is mehet. A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra",
+    "extra": true
+  },
+  {
     "id": "B06",
     "chain": "Príma",
     "format": "videó",
@@ -658,6 +1071,48 @@
     "check": "A dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
     "image": "img/posts/B06.jpg",
     "thumb": "img/thumbs/B06.jpg"
+  },
+  {
+    "id": "B06-B",
+    "date": "2027-02-20",
+    "day": "szombat",
+    "month": 2,
+    "chain": "Príma",
+    "format": "videó",
+    "platforms": [
+      "Instagram Reels",
+      "Facebook Reels",
+      "TikTok"
+    ],
+    "size": "1080×1920 (9:16), 7 mp",
+    "pillar": "Bemutatkozás",
+    "product": "HELLO! figurák",
+    "title": "Ő a kukorica. – rajzolós változat (alternatíva)",
+    "headline": "Ő a kukorica.",
+    "sub": "",
+    "caption": "Ő a kukorica. 🌽\n\nEgy szem, de micsoda szem! 😎\n\nIntegess vissza kommentben!",
+    "hashtags": "#HELLO #Príma",
+    "storyboard": [
+      {
+        "t": "0–1 mp",
+        "s": "Lepottyan egy szem kukorica."
+      },
+      {
+        "t": "1–4 mp",
+        "s": "Rajzolódik rá a napszemüveg, a mosoly, a kéz és a láb."
+      },
+      {
+        "t": "4–7 mp",
+        "s": "Ugrál és integet. Felirat: „Ő a kukorica.”, HELLO! logó."
+      }
+    ],
+    "video": "video/B06-B.mp4",
+    "image": "img/posts/B06-B.jpg",
+    "thumb": "img/thumbs/B06-B.jpg",
+    "imageNote": "Kódból rajzolva (tools/vizual/opciok). A tárgyfotók OpenArt-képek, AI-jelöléssel.",
+    "check": "Kész videó, a B06 helyett is mehet. A hang ideiglenes, a végleges zenét a jóváhagyás után tesszük alá.\nA dátum tervezett: a teaser kezdetét a CBA-val januárban véglegesítjük, a teljes ív egyben tolódik.",
+    "status": "Videó kész, jóváhagyásra",
+    "extra": true
   },
   {
     "id": "P01",

@@ -21,7 +21,7 @@ Státuszok: Tervezet → Belső ellenőrzés → Jóváhagyásra vár → (Módo
 
 ```
 content/            FORRÁS, nyílt szöveg. Nem kerül ki a webre.
-  posts.json        a 65 poszt (szöveg, dátum, storyboard, promptok)
+  posts.json        a posztok (szöveg, dátum, storyboard, promptok)
   meta.json         kampányadatok, felhasználók, határidő-szabály
   img/              posztképek, bélyegképek, márkaelemek
 site/               EZ megy ki a webre (gh-pages ág)
@@ -31,6 +31,7 @@ site/               EZ megy ki a webre (gh-pages ág)
   vault/            titkosított adatok és képek (AES-256-GCM)
 supabase/migrations/ adatbázis-séma (fiókok, szerepek, események, RLS)
 supabase/functions/hs-admin/  felhasználókezelés (meghívás, belépési link)
+tools/vizual/opciok/ a napszemüveges teaser-képek és animációk forrása (Python + cairo), beillesztés: tools/vizual/add_opciok.py
 tools/build.mjs     content/ → site/vault titkosítása
 tools/deploy.sh     build + kitétel a gh-pages ágra
 ```
