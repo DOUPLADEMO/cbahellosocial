@@ -64,3 +64,12 @@ A meghívó- és jelszóvisszaállító linket a felület készíti, a **Levél 
 cd site && python3 -m http.server 8765
 ```
 majd http://localhost:8765
+
+## Játékok (`/jatek`)
+
+Három 3D játék a HELLO! figurákkal: **Polcfutam** (futam a polcok között), **Hármasával** (hármas kirakó receptcélokkal), **Egy tálba** (recept-elkapó). Cím: https://cbahellosocial.douplademo.com/jatek/
+
+- Forrás: `tools/jatek/src/`, textúrák: `tools/jatek/tex/` (a brandfotókból a `prep.py` készíti).
+- Ami kikerül: `site/jatek/index.html` (jelszókapu) és `site/jatek/jatek.bin` (AES-256-GCM, PBKDF2 600 000 kör). A jelszó nincs a repóban.
+- Új build vagy új jelszó: `cd tools/jatek && npm i && HJ_PASSWORD='…' node build.mjs`, majd a `site/jatek` kitétele a gh-pages ágra. Minden build új sót kap, ezért utána mindenkinek újra be kell írnia a jelszót.
+- Fejlesztés jelszó nélkül: `node build.mjs --dev`, majd a `dev/` mappa kiszolgálása.
