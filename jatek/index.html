@@ -26,7 +26,7 @@
 <noscript>A játékhoz JavaScript kell.</noscript>
 <script>
 (() => {
-  const $ = s => document.querySelector(s), K = 'hj-kulcs', V = '296a448e', m = $('#m'), btn = $('#gate button');
+  const $ = s => document.querySelector(s), K = 'hj-kulcs', V = '34f82920', m = $('#m'), btn = $('#gate button');
   let bin; const load = () => bin ||= fetch('jatek.bin?v=' + V).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).catch(e => { bin = null; throw Error('net'); });
   const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))), un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   async function open(raw) {
